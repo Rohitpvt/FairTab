@@ -17,9 +17,9 @@
   --accent-gold: 48 72% 61%;       /* #e2c854 */
   --accent-gold-hover: 48 72% 52%;
   --accent-gold-muted: 48 40% 22%;
-  --accent-indigo: 48 72% 61%;
-  --accent-violet: 48 72% 61%;
-  --accent-cyan: 48 72% 61%;
+  --accent-indigo: 246 100% 71%;
+  --accent-violet: 271 91% 65%;
+  --accent-cyan: 188 86% 53%;
 
   /* Toned Semantic Colors */
   --success: 152 51% 53%;          /* #4cc38a */
@@ -62,9 +62,9 @@
   --accent-gold: 43 82% 36%;
   --accent-gold-hover: 43 82% 30%;
   --accent-gold-muted: 43 35% 88%;
-  --accent-indigo: 43 82% 36%;
-  --accent-violet: 43 82% 36%;
-  --accent-cyan: 43 82% 36%;
+  --accent-indigo: 246 85% 58%;
+  --accent-violet: 271 80% 55%;
+  --accent-cyan: 188 85% 42%;
 
   --success: 142 76% 36%;          /* #16a34a */
   --warning: 43 82% 36%;

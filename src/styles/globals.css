@@ -251,35 +251,107 @@ select:focus-visible {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Restrained Surface Steps & Hairlines */
+/* Restrained Surface Steps & Hairlines with Ambient Backdrop Diffusion */
 .glass-subtle {
-  background-color: hsl(var(--surface-primary));
+  background-color: hsl(var(--surface-primary) / 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid hsl(var(--text-primary) / 0.08);
   transition: background-color var(--duration-standard) var(--ease-standard), border-color var(--duration-standard) var(--ease-standard);
 }
 
 .glass-standard {
-  background-color: hsl(var(--surface-primary));
+  background-color: hsl(var(--surface-primary) / 0.85);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
   border: 1px solid hsl(var(--text-primary) / 0.08);
-  transition: background-color var(--duration-standard) var(--ease-standard), border-color var(--duration-standard) var(--ease-standard);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  transition: background-color var(--duration-standard) var(--ease-standard), border-color var(--duration-standard) var(--ease-standard), box-shadow var(--duration-standard) var(--ease-standard);
 }
 
 .glass-elevated {
-  background-color: hsl(var(--surface-elevated));
+  background-color: hsl(var(--surface-elevated) / 0.88);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
   border: 1px solid hsl(var(--text-primary) / 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
   transition: background-color var(--duration-standard) var(--ease-standard), border-color var(--duration-standard) var(--ease-standard);
 }
 
 .light .glass-subtle,
 .light .glass-standard {
+  background-color: hsl(var(--surface-primary) / 0.88);
   border: 1px solid hsl(var(--border-color));
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .light .glass-elevated {
+  background-color: hsl(var(--surface-elevated) / 0.92);
   border: 1px solid hsl(var(--border-color));
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Liquid Floating Ambient Light Blobs */
+.bg-mesh-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  animation: ambientFloat 24s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.light .ambient-blob {
+  opacity: 0.22;
+}
+
+.ambient-blob-1 {
+  width: 45vw;
+  height: 45vw;
+  top: -10%;
+  left: 10%;
+  background: hsl(var(--accent-indigo));
+  animation-delay: 0s;
+}
+
+.ambient-blob-2 {
+  width: 40vw;
+  height: 40vw;
+  bottom: 5%;
+  right: 5%;
+  background: hsl(var(--accent-cyan));
+  animation-delay: -6s;
+}
+
+.ambient-blob-3 {
+  width: 35vw;
+  height: 35vw;
+  top: 40%;
+  left: 50%;
+  background: hsl(var(--accent-violet));
+  animation-delay: -12s;
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(4%, 6%) scale(1.06) rotate(6deg);
+  }
+  100% {
+    transform: translate(-4%, -6%) scale(0.94) rotate(-6deg);
+  }
 }
 
 /* Quiet Navigation Surface */

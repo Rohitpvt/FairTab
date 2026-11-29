@@ -10,7 +10,11 @@ interface AuthLayoutProps {
 
 export const AuthLayout: React.FC<AuthLayoutProps> = ({ children, title, subtitle }) => {
   return (
-    <div className="flex min-h-screen text-text-primary app-background items-center justify-center p-4 pt-[max(env(safe-area-inset-top),24px)] pb-8 selection:bg-accent-gold/25">
+    <div className="flex min-h-screen text-text-primary app-background items-center justify-center p-4 pt-[max(env(safe-area-inset-top),24px)] pb-8 selection:bg-accent-gold/25 relative overflow-hidden">
+      {/* Background gradients */}
+      <div className="absolute top-[10%] left-[10%] w-72 h-72 bg-accent-indigo/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[10%] right-[10%] w-72 h-72 bg-accent-cyan/10 rounded-full blur-3xl pointer-events-none" />
+
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
