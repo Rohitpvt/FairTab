@@ -15,7 +15,7 @@ import {
   Send,
   HandCoins,
   Scale,
-  Sparkles,
+  ArrowRightLeft,
   HelpCircle,
 } from "lucide-react";
 import { collection, getDocs } from "firebase/firestore";
@@ -434,8 +434,8 @@ export const SettingsPage: React.FC = () => {
                   Balance Calculation Strategy
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-accent-gold/10 text-accent-gold border border-accent-gold/20 self-start sm:self-auto">
-                <Sparkles className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-surface-secondary text-accent-gold border border-border-color self-start sm:self-auto">
+                <Scale className="h-3.5 w-3.5" strokeWidth={1.5} />
                 {defaultStrategy === "preserve_relationships"
                   ? "Preserve Relationships"
                   : "Minimize Transfers"}
@@ -453,27 +453,27 @@ export const SettingsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectDefaultStrategy("preserve_relationships")}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-2 relative ${
+                  className={`p-4 rounded-xl border text-left transition-colors duration-150 cursor-pointer flex flex-col gap-2 relative ${
                     defaultStrategy === "preserve_relationships"
-                      ? "bg-accent-gold/[0.08] border-accent-gold/40 shadow-[0_0_20px_rgba(235,189,76,0.08)]"
-                      : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10"
+                      ? "bg-surface-secondary border-accent-gold/50"
+                      : "bg-surface-primary border-border-color hover:bg-surface-secondary/60"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Scale className={`h-4 w-4 ${defaultStrategy === "preserve_relationships" ? "text-accent-gold" : "text-text-muted"}`} />
-                      <span className={`text-xs font-bold ${defaultStrategy === "preserve_relationships" ? "text-accent-gold" : "text-text-primary"}`}>
-                        🔗 Preserve Relationships
+                      <Scale className={`h-4 w-4 ${defaultStrategy === "preserve_relationships" ? "text-accent-gold" : "text-text-muted"}`} strokeWidth={1.5} />
+                      <span className={`text-xs font-medium ${defaultStrategy === "preserve_relationships" ? "text-accent-gold" : "text-text-primary"}`}>
+                        Preserve Relationships
                       </span>
                     </div>
                     {defaultStrategy === "preserve_relationships" && (
-                      <span className="h-4 w-4 rounded-full bg-accent-gold text-black flex items-center justify-center text-[10px] font-black">
+                      <span className="h-4 w-4 rounded-full bg-accent-gold text-bg-base flex items-center justify-center text-[10px] font-medium">
                         ✓
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-text-muted leading-normal">
-                    Direct pairwise debts. Keeps debts tied strictly to actual expenses so you always see exactly who paid for whom without rerouting.
+                  <p className="text-xs text-text-muted leading-normal">
+                    Direct pairwise debts. Keeps debts tied strictly to actual expenses so you always see who paid for whom.
                   </p>
                 </button>
 
@@ -481,21 +481,21 @@ export const SettingsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectDefaultStrategy("minimum_transactions")}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-2 relative ${
+                  className={`p-4 rounded-xl border text-left transition-colors duration-150 cursor-pointer flex flex-col gap-2 relative ${
                     defaultStrategy === "minimum_transactions"
-                      ? "bg-accent-cyan/[0.08] border-accent-cyan/40 shadow-[0_0_20px_rgba(45,212,191,0.08)]"
-                      : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10"
+                      ? "bg-surface-secondary border-accent-gold/50"
+                      : "bg-surface-primary border-border-color hover:bg-surface-secondary/60"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Sparkles className={`h-4 w-4 ${defaultStrategy === "minimum_transactions" ? "text-accent-cyan" : "text-text-muted"}`} />
-                      <span className={`text-xs font-bold ${defaultStrategy === "minimum_transactions" ? "text-accent-cyan" : "text-text-primary"}`}>
-                        ⚡ Minimize Transactions
+                      <ArrowRightLeft className={`h-4 w-4 ${defaultStrategy === "minimum_transactions" ? "text-accent-gold" : "text-text-muted"}`} strokeWidth={1.5} />
+                      <span className={`text-xs font-medium ${defaultStrategy === "minimum_transactions" ? "text-accent-gold" : "text-text-primary"}`}>
+                        Minimize Transactions
                       </span>
                     </div>
                     {defaultStrategy === "minimum_transactions" && (
-                      <span className="h-4 w-4 rounded-full bg-accent-cyan text-black flex items-center justify-center text-[10px] font-black">
+                      <span className="h-4 w-4 rounded-full bg-accent-gold text-bg-base flex items-center justify-center text-[10px] font-medium">
                         ✓
                       </span>
                     )}

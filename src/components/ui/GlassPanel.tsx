@@ -14,7 +14,7 @@ export const GlassPanel = React.forwardRef<HTMLDivElement, GlassPanelProps>(
     };
 
     const hoverClass = hoverable
-      ? "hover:border-white/15 hover:shadow-2xl hover:shadow-black/40 transition-all duration-180 ease-out active:scale-[0.99]"
+      ? "hover:border-text-primary/15 hover:bg-surface-secondary/70 transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
       : "";
 
     return (

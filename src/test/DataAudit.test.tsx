@@ -57,7 +57,7 @@ describe("Production Dynamic Data Audit", () => {
     
     // Verify empty state is displayed after loading
     expect(await screen.findByText("No Transactions Logged")).toBeInTheDocument();
-    expect(screen.getByText("Any shared group expenses or recorded settlements will reflect here.")).toBeInTheDocument();
+    expect(screen.getByText("Shared group expenses and recorded settlements will appear here")).toBeInTheDocument();
 
     // Check for ₹0 total balances
     const zeroBalances = screen.getAllByText(/₹0\.00/i);

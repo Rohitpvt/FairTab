@@ -4,7 +4,7 @@ import { profileService } from "../../infrastructure/firebase/profileService";
 import { CURRENCY_LIST } from "@fairtab/domain";
 import { Button } from "../../components/ui/Button";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Shield, RefreshCw, ChevronRight, ChevronLeft, Check, Smartphone } from "lucide-react";
+import { Compass, Shield, RefreshCw, ChevronRight, ChevronLeft, Check, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 
 export const OnboardingFlow: React.FC = () => {
@@ -79,14 +79,14 @@ export const OnboardingFlow: React.FC = () => {
             {/* STEP 1: Welcome */}
             {step === 1 && (
               <div className="flex flex-col gap-4 py-4 justify-center items-center flex-grow">
-                <div className="p-3 bg-accent-indigo/10 border border-accent-indigo/20 rounded-full text-accent-indigo">
-                  <Sparkles className="h-10 w-10 animate-pulse" />
+                <div className="p-3 bg-surface-secondary border border-border-color rounded-xl text-accent-gold">
+                  <Compass className="h-8 w-8" strokeWidth={1.5} />
                 </div>
-                <h1 className="text-xl font-bold bg-gradient-to-r from-text-primary via-text-secondary to-accent-cyan bg-clip-text text-transparent">
-                  Welcome to FairTab
+                <h1 className="text-xl font-medium text-text-primary">
+                  FairTab
                 </h1>
                 <p className="text-xs text-text-secondary leading-relaxed max-w-xs">
-                  Every expense, fairly shared. Keep track of group tabs, splits, and optimize your repayments completely offline.
+                  Shared expenses, splits, and settlements kept clear across every group, online or offline.
                 </p>
               </div>
             )}
@@ -203,11 +203,11 @@ export const OnboardingFlow: React.FC = () => {
             {/* STEP 5: Completion */}
             {step === 5 && (
               <div className="flex flex-col gap-4 py-4 justify-center items-center flex-grow">
-                <div className="p-3 bg-accent-cyan/10 border border-accent-cyan/20 rounded-full text-accent-cyan animate-bounce">
-                  <Check className="h-10 w-10" />
+                <div className="p-3 bg-surface-secondary border border-border-color rounded-xl text-success">
+                  <Check className="h-8 w-8" strokeWidth={1.5} />
                 </div>
-                <h2 className="text-xl font-bold text-text-primary">
-                  Ready to start?
+                <h2 className="text-xl font-medium text-text-primary">
+                  Ready to start
                 </h2>
                 <p className="text-xs text-text-secondary leading-relaxed max-w-xs">
                   Your profile has been created with default ISO configurations and your security preference has been logged. Let's head over to the dashboard.

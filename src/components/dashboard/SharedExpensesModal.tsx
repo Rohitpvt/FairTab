@@ -252,7 +252,7 @@ export const SharedExpensesModal: React.FC<SharedExpensesModalProps> = ({
               <span className="text-[11px] font-bold uppercase tracking-wider block opacity-80">
                 Net Outstanding
               </span>
-              <p className="text-sm sm:text-base font-extrabold truncate">
+              <p className="text-sm sm:text-base font-semibold truncate">
                 {isPositive && `${otherMemberName} owes you`}
                 {isNegative && `You owe ${otherMemberName}`}
                 {!isPositive && !isNegative && "Settled Up"}
@@ -261,7 +261,7 @@ export const SharedExpensesModal: React.FC<SharedExpensesModalProps> = ({
           </div>
 
           <div className="text-right shrink-0">
-            <span className="text-lg sm:text-2xl font-black financial-number block">
+            <span className="text-lg sm:text-2xl font-semibold financial-number block">
               {isPositive && `+${formatCurrency(netBalanceMinor, currency)}`}
               {isNegative && `-${formatCurrency(Math.abs(netBalanceMinor), currency)}`}
               {!isPositive && !isNegative && formatCurrency(0, currency)}

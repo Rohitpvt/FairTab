@@ -60,15 +60,15 @@ export const ExpenseRow: React.FC<ExpenseRowProps> = ({
     switch (syncStatus) {
       case "queued":
         return (
-          <div className="flex items-center gap-1 text-[10px] font-semibold text-warning" aria-label="Queued offline">
-            <Clock className="h-3 w-3 animate-pulse" />
+          <div className="flex items-center gap-1 text-[11px] font-medium text-warning" aria-label="Queued offline">
+            <Clock className="h-3 w-3" strokeWidth={1.5} />
             <span>Queued</span>
           </div>
         );
       case "syncing":
         return (
-          <div className="flex items-center gap-1 text-[10px] font-semibold text-accent-cyan" aria-label="Syncing">
-            <RefreshCw className="h-3 w-3 animate-spin" />
+          <div className="flex items-center gap-1 text-[11px] font-medium text-accent-gold" aria-label="Syncing">
+            <RefreshCw className="h-3 w-3 animate-spin" strokeWidth={1.5} />
             <span>Syncing</span>
           </div>
         );
@@ -106,18 +106,18 @@ export const ExpenseRow: React.FC<ExpenseRowProps> = ({
 
   return (
     <div
-      className={`flex items-center justify-between p-4 bg-surface-primary/80 hover:bg-surface-secondary/90 rounded-2xl border border-border-color/80 hover:border-border-color transition-all duration-150 ${className}`}
+      className={`flex items-center justify-between p-4 bg-surface-primary hover:bg-surface-secondary/70 rounded-xl border border-border-color transition-[background-color,border-color] duration-150 ${className}`}
       {...props}
     >
-      <div className="flex items-center gap-3.5 min-w-0">
-        <div className="p-2.5 rounded-xl bg-surface-secondary border border-border-color/60 text-text-secondary">
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="p-2 rounded-lg bg-surface-secondary border border-border-color text-text-secondary">
           {getCategoryIcon()}
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h4 className="text-sm font-semibold text-text-primary truncate">{title}</h4>
+            <h4 className="text-sm font-medium text-text-primary truncate">{title}</h4>
             {groupName && (
-              <span className="text-[10px] font-medium text-text-muted truncate px-2 py-0.5 rounded-full bg-surface-elevated border border-border-color/50">
+              <span className="text-[11px] font-normal text-text-muted truncate px-2 py-0.5 rounded bg-surface-secondary border border-border-color">
                 {groupName}
               </span>
             )}

@@ -42,23 +42,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside
-      className={`hidden md:flex flex-col h-screen sticky top-0 border-r border-border-color glass-standard z-30 transition-[width] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] will-change-[width] ${
-        isCollapsed ? "w-[76px]" : "w-[256px]"
+      className={`hidden md:flex flex-col h-screen sticky top-0 border-r border-border-color bg-bg-deep z-30 transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] ${
+        isCollapsed ? "w-[72px]" : "w-[256px]"
       }`}
     >
       {/* Brand logo header */}
-      <div className="flex items-center px-4 py-4 border-b border-border-color/60 min-h-[72px] overflow-hidden">
+      <div className="flex items-center px-4 py-4 border-b border-border-color min-h-[64px] overflow-hidden">
         <div className="flex items-center gap-3 min-w-0">
-          <BrandLogo size="md" className="shrink-0 shadow-lg shadow-accent-cyan/20 rounded-xl" />
+          <BrandLogo size="md" className="shrink-0 rounded-lg" />
           <div
-            className={`flex flex-col overflow-hidden whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+            className={`flex flex-col overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isCollapsed ? "max-w-0 opacity-0 pointer-events-none" : "max-w-[160px] opacity-100"
             }`}
           >
-            <span className="font-extrabold text-base text-text-primary tracking-tight leading-none">
+            <span className="font-semibold text-base text-text-primary tracking-tight leading-none">
               FairTab
             </span>
-            <span className="text-[10px] font-medium text-text-muted mt-0.5">
+            <span className="text-[11px] font-normal text-text-muted mt-1">
               Split Fairly
             </span>
           </div>
@@ -66,7 +66,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Nav Link Listings */}
-      <nav className="flex-1 px-3 py-3 flex flex-col gap-1.5 overflow-y-auto overflow-x-hidden">
+      <nav className="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto overflow-x-hidden">
         {menuItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -75,41 +75,53 @@ export const Sidebar: React.FC<SidebarProps> = ({
               to={item.path}
               viewTransition
               className={({ isActive }) =>
-                `flex items-center px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group relative ${
+                `flex items-center h-9 px-3 rounded-lg text-sm font-medium transition-[color,background-color] duration-150 group relative ${
                   isActive
-                    ? "bg-accent-gold text-bg-base font-bold shadow-sm"
-                    : "text-text-secondary hover:bg-surface-hover hover:text-text-primary active:scale-[0.98]"
-                } ${isCollapsed ? "justify-center" : "gap-3"}`
+                    ? "bg-surface-secondary text-text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] border border-border-color"
+                    : "text-text-secondary hover:bg-surface-hover/60 hover:text-text-primary border border-transparent"
+                } ${isCollapsed ? "justify-center" : "gap-2.5"}`
               }
               title={isCollapsed ? item.label : undefined}
             >
-              <Icon className="h-5 w-5 shrink-0 transition-transform duration-150 group-hover:scale-105" />
-              <span
-                className={`overflow-hidden whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-                  isCollapsed ? "max-w-0 opacity-0" : "max-w-[180px] opacity-100"
-                }`}
-              >
-                {item.label}
-              </span>
+              {({ isActive }) => (
+                <>
+                  {isActive && !isCollapsed && (
+                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-accent-gold" />
+                  )}
+                  <Icon
+                    className={`h-[18px] w-[18px] shrink-0 transition-colors duration-150 ${
+                      isActive ? "text-accent-gold" : "text-text-muted group-hover:text-text-secondary"
+                    }`}
+                    strokeWidth={1.5}
+                  />
+                  <span
+                    className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isCollapsed ? "max-w-0 opacity-0" : "max-w-[180px] opacity-100"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </>
+              )}
             </NavLink>
           );
         })}
       </nav>
 
       {/* Bottom Actions: Sign Out & Collapse Trigger */}
-      <div className="p-3 border-t border-border-color/60 flex flex-col gap-1 bg-surface-primary/30">
+      <div className="p-3 border-t border-border-color flex flex-col gap-1">
         {/* Sign Out Button */}
         <button
           onClick={() => signOut()}
-          className={`flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:text-danger hover:bg-danger/10 active:scale-[0.98] transition-all duration-200 cursor-pointer group ${
-            isCollapsed ? "justify-center" : "gap-3"
+          className={`flex items-center h-9 px-3 rounded-lg text-sm font-medium text-text-secondary hover:text-danger hover:bg-danger/10 transition-colors duration-150 cursor-pointer group ${
+            isCollapsed ? "justify-center" : "gap-2.5"
           }`}
           title={isCollapsed ? "Sign Out" : undefined}
           aria-label="Sign out"
         >
-          <LogOut className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <LogOut className="h-[18px] w-[18px] shrink-0 text-text-muted group-hover:text-danger" strokeWidth={1.5} />
           <span
-            className={`overflow-hidden whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+            className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isCollapsed ? "max-w-0 opacity-0" : "max-w-[180px] opacity-100"
             }`}
           >
@@ -120,19 +132,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Collapse button trigger */}
         <button
           onClick={onToggleCollapse}
-          className={`flex items-center px-3 py-2 rounded-xl text-xs font-medium text-text-muted hover:text-text-primary hover:bg-white/5 active:scale-[0.98] transition-all duration-200 cursor-pointer ${
-            isCollapsed ? "justify-center" : "gap-3"
+          className={`flex items-center h-9 px-3 rounded-lg text-xs font-medium text-text-muted hover:text-text-primary hover:bg-surface-hover/60 transition-colors duration-150 cursor-pointer ${
+            isCollapsed ? "justify-center" : "gap-2.5"
           }`}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {isCollapsed ? (
-            <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-300" />
+            <ChevronRight className="h-[18px] w-[18px] shrink-0" strokeWidth={1.5} />
           ) : (
-            <ChevronLeft className="h-4 w-4 shrink-0 transition-transform duration-300" />
+            <ChevronLeft className="h-[18px] w-[18px] shrink-0" strokeWidth={1.5} />
           )}
           <span
-            className={`overflow-hidden whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+            className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isCollapsed ? "max-w-0 opacity-0" : "max-w-[180px] opacity-100"
             }`}
           >

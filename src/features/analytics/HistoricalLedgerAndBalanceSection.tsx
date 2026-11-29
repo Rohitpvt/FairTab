@@ -184,13 +184,13 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
           <div className="flex items-center gap-3">
             <div className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex flex-col">
               <span className="text-[10px] font-bold text-text-muted uppercase">Total Expenses</span>
-              <span className="text-sm font-extrabold text-text-primary financial-number">
+              <span className="text-sm font-semibold text-text-primary financial-number">
                 {formatCurrency(totalGroupVolume, currency)}
               </span>
             </div>
             <div className="px-3.5 py-1.5 rounded-xl bg-success/10 border border-success/20 flex flex-col">
               <span className="text-[10px] font-bold text-success uppercase">Total Settled</span>
-              <span className="text-sm font-extrabold text-success financial-number">
+              <span className="text-sm font-semibold text-success financial-number">
                 {formatCurrency(totalSettledVolume, currency)}
               </span>
             </div>
@@ -300,7 +300,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                       </div>
 
                       <span
-                        className={`text-xs font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1 ${
+                        className={`text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 ${
                           isPositive
                             ? "bg-success/15 text-success border border-success/20"
                             : isNegative
@@ -442,7 +442,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                         <td className="py-3 px-4 text-text-secondary font-medium">
                           {payerNames || "Unknown"}
                         </td>
-                        <td className="py-3 px-4 text-right font-extrabold text-text-primary financial-number whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-semibold text-text-primary financial-number whitespace-nowrap">
                           {formatCurrency(exp.amountMinor, exp.currency || currency)}
                         </td>
                         <td className="py-3 px-4 text-text-muted text-[11px]">
@@ -517,7 +517,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                         <td className="py-3 px-4 font-semibold text-text-primary">
                           {receiverName}
                         </td>
-                        <td className="py-3 px-4 text-right font-extrabold text-success financial-number whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-semibold text-success financial-number whitespace-nowrap">
                           {formatCurrency(set.amountMinor, set.currency || currency)}
                         </td>
                         <td className="py-3 px-4 text-center whitespace-nowrap">

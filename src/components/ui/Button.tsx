@@ -23,22 +23,22 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "relative inline-flex items-center justify-center font-medium transition-all duration-150 ease-out focus-visible:outline-2 focus-visible:outline-accent-gold focus-visible:outline-offset-2 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
+      "relative inline-flex items-center justify-center font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-accent-gold focus-visible:outline-offset-2 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
 
     const variantStyles = {
-      primary: "bg-accent-gold text-bg-base hover:bg-accent-gold-hover font-semibold border border-accent-gold/40 shadow-sm",
-      secondary: "glass-subtle text-text-primary hover:bg-surface-hover hover:border-border-color border border-border-color/80 shadow-sm",
-      danger: "bg-danger text-white hover:bg-opacity-90 border border-transparent shadow-sm",
+      primary: "bg-accent-gold text-bg-base hover:bg-accent-gold-hover font-medium border border-accent-gold/40",
+      secondary: "bg-surface-secondary text-text-primary hover:bg-surface-hover border border-border-color",
+      danger: "bg-danger text-white hover:opacity-90 border border-transparent",
       ghost: "text-text-secondary hover:bg-surface-hover hover:text-text-primary border border-transparent",
       gradient:
-        "bg-accent-gold text-bg-base hover:bg-accent-gold-hover font-semibold border border-accent-gold/40 shadow-sm",
+        "bg-accent-gold text-bg-base hover:bg-accent-gold-hover font-medium border border-accent-gold/40",
     };
 
     const sizeStyles = {
-      sm: "px-3 py-1.5 text-xs rounded-xl min-h-[36px]",
-      md: "px-4 py-2 text-sm rounded-xl min-h-[42px] sm:min-h-[44px]",
-      lg: "px-5 py-2.5 text-base rounded-2xl min-h-[48px]",
-      icon: "p-2 rounded-full min-w-[44px] min-h-[44px] justify-center items-center",
+      sm: "px-3 py-1.5 text-xs rounded-lg min-h-[36px]",
+      md: "px-4 py-2 text-sm rounded-lg min-h-[40px]",
+      lg: "px-5 py-2.5 text-sm rounded-lg min-h-[44px]",
+      icon: "p-2 rounded-lg min-w-[40px] min-h-[40px] justify-center items-center",
     };
 
     const isBtnDisabled = disabled || isLoading;

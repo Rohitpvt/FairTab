@@ -41,8 +41,8 @@ export const ConflictResolutionDialog: React.FC<ConflictResolutionDialogProps> =
           {/* Header */}
           <div className="flex justify-between items-start">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-warning/10 border border-warning/20 rounded-xl text-warning">
-                <AlertTriangle className="h-5 w-5 animate-pulse" />
+              <div className="p-2.5 bg-warning/10 border border-warning/20 rounded-lg text-warning">
+                <AlertTriangle className="h-5 w-5" strokeWidth={1.5} />
               </div>
               <div>
                 <Dialog.Title className="text-lg font-bold text-text-primary">

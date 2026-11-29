@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertCircle, AlertTriangle, Info, Sparkles, HelpCircle } from "lucide-react";
+import { AlertCircle, AlertTriangle, Info, Tag, HelpCircle } from "lucide-react";
 import type { SmartInsight } from "@fairtab/domain";
 
 interface InsightCardProps {
@@ -46,7 +46,7 @@ export const InsightCard: React.FC<InsightCardProps> = ({ insight, onExplain }) 
             {insight.title}
           </h3>
         </div>
-        <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border tracking-widest shrink-0 ${styles.badge}`}>
+        <span className={`text-[11px] font-medium px-2 py-0.5 rounded border shrink-0 ${styles.badge}`}>
           {insight.severity}
         </span>
       </div>
@@ -60,8 +60,8 @@ export const InsightCard: React.FC<InsightCardProps> = ({ insight, onExplain }) 
           className="flex items-center gap-1 min-w-0 flex-1 font-mono text-[10px] text-text-muted overflow-hidden"
           title={`Code: ${insight.reasonCode}`}
         >
-          <Sparkles className="h-3 w-3 text-accent-indigo shrink-0" />
-          <span className="truncate">Code: {insight.reasonCode}</span>
+          <Tag className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.5} />
+          <span className="truncate">{insight.reasonCode}</span>
         </span>
         <button
           type="button"

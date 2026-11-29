@@ -354,7 +354,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
                 Current Net Balance
               </div>
               <div
-                className={`text-xl font-black ${
+                className={`text-xl font-semibold ${
                   isPositive ? "text-success" : isNegative ? "text-danger" : "text-text-muted"
                 }`}
               >

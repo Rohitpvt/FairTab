@@ -15,46 +15,32 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ title, onSearchClick }) =>
   const name = profile?.displayName || user?.displayName || user?.email || "User";
   const avatarUrl = profile?.photoURL || user?.photoURL || "";
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
-  };
-
   return (
     <header
-      onMouseMove={handleMouseMove}
-      className="sticky top-0 right-0 left-0 border-b border-white/10 liquid-glass-nav min-h-[56px] md:min-h-[64px] pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3 md:py-0 md:pt-0 flex items-center justify-between px-4 md:px-8 z-20 transition-all duration-300"
+      className="sticky top-0 right-0 left-0 border-b border-border-color liquid-glass-nav min-h-[56px] md:min-h-[64px] pt-[calc(env(safe-area-inset-top,0px)+12px)] pb-3 md:py-0 md:pt-0 flex items-center justify-between px-4 md:px-8 z-20"
     >
-      {/* Interactive Glare Layer */}
-      <div className="liquid-glare-layer">
-        <div className="liquid-glare-spot" />
-      </div>
-
       {/* Page / Context title */}
-      <div className="flex items-center gap-3 relative z-10">
-        <h2 className="text-sm sm:text-base font-extrabold text-accent-gold uppercase tracking-wider md:hidden">
+      <div className="flex items-center gap-3">
+        <h2 className="text-sm font-medium text-text-primary tracking-tight md:hidden">
           FairTab
         </h2>
-        <span className="h-4 w-px bg-white/10 md:hidden" />
-        <h3 className="text-sm sm:text-base font-semibold text-text-primary capitalize tracking-tight">
+        <span className="h-4 w-px bg-border-color md:hidden" />
+        <h3 className="text-sm sm:text-base font-medium text-text-primary tracking-tight">
           {title}
         </h3>
       </div>
 
-      {/* Utilities: Search, Sync, Theme, Profile */}
-      <div className="flex items-center gap-2 sm:gap-3 relative z-10">
+      {/* Utilities: Search, Theme, Profile */}
+      <div className="flex items-center gap-2 sm:gap-3">
         {/* Search launcher */}
         <button
           onClick={onSearchClick}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] active:scale-95 text-text-muted hover:text-text-primary text-xs transition-all duration-150 border border-white/10 cursor-pointer min-h-[38px] min-w-[38px] md:min-w-[190px] shadow-sm"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-secondary/70 hover:bg-surface-hover text-text-secondary hover:text-text-primary text-xs transition-colors duration-150 border border-border-color cursor-pointer h-9 min-w-[36px] md:min-w-[180px]"
           aria-label="Open command search"
         >
-          <Search className="h-4 w-4 shrink-0 text-accent-gold" />
-          <span className="hidden md:inline font-medium text-text-secondary">Search shortcuts...</span>
-          <kbd className="hidden lg:inline-flex items-center justify-center h-5 px-1.5 rounded-md bg-white/5 border border-white/10 font-sans text-[10px] text-text-muted ml-auto font-medium">
+          <Search className="h-4 w-4 shrink-0 text-text-muted" strokeWidth={1.5} />
+          <span className="hidden md:inline font-normal text-text-secondary">Search</span>
+          <kbd className="hidden lg:inline-flex items-center justify-center h-5 px-1.5 rounded bg-surface-primary border border-border-color font-mono text-[10px] text-text-muted ml-auto">
             Ctrl K
           </kbd>
         </button>
@@ -65,12 +51,12 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ title, onSearchClick }) =>
         {/* User Profile Avatar / Link to Settings */}
         <Link
           to="/settings"
-          className="flex items-center gap-2 pl-1 rounded-full hover:opacity-80 active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-cyan"
+          className="flex items-center gap-2 pl-1 rounded-lg hover:opacity-80 transition-opacity duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-gold"
           aria-label="Go to Account Settings"
           title="Account Settings"
         >
           <MemberAvatar name={name} avatarUrl={avatarUrl} size="sm" />
-          <span className="text-xs font-semibold text-text-secondary hidden lg:inline max-w-[120px] truncate">
+          <span className="text-xs font-medium text-text-secondary hidden lg:inline max-w-[120px] truncate">
             {name}
           </span>
         </Link>

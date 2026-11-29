@@ -40,7 +40,7 @@ import { InsightCard } from "../insights/InsightCard";
 import { InsightExplanationDialog } from "../insights/InsightDetailDialogs";
 import { Button } from "../../components/ui/Button";
 import { BalanceCardSkeleton, ChartSkeleton, InsightCardSkeleton } from "../../components/ui/Skeleton";
-import { Download, AlertCircle, Sparkles, BarChart2, CheckCircle2 } from "lucide-react";
+import { Download, AlertCircle, BarChart2, CheckCircle2 } from "lucide-react";
 import { useMemberNameResolver } from "../../hooks/useMemberNameResolver";
 
 export const AnalyticsPage: React.FC = () => {
@@ -298,20 +298,20 @@ export const AnalyticsPage: React.FC = () => {
   return (
     <PageContainer
       title="Analytics & Insights"
-      description="Real-time financial summaries, predictive AI intelligence, spending trends, and granular ledger history in one unified dashboard."
+      description="Spending summaries, monthly trends, and group ledger history"
     >
       <div className="flex flex-col gap-8">
         {/* Top selector filter & action bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur-md shadow-lg">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-primary border border-border-color p-4 rounded-xl">
           <div className="flex items-center gap-3">
-            <label htmlFor="group-select" className="text-xs font-bold text-text-secondary uppercase tracking-wider">
-              Select Group:
+            <label htmlFor="group-select" className="text-xs font-medium text-text-secondary">
+              Group
             </label>
             <select
               id="group-select"
               value={selectedGroupId}
               onChange={handleGroupChange}
-              className="bg-background-dark border border-white/15 text-text-primary text-xs rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:border-accent-indigo transition-all shadow-inner"
+              className="bg-surface-secondary border border-border-color text-text-primary text-xs rounded-lg px-3 py-2 font-medium focus:outline-none focus:border-accent-gold transition-colors"
             >
               {activeGroups.map((g) => (
                 <option key={g.groupId} value={g.groupId}>
@@ -324,8 +324,8 @@ export const AnalyticsPage: React.FC = () => {
 
           <div className="flex items-center gap-3">
             {isOfflineCached && (
-              <span className="text-xs text-warning bg-warning/15 px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 border border-warning/10 shadow-sm">
-                <AlertCircle className="h-3.5 w-3.5 animate-pulse" />
+              <span className="text-xs text-warning bg-warning/10 px-3 py-1.5 rounded-lg font-medium flex items-center gap-1.5 border border-warning/20">
+                <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Offline Cached Data
               </span>
             )}
@@ -333,9 +333,10 @@ export const AnalyticsPage: React.FC = () => {
               variant="secondary"
               disabled={isLoading || activeGroups.length === 0}
               onClick={() => setIsExportOpen(true)}
-              className="flex items-center gap-2 text-xs font-semibold py-2 px-3.5 rounded-xl"
+              size="sm"
+              className="flex items-center gap-2"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4" strokeWidth={1.5} />
               Export Group Data
             </Button>
           </div>
@@ -361,10 +362,10 @@ export const AnalyticsPage: React.FC = () => {
             </div>
           </div>
         ) : activeGroups.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 border border-white/5 rounded-2xl bg-white/5 text-center">
-            <Sparkles className="h-10 w-10 text-text-muted mb-2" />
-            <p className="text-sm font-semibold text-text-secondary">No groups configured.</p>
-            <p className="text-xs text-text-muted mt-1">Create or join a group to explore spending trends and insights.</p>
+          <div className="flex flex-col items-center justify-center py-16 border border-border-color rounded-xl bg-surface-primary text-center">
+            <BarChart2 className="h-8 w-8 text-text-muted mb-2" strokeWidth={1.5} />
+            <p className="text-sm font-medium text-text-secondary">No groups configured</p>
+            <p className="text-xs text-text-muted mt-1">Create or join a group to explore spending trends and insights</p>
           </div>
         ) : (
           <div className="flex flex-col gap-8">
@@ -373,33 +374,33 @@ export const AnalyticsPage: React.FC = () => {
               <SpendingSummaryCards summary={spendingSummary} currency={groupCurrency} formatAmount={formatAmount} />
             </section>
 
-            {/* 2. Smart Financial Intelligence & Anomaly Detection */}
+            {/* 2. Financial Insights & Anomaly Detection */}
             <section className="flex flex-col gap-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="flex items-center justify-between border-b border-border-color pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/25">
-                    <Sparkles className="h-4 w-4" />
+                  <div className="p-2 rounded-lg bg-surface-secondary text-accent-gold border border-border-color">
+                    <BarChart2 className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-text-primary tracking-tight">
-                      Smart Insights & Anomaly Detection
+                    <h2 className="text-base font-medium text-text-primary tracking-tight">
+                      Insights & Anomaly Detection
                     </h2>
                     <p className="text-xs text-text-muted">
-                      Deterministic intelligence, budget variance warnings, and spending patterns
+                      Budget variance warnings and spending patterns
                     </p>
                   </div>
                 </div>
 
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface-secondary border border-border-color text-text-secondary">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-surface-secondary border border-border-color text-text-secondary">
                   {displayInsights.length > 0 ? (
                     <>
-                      <span className="h-2 w-2 rounded-full bg-accent-cyan animate-pulse" />
-                      {displayInsights.length} {displayInsights.length === 1 ? "Insight" : "Insights"} Active
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent-gold" />
+                      {displayInsights.length} {displayInsights.length === 1 ? "Insight" : "Insights"}
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                      All Balanced
+                      <CheckCircle2 className="h-3.5 w-3.5 text-success" strokeWidth={1.5} />
+                      Balanced
                     </>
                   )}
                 </span>

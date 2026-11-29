@@ -10,16 +10,15 @@ import { CoolLoader } from "../../components/feedback/CoolLoader";
  */
 export const AuthLoadingSkeleton: React.FC = () => {
   return (
-    <div className="fixed inset-0 flex flex-col items-center justify-center bg-[#060810] text-text-primary z-50">
-      <div className="relative flex flex-col items-center p-8 max-w-sm w-full mx-4 rounded-2xl glass-elevated border border-white/10 shadow-2xl text-center">
-        {/* Animated Off-Track Circular Worm Loader */}
+    <div className="fixed inset-0 flex flex-col items-center justify-center bg-bg-base text-text-primary z-50">
+      <div className="relative flex flex-col items-center p-8 max-w-sm w-full mx-4 rounded-2xl glass-elevated text-center">
         <div className="relative flex items-center justify-center mb-5">
           <CoolLoader size="md" />
         </div>
-        <h2 className="text-lg font-bold bg-gradient-to-r from-accent-indigo via-accent-violet to-accent-cyan bg-clip-text text-transparent mb-1">
+        <h2 className="text-lg font-medium text-text-primary mb-1">
           FairTab
         </h2>
-        <p className="text-xs text-text-muted">Resolving secure environment...</p>
+        <p className="text-xs text-text-muted">Loading workspace...</p>
       </div>
     </div>
   );

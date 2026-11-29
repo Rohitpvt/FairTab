@@ -41,7 +41,7 @@ export const MonthlyComparisonCard: React.FC<MonthlyComparisonCardProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] text-text-muted font-bold tracking-wider uppercase">Current Month ({currentMonthData.month})</p>
-                <p className="text-xl font-extrabold text-text-primary financial-number mt-0.5">
+                <p className="text-xl font-semibold text-text-primary financial-number mt-0.5">
                   {formatAmount(currentMonthData.totalMinor)}
                 </p>
               </div>

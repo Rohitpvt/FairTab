@@ -30,16 +30,16 @@ export const CategoryBreakdownChart: React.FC<CategoryBreakdownChartProps> = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <PieChart className="h-5 w-5 text-accent-cyan" />
-        <h3 className="text-base font-bold text-text-primary uppercase tracking-wider">
+        <PieChart className="h-[18px] w-[18px] text-text-muted" strokeWidth={1.5} />
+        <h3 className="text-sm font-medium text-text-secondary">
           Category Distribution
         </h3>
       </div>
 
       <GlassPanel variant="standard" className="flex flex-col gap-4">
         <div>
-          <p className="text-xs text-text-muted font-semibold uppercase tracking-wider">Total Category Spent</p>
-          <p className="text-2xl font-extrabold text-text-primary financial-number mt-0.5">
+          <p className="text-xs text-text-muted">Total category spent</p>
+          <p className="text-[28px] leading-none font-medium text-text-primary financial-number mt-1">
             {formatAmount(totalSpentMinor)}
           </p>
         </div>

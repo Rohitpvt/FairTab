@@ -22,9 +22,9 @@ export const RoutePending: React.FC = () => {
       aria-live="polite"
       className="w-full max-w-6xl mx-auto px-4 py-6 md:px-8 md:py-8 flex flex-col gap-6 animate-fade-in"
     >
-      {/* Top glowing navigation progress bar */}
-      <div className="fixed top-0 left-0 right-0 h-[2.5px] z-[100] bg-white/5 overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-accent-cyan via-accent-gold to-accent-violet animate-[shimmer_1.5s_infinite_linear] w-[60%]" />
+      {/* Top navigation progress bar */}
+      <div className="fixed top-0 left-0 right-0 h-[2px] z-[100] bg-border-color overflow-hidden">
+        <div className="h-full bg-accent-gold animate-[shimmer_1.5s_infinite_linear] w-[60%]" />
       </div>
 
       <div className="flex flex-col gap-2">
@@ -233,17 +233,17 @@ export const ThemeToggle: React.FC = () => {
       title={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {/* Background Track Icons */}
-      <div className="w-full flex items-center justify-between px-1.5 pointer-events-none opacity-40">
-        <Moon className={`h-3 w-3 text-cyan-400 transition-opacity duration-300 ${isDark ? "opacity-0" : "opacity-100"}`} />
-        <Sun className={`h-3.5 w-3.5 text-amber-500 transition-opacity duration-300 ${!isDark ? "opacity-0" : "opacity-100"}`} />
+      <div className="w-full flex items-center justify-between px-1.5 pointer-events-none opacity-45">
+        <Moon className={`h-3 w-3 text-text-muted transition-opacity duration-150 ${isDark ? "opacity-0" : "opacity-100"}`} strokeWidth={1.5} />
+        <Sun className={`h-3 w-3 text-text-muted transition-opacity duration-150 ${!isDark ? "opacity-0" : "opacity-100"}`} strokeWidth={1.5} />
       </div>
 
-      {/* 3D Liquid Jelly Knob */}
+      {/* Toggle Knob */}
       <div className="liquid-toggle-knob">
         {isDark ? (
-          <Moon className="h-3 w-3 text-cyan-200 drop-shadow-[0_0_4px_rgba(56,189,248,0.8)]" />
+          <Moon className="h-3 w-3" strokeWidth={1.5} />
         ) : (
-          <Sun className="h-3 w-3 text-white drop-shadow-[0_0_4px_rgba(251,191,36,0.9)]" />
+          <Sun className="h-3 w-3" strokeWidth={1.5} />
         )}
       </div>
     </button>

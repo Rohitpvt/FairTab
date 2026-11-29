@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Home, Compass, Plus, Bell, Menu } from "lucide-react";
 
@@ -24,12 +24,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   isMoreOpen = false,
 }) => {
   const location = useLocation();
-  const navRef = useRef<HTMLElement>(null);
-  const tabRefs = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
 
-  const [lampLeft, setLampLeft] = useState<number | null>(null);
-
-  // Check if current route is part of drawer items (expenses, settlements, analytics, budgets, insights, recurring)
   const isDrawerRoute = [
     "/expenses",
     "/settlements",
@@ -39,66 +34,11 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
     "/recurring",
   ].some((p) => location.pathname.startsWith(p));
 
-  // Update tubelight beam position based on active route or more menu open state
-  useEffect(() => {
-    let activeIndex = TABS.findIndex(
-      (tab) => !tab.isAction && !tab.isMenuAction && location.pathname.startsWith(tab.path)
-    );
-
-    if (activeIndex === -1 && (isMoreOpen || isDrawerRoute)) {
-      activeIndex = TABS.findIndex((tab) => tab.isMenuAction);
-    }
-
-    if (activeIndex !== -1 && navRef.current) {
-      const tabEl = tabRefs.current[activeIndex];
-      if (tabEl) {
-        const navRect = navRef.current.getBoundingClientRect();
-        const tabRect = tabEl.getBoundingClientRect();
-        const relativeLeft = tabRect.left - navRect.left + tabRect.width / 2;
-        setLampLeft(relativeLeft);
-      }
-    } else {
-      // Default position if no exact match (e.g. initial render on overview)
-      const tabEl = tabRefs.current[0];
-      if (tabEl && navRef.current) {
-        const navRect = navRef.current.getBoundingClientRect();
-        const tabRect = tabEl.getBoundingClientRect();
-        setLampLeft(tabRect.left - navRect.left + tabRect.width / 2);
-      }
-    }
-  }, [location.pathname, isMoreOpen, isDrawerRoute]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!navRef.current) return;
-    const rect = navRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    navRef.current.style.setProperty("--mouse-x", `${x}px`);
-    navRef.current.style.setProperty("--mouse-y", `${y}px`);
-  };
-
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 p-3 pb-safe z-30 pointer-events-none flex justify-center">
       <nav
-        ref={navRef}
-        onMouseMove={handleMouseMove}
-        className="pointer-events-auto w-full max-w-[420px] rounded-2xl liquid-glass-nav px-2 py-1.5 flex items-center justify-around shadow-2xl relative overflow-hidden"
+        className="pointer-events-auto w-full max-w-[420px] rounded-xl liquid-glass-nav px-2 py-1.5 flex items-center justify-around relative overflow-hidden"
       >
-        {/* Interactive Glare Layer */}
-        <div className="liquid-glare-layer">
-          <div className="liquid-glare-spot" />
-        </div>
-
-        {/* Tubelight Spotlight Beam Lamp */}
-        {lampLeft !== null && (
-          <div
-            className="tubelight-lamp"
-            style={{ left: `${lampLeft}px` }}
-          >
-            <div className="tubelight-ray" />
-          </div>
-        )}
-
         {TABS.map((tab, idx) => {
           const Icon = tab.icon;
 
@@ -110,11 +50,11 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                     triggerHaptic("medium");
                     onAddClick();
                   }}
-                  className="flex items-center justify-center cursor-pointer select-none z-20 group"
+                  className="flex items-center justify-center cursor-pointer select-none z-20"
                   aria-label="Add new expense"
                 >
-                  <div className="h-10 w-10 rounded-full bg-accent-gold flex items-center justify-center text-bg-base shadow-md shadow-accent-gold/30 active:scale-90 hover:scale-105 transition-all duration-150 border border-accent-gold/60">
-                    <Plus className="h-5 w-5 transition-transform duration-150 group-hover:rotate-90 stroke-[2.5]" />
+                  <div className="h-10 w-10 rounded-lg bg-accent-gold hover:bg-accent-gold-hover flex items-center justify-center text-bg-base active:scale-[0.97] transition-[background-color,transform] duration-150">
+                    <Plus className="h-5 w-5" strokeWidth={2} />
                   </div>
                 </button>
               </div>
@@ -131,20 +71,23 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                   triggerHaptic("light");
                   onMoreClick();
                 }}
-                ref={(el) => { tabRefs.current[idx] = el; }}
-                className={`relative flex flex-col items-center justify-center py-1 px-2 text-center select-none gap-0.5 min-w-[52px] min-h-[44px] rounded-xl transition-all duration-200 z-10 active:scale-90 cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center py-1 px-2 text-center select-none gap-0.5 min-w-[52px] min-h-[44px] rounded-lg transition-colors duration-150 cursor-pointer ${
                   isMenuHighlight
-                    ? "text-accent-gold font-bold"
-                    : "text-text-muted hover:text-text-primary opacity-70 hover:opacity-100"
+                    ? "text-text-primary font-medium"
+                    : "text-text-muted hover:text-text-primary"
                 }`}
                 aria-label="Open more features menu"
               >
+                {isMenuHighlight && (
+                  <span className="absolute top-0 left-3 right-3 h-0.5 rounded-full bg-accent-gold" />
+                )}
                 <Icon
-                  className={`h-5 w-5 transition-all duration-200 ${
-                    isMenuHighlight ? "scale-110 drop-shadow-[0_0_8px_hsl(var(--accent-gold)/0.6)] opacity-100" : ""
+                  className={`h-[18px] w-[18px] ${
+                    isMenuHighlight ? "text-accent-gold" : ""
                   }`}
+                  strokeWidth={1.5}
                 />
-                <span className={`text-[10px] tracking-tight transition-all duration-200 ${isMenuHighlight ? "font-bold text-text-primary" : "font-medium"}`}>
+                <span className="text-[10px]">
                   {tab.label}
                 </span>
               </button>
@@ -157,23 +100,26 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
               to={tab.path}
               viewTransition
               onClick={() => triggerHaptic("selection")}
-              ref={(el) => { tabRefs.current[idx] = el; }}
               className={({ isActive }) =>
-                `relative flex flex-col items-center justify-center py-1 px-2 text-center select-none gap-0.5 min-w-[52px] min-h-[44px] rounded-xl transition-all duration-200 z-10 active:scale-90 ${
+                `relative flex flex-col items-center justify-center py-1 px-2 text-center select-none gap-0.5 min-w-[52px] min-h-[44px] rounded-lg transition-colors duration-150 ${
                   isActive
-                    ? "text-accent-gold font-bold"
-                    : "text-text-muted hover:text-text-primary opacity-70 hover:opacity-100"
+                    ? "text-text-primary font-medium"
+                    : "text-text-muted hover:text-text-primary"
                 }`
               }
             >
               {({ isActive }) => (
                 <>
+                  {isActive && (
+                    <span className="absolute top-0 left-3 right-3 h-0.5 rounded-full bg-accent-gold" />
+                  )}
                   <Icon
-                    className={`h-5 w-5 transition-all duration-200 ${
-                      isActive ? "scale-110 drop-shadow-[0_0_8px_rgba(226,200,84,0.6)] opacity-100" : ""
+                    className={`h-[18px] w-[18px] ${
+                      isActive ? "text-accent-gold" : ""
                     }`}
+                    strokeWidth={1.5}
                   />
-                  <span className={`text-[10px] tracking-tight transition-all duration-200 ${isActive ? "font-bold text-text-primary" : "font-medium"}`}>
+                  <span className="text-[10px]">
                     {tab.label}
                   </span>
                 </>

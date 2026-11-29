@@ -207,32 +207,25 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
     <>
       <GlassPanel
         variant="standard"
-        className={`p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-border-color bg-surface-primary/95 shadow-xl relative overflow-hidden text-left ${className}`}
+        className={`p-5 sm:p-6 rounded-xl relative overflow-hidden text-left ${className}`}
       >
-        {/* Background ambient lighting */}
-        <div
-          className={`absolute -right-16 -top-16 w-56 h-56 rounded-full blur-3xl pointer-events-none opacity-15 ${
-            isNetPositive ? "bg-success" : isNetNegative ? "bg-danger" : "bg-[#E2C854]"
-          }`}
-        />
-
         {/* Main High-Level Summary */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-color pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] uppercase font-bold tracking-wider text-[#E2C854] bg-[#E2C854]/10 border border-[#E2C854]/25 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-medium text-accent-gold">
                 {isGroupContext ? "Group Balance" : "Net Financial Position"}
               </span>
               {isAllSettled && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-success bg-success/10 border border-success/20 px-2 py-0.5 rounded-full">
-                  <CheckCircle2 className="h-3 w-3" /> Settled Up
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-success bg-success/10 border border-success/20 px-2 py-0.5 rounded">
+                  <CheckCircle2 className="h-3 w-3" strokeWidth={1.5} /> Settled
                 </span>
               )}
             </div>
 
-            <div className="mt-2.5 flex items-baseline gap-2">
+            <div className="mt-2 flex items-baseline gap-2">
               <h2
-                className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight ${
+                className={`text-2xl sm:text-3xl font-medium tracking-[-0.02em] financial-number ${
                   isNetPositive
                     ? "text-success"
                     : isNetNegative
@@ -242,7 +235,7 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
               >
                 {isNetPositive && `You are owed ${formatCurrency(totalNetMinor, currency)} overall`}
                 {isNetNegative && `You owe ${formatCurrency(Math.abs(totalNetMinor), currency)} overall`}
-                {isAllSettled && "You are all settled up with everyone"}
+                {isAllSettled && "All settled up"}
               </h2>
             </div>
           </div>
@@ -269,15 +262,15 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
           {/* Left Column: People who owe YOU */}
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-success flex items-center gap-1.5">
-                <ArrowUpRight className="h-3.5 w-3.5" />
+              <span className="text-xs font-medium text-success flex items-center gap-1.5">
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Owed to you ({aggregatedPeopleWhoOweYou.length})
               </span>
             </div>
 
             {aggregatedPeopleWhoOweYou.length === 0 ? (
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-text-muted">
-                No one owes you right now.
+              <div className="p-3.5 rounded-lg bg-surface-secondary/50 border border-border-color text-xs text-text-muted">
+                No one owes you right now
               </div>
             ) : (
               <div className="flex flex-col gap-2">
@@ -295,13 +288,13 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
                           item.groupItems
                         )
                       }
-                      className="p-3 rounded-xl bg-white/[0.03] border border-white/5 hover:border-success/40 hover:bg-white/[0.06] cursor-pointer transition-all flex flex-col gap-2 group"
+                      className="p-3 rounded-lg bg-surface-secondary/60 border border-border-color hover:border-success/40 hover:bg-surface-secondary cursor-pointer transition-[border-color,background-color] duration-150 flex flex-col gap-2 group"
                       title={`Click to settle with ${displayName}`}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-success/10 border border-success/20 flex items-center justify-center text-success font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
-                            {initials || <User className="h-3.5 w-3.5" />}
+                          <div className="w-8 h-8 rounded-lg bg-success/10 border border-success/20 flex items-center justify-center text-success font-medium text-xs shrink-0">
+                            {initials || <User className="h-3.5 w-3.5" strokeWidth={1.5} />}
                           </div>
                           <div className="min-w-0">
                             <p className="text-xs sm:text-sm font-semibold text-text-primary truncate">
@@ -318,7 +311,7 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
                         </div>
 
                         <div className="text-right shrink-0 flex items-center gap-2">
-                          <span className="text-xs sm:text-sm font-extrabold text-success financial-number">
+                          <span className="text-xs sm:text-sm font-semibold text-success financial-number">
                             +{formatCurrency(item.totalAmountMinor, item.currency)}
                           </span>
                           {/* Dedicated Eye Button for Summary Modal */}
@@ -392,15 +385,15 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
           {/* Right Column: People YOU owe */}
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-danger flex items-center gap-1.5">
-                <ArrowDownLeft className="h-3.5 w-3.5" />
+              <span className="text-xs font-medium text-danger flex items-center gap-1.5">
+                <ArrowDownLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
                 You owe ({aggregatedPeopleYouOwe.length})
               </span>
             </div>
 
             {aggregatedPeopleYouOwe.length === 0 ? (
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-text-muted">
-                You don&apos;t owe anyone right now.
+              <div className="p-3.5 rounded-lg bg-surface-secondary/50 border border-border-color text-xs text-text-muted">
+                You don&apos;t owe anyone right now
               </div>
             ) : (
               <div className="flex flex-col gap-2">
@@ -418,20 +411,20 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
                           item.groupItems
                         )
                       }
-                      className="p-3 rounded-xl bg-white/[0.03] border border-white/5 hover:border-danger/40 hover:bg-white/[0.06] cursor-pointer transition-all flex flex-col gap-2 group"
+                      className="p-3 rounded-lg bg-surface-secondary/60 border border-border-color hover:border-danger/40 hover:bg-surface-secondary cursor-pointer transition-[border-color,background-color] duration-150 flex flex-col gap-2 group"
                       title={`Click to settle with ${displayName}`}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-danger/10 border border-danger/20 flex items-center justify-center text-danger font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
-                            {initials || <User className="h-3.5 w-3.5" />}
+                          <div className="w-8 h-8 rounded-lg bg-danger/10 border border-danger/20 flex items-center justify-center text-danger font-medium text-xs shrink-0">
+                            {initials || <User className="h-3.5 w-3.5" strokeWidth={1.5} />}
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-semibold text-text-primary truncate">
-                              You owe <span className="text-danger font-bold">{displayName}</span>
+                            <p className="text-xs sm:text-sm font-medium text-text-primary truncate">
+                              You owe <span className="text-danger">{displayName}</span>
                             </p>
                             {!isGroupContext && (
-                              <p className="text-[10px] text-text-muted truncate mt-0.5">
+                              <p className="text-[11px] text-text-muted truncate mt-0.5">
                                 {item.groupItems.length > 1
                                   ? `across ${item.groupItems.length} groups`
                                   : `in ${item.groupItems[0]?.groupName || "group"}`}
@@ -441,7 +434,7 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
                         </div>
 
                         <div className="text-right shrink-0 flex items-center gap-2">
-                          <span className="text-xs sm:text-sm font-extrabold text-danger financial-number">
+                          <span className="text-xs sm:text-sm font-medium text-danger financial-number">
                             -{formatCurrency(item.totalAmountMinor, item.currency)}
                           </span>
                           {/* Dedicated Eye Button for Summary Modal */}
@@ -457,11 +450,11 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
                                 item.groupItems
                               );
                             }}
-                            className="p-1.5 rounded-lg bg-white/5 hover:bg-danger/20 text-text-muted hover:text-danger border border-white/5 hover:border-danger/30 transition-all flex items-center gap-1 text-[10px] font-medium cursor-pointer"
+                            className="p-1.5 rounded-lg bg-surface-primary hover:bg-danger/15 text-text-muted hover:text-danger border border-border-color hover:border-danger/30 transition-colors duration-150 flex items-center gap-1 text-[11px] font-medium cursor-pointer"
                             title={`View shared expense summary with ${displayName}`}
                             aria-label={`View shared expenses with ${displayName}`}
                           >
-                            <Eye className="h-3.5 w-3.5" />
+                            <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
                             <span className="hidden sm:inline">Details</span>
                           </button>
                         </div>

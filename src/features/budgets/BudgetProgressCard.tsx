@@ -25,9 +25,9 @@ export const BudgetProgressCard: React.FC<BudgetProgressCardProps> = ({
   const isPaused = budget.status === "paused";
 
   // Progress bar coloring
-  let progressColor = "bg-accent-indigo";
+  let progressColor = "bg-accent-gold";
   if (isOver) {
-    progressColor = "bg-danger animate-pulse";
+    progressColor = "bg-danger";
   } else if (percent > 80) {
     progressColor = "bg-warning";
   }
@@ -122,11 +122,11 @@ export const BudgetProgressCard: React.FC<BudgetProgressCardProps> = ({
             className={`h-full ${progressColor}`}
           />
         </div>
-        <div className="flex items-center justify-between text-[10px] font-bold text-text-muted">
-          <span>{percent.toFixed(0)}% Used</span>
+        <div className="flex items-center justify-between text-xs font-medium text-text-muted">
+          <span className="financial-number">{percent.toFixed(0)}% used</span>
           {isOver && (
-            <span className="text-danger flex items-center gap-1 uppercase tracking-wide">
-              <AlertTriangle className="h-3 w-3 animate-bounce" />
+            <span className="text-danger flex items-center gap-1">
+              <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.5} />
               Budget Overrun
             </span>
           )}

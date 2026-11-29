@@ -15,7 +15,7 @@ import { auth } from "../../infrastructure/firebase/firebase";
 import { receiptStorage } from "../../infrastructure/storage/receiptStorage";
 import { fairtabApi } from "../../infrastructure/api/fairtabApi";
 import { toast } from "sonner";
-import { Loader2, ArrowLeft, Send, Sparkles } from "lucide-react";
+import { Loader2, ArrowLeft, Send, ScanLine, Info } from "lucide-react";
 import { ReceiptScannerSkeleton } from "../../components/ui/Skeleton";
 import { CoolLoader } from "../../components/feedback/CoolLoader";
 
@@ -339,16 +339,16 @@ export const OCRReviewPage: React.FC = () => {
                 >
                   ← Scan different image
                 </button>
-                <div className="flex items-center gap-1.5 text-xs text-sky-400 font-semibold bg-sky-500/10 px-2.5 py-1 rounded-full">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  {isProcessingOcr ? "Extracting text..." : "OCR Parsing Complete"}
+                <div className="flex items-center gap-1.5 text-xs text-accent-gold font-medium bg-surface-secondary px-2.5 py-1 rounded-md border border-border-color">
+                  <ScanLine className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  {isProcessingOcr ? "Extracting text..." : "OCR Complete"}
                 </div>
               </div>
 
               {isProcessingOcr ? (
-                <div className="flex flex-col items-center justify-center p-12 bg-white/5 border border-white/10 rounded-2xl h-[450px]">
+                <div className="flex flex-col items-center justify-center p-12 bg-surface-primary border border-border-color rounded-xl h-[450px]">
                   <CoolLoader size="md" label="Analyzing receipt image via OCR..." />
-                  <p className="text-[10px] text-white/40 mt-1">This takes a few seconds.</p>
+                  <p className="text-xs text-text-muted mt-1">This takes a few seconds</p>
                 </div>
               ) : (
                 <ReceiptPreview fileBlob={selectedFile} fileType={selectedFile?.type} />
@@ -356,12 +356,12 @@ export const OCRReviewPage: React.FC = () => {
             </div>
 
             {/* Right Column: OCR Editor and splits allocation */}
-            <form onSubmit={handleCreateExpense} className="space-y-6 bg-white/5 border border-white/10 rounded-2xl p-6">
-              <h2 className="text-base font-bold text-white">Review & Confirm OCR Extraction</h2>
+            <form onSubmit={handleCreateExpense} className="space-y-6 bg-surface-primary border border-border-color rounded-xl p-6">
+              <h2 className="text-base font-medium text-text-primary">Review & Confirm OCR Extraction</h2>
 
               {isSimulatedOcr && (
-                <div className="flex items-center gap-2 p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-300 text-xs">
-                  <Sparkles className="w-4 h-4 flex-shrink-0" />
+                <div className="flex items-center gap-2 p-3 bg-warning/10 border border-warning/20 rounded-lg text-warning text-xs">
+                  <Info className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
                   <div>
                     <span className="font-semibold">Simulated OCR</span> — This extraction uses demo data from a mock provider.
                     In production, connect a real OCR service (e.g., Google Vision API) for actual text recognition.

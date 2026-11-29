@@ -19,7 +19,7 @@ export const CookiePolicyPage: React.FC = () => {
           </Link>
           <div className="flex items-center gap-2">
             <BrandLogo size="sm" />
-            <span className="font-extrabold text-sm tracking-tight text-text-primary">FairTab</span>
+            <span className="font-semibold text-sm tracking-tight text-text-primary">FairTab</span>
           </div>
         </div>
 
@@ -29,7 +29,7 @@ export const CookiePolicyPage: React.FC = () => {
             <Cookie className="h-5 w-5" />
             <span className="text-xs font-bold uppercase tracking-wider">Legal & Compliance</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-text-primary">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary">
             Cookie &amp; Local Storage Policy
           </h1>
           <p className="text-xs text-text-muted mt-1">

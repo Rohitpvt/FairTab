@@ -44,19 +44,19 @@ export const BalanceCard: React.FC<BalanceCardProps> = ({
   return (
     <GlassPanel
       variant="standard"
-      className={`relative overflow-hidden border border-border-color bg-surface-primary/90 flex items-center justify-between p-5 sm:p-6 rounded-2xl ${className}`}
+      className={`relative overflow-hidden flex items-center justify-between p-5 rounded-xl ${className}`}
       {...props}
     >
-      <div className="flex flex-col gap-1.5 z-10">
-        <span className="text-text-muted text-xs font-semibold uppercase tracking-wider">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-text-muted text-xs font-normal">
           {cardTitle}
         </span>
-        <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${statusColor} financial-number`}>
+        <span className={`text-[28px] leading-none font-medium tracking-[-0.02em] ${statusColor} financial-number`}>
           {formatCurrency(isNegative ? absoluteAmount : amountMinor, currency)}
         </span>
       </div>
-      <div className={`p-3 rounded-xl bg-surface-secondary border border-border-color/60 ${statusColor} z-10`}>
-        <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+      <div className={`p-2.5 rounded-lg bg-surface-secondary border border-border-color ${statusColor}`}>
+        <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
       </div>
     </GlassPanel>
   );

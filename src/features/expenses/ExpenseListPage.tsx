@@ -12,7 +12,7 @@ import {
   AlertTriangle,
   Clock,
   ArrowRight,
-  Sparkles,
+  ScanLine,
 } from "lucide-react";
 import { toast } from "sonner";
 import { ExpenseRowSkeleton } from "../../components/ui/Skeleton";
@@ -162,13 +162,13 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
         {!isArchived && (
           <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
             <Link to={`/groups/${groupId}/receipts/new`} className="w-full sm:w-auto">
-              <Button variant="ghost" className="w-full sm:w-auto flex items-center justify-center gap-1.5 border border-white/10 hover:bg-white/5">
-                <Sparkles className="h-4 w-4 text-sky-400" /> Scan Receipt
+              <Button variant="secondary" className="w-full sm:w-auto flex items-center justify-center gap-1.5">
+                <ScanLine className="h-4 w-4 text-accent-gold" strokeWidth={1.5} /> Scan Receipt
               </Button>
             </Link>
             <Link to={`/groups/${groupId}/expenses/new`} className="w-full sm:w-auto">
-              <Button variant="gradient" className="w-full sm:w-auto">
-                <Plus className="h-4 w-4 mr-1.5" /> Add Expense
+              <Button variant="primary" className="w-full sm:w-auto">
+                <Plus className="h-4 w-4 mr-1.5" strokeWidth={1.5} /> Add Expense
               </Button>
             </Link>
           </div>
@@ -177,15 +177,15 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
 
       {/* Sync Status Indicators Card */}
       {(syncStatus.pendingCount > 0 || syncStatus.failedCount > 0 || syncStatus.isSyncing) && (
-        <div className="glass-subtle border border-white/5 rounded-xl p-4 flex flex-col gap-3">
+        <div className="glass-subtle rounded-xl p-4 flex flex-col gap-3">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               {syncStatus.isSyncing ? (
-                <RefreshCw className="h-4 w-4 text-accent-cyan animate-spin flex-shrink-0" />
+                <RefreshCw className="h-4 w-4 text-accent-gold animate-spin flex-shrink-0" strokeWidth={1.5} />
               ) : syncStatus.failedCount > 0 ? (
-                <AlertTriangle className="h-4 w-4 text-danger animate-pulse flex-shrink-0" />
+                <AlertTriangle className="h-4 w-4 text-danger flex-shrink-0" strokeWidth={1.5} />
               ) : (
-                <Clock className="h-4 w-4 text-warning flex-shrink-0" />
+                <Clock className="h-4 w-4 text-warning flex-shrink-0" strokeWidth={1.5} />
               )}
               <div className="text-xs">
                 <span className="font-bold text-text-primary">Foreground outbox sync</span>
@@ -327,7 +327,7 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
 
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <span className="text-sm font-extrabold text-text-primary block">
+                    <span className="text-sm font-semibold text-text-primary block">
                       {formatMinorUnit(exp.amountMinor, exp.currency)}
                     </span>
                     {exp.currency !== groupBaseCurrency && (

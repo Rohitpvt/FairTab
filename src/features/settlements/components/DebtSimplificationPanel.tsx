@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, ArrowRight, Info, HelpCircle } from "lucide-react";
+import { Scale, ArrowRight, Info, HelpCircle } from "lucide-react";
 import { GlassPanel } from "../../../components/ui/GlassPanel";
 import { Button } from "../../../components/ui/Button";
 import { formatCurrency } from "../../../utils/format";
@@ -95,15 +95,15 @@ export const DebtSimplificationPanel: React.FC<DebtSimplificationPanelProps> = (
 
   return (
     <GlassPanel variant="standard" className="flex flex-col gap-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-color pb-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-accent-cyan" />
+          <Scale className="h-[18px] w-[18px] text-accent-gold" strokeWidth={1.5} />
           <div>
-            <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
+            <h3 className="text-sm font-medium text-text-primary">
               Debt Optimization Plan
             </h3>
-            <p className="text-[10px] text-text-muted mt-0.5">
-              Choose a strategy to view suggested repayment transfers.
+            <p className="text-xs text-text-muted mt-0.5">
+              Choose a strategy to view suggested repayment transfers
             </p>
           </div>
         </div>

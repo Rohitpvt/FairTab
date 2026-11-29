@@ -255,8 +255,8 @@ export const BudgetDashboard: React.FC = () => {
 
           <div className="flex items-center gap-3">
             {isOfflineCached && (
-              <span className="text-xs text-warning bg-warning/15 px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 border border-warning/10">
-                <AlertCircle className="h-3.5 w-3.5 animate-pulse" />
+              <span className="text-xs text-warning bg-warning/10 px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 border border-warning/20">
+                <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Offline Cache / Stale Data
               </span>
             )}

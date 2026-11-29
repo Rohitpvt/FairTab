@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
-import { Sparkles, X } from "lucide-react";
+import { RefreshCw, X } from "lucide-react";
 import { Button } from "../ui/Button";
 import { syncManager } from "../../infrastructure/offline/syncManager";
 
@@ -142,8 +142,8 @@ export const PwaUpdatePrompt: React.FC = () => {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-accent-indigo/10 text-accent-indigo shrink-0">
-            <Sparkles className="h-5 w-5" />
+          <div className="p-2 rounded-lg bg-surface-secondary text-accent-gold shrink-0">
+            <RefreshCw className="h-[18px] w-[18px]" strokeWidth={1.5} />
           </div>
           <div>
             <h4 className="text-sm font-semibold text-text-primary">

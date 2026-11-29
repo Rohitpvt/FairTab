@@ -341,7 +341,7 @@ export const ExpenseDetailPage: React.FC = () => {
             <div className="flex justify-between items-start border-b border-white/5 pb-4">
               <div>
                 <span className="text-[10px] text-text-muted uppercase tracking-wider block">Total Amount</span>
-                <span className="text-3xl font-extrabold text-text-primary mt-1 block">
+                <span className="text-3xl font-semibold text-text-primary mt-1 block">
                   {formatMinorUnit(expense.amountMinor, expense.currency)}
                 </span>
               </div>

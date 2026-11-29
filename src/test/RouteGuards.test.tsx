@@ -29,7 +29,7 @@ describe("RouteGuards Authentication State Machine", () => {
           </Routes>
         </MemoryRouter>
       );
-      expect(screen.getByText("Resolving secure environment...")).toBeInTheDocument();
+      expect(screen.getByText("Loading workspace...")).toBeInTheDocument();
     });
 
     test("redirects unauthenticated users to login", () => {

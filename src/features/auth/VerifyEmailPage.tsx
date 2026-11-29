@@ -107,8 +107,8 @@ export const VerifyEmailPage: React.FC = () => {
 
         {/* Icon Header */}
         <div className="flex justify-center">
-          <div className="p-4 bg-accent-cyan/10 border border-accent-cyan/20 rounded-full text-accent-cyan animate-pulse">
-            <Mail className="h-10 w-10" />
+          <div className="p-4 bg-surface-secondary border border-border-color rounded-xl text-accent-gold">
+            <Mail className="h-8 w-8" strokeWidth={1.5} />
           </div>
         </div>
 

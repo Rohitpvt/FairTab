@@ -273,7 +273,7 @@ export const InvitationAcceptPage: React.FC = () => {
             <span className="text-[10px] uppercase font-bold tracking-wider text-accent-cyan px-2 py-1 bg-accent-cyan/10 rounded-full">
               {resolvedDetails.type === "email" ? "Targeted Invite" : "Global Link"}
             </span>
-            <h3 className="text-xl font-extrabold text-text-primary mt-3">{resolvedDetails.groupName}</h3>
+            <h3 className="text-xl font-semibold text-text-primary mt-3">{resolvedDetails.groupName}</h3>
             {resolvedDetails.inviterName && (
               <p className="text-xs text-text-secondary mt-1">
                 Invited by: <span className="font-semibold text-text-primary">{resolvedDetails.inviterName}</span>

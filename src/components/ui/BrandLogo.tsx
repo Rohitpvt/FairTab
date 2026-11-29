@@ -31,7 +31,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       alt={alt}
       role="img"
       aria-label={alt}
-      className={`rounded-xl object-contain shrink-0 select-none shadow-md shadow-accent-cyan/15 ${sizeClasses[size]} ${className}`}
+      className={`rounded-lg object-contain shrink-0 select-none ${sizeClasses[size]} ${className}`}
       loading="eager"
     />
   );

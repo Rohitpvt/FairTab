@@ -93,14 +93,14 @@ export const Animated404ErrorView: React.FC<Animated404ErrorViewProps> = ({
           <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white pointer-events-none" />
 
           {/* Centered Large 404 / Error Code Header */}
-          <h1 className="relative z-10 text-6xl xs:text-7xl sm:text-8xl font-black text-slate-800/90 tracking-wider select-none pt-4 sm:pt-6 font-serif drop-shadow-sm">
+          <h1 className="relative z-10 text-6xl xs:text-7xl sm:text-8xl font-semibold text-slate-800/90 tracking-wider select-none pt-4 sm:pt-6 font-serif drop-shadow-sm">
             {statusCode}
           </h1>
         </div>
 
         {/* Content Box */}
         <div className="relative z-20 px-4 sm:px-8 pb-8 pt-0 -mt-6 sm:-mt-8 text-center bg-white">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2 font-serif">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight mb-2 font-serif">
             {title}
           </h2>
 
