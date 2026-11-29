@@ -233,17 +233,17 @@ export const ThemeToggle: React.FC = () => {
       title={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {/* Background Track Icons */}
-      <div className="w-full flex items-center justify-between px-1.5 pointer-events-none opacity-45">
-        <Moon className={`h-3 w-3 text-text-muted transition-opacity duration-150 ${isDark ? "opacity-0" : "opacity-100"}`} strokeWidth={1.5} />
-        <Sun className={`h-3 w-3 text-text-muted transition-opacity duration-150 ${!isDark ? "opacity-0" : "opacity-100"}`} strokeWidth={1.5} />
+      <div className="w-full flex items-center justify-between px-1.5 pointer-events-none opacity-40">
+        <Moon className={`h-3 w-3 text-cyan-400 transition-opacity duration-300 ${isDark ? "opacity-0" : "opacity-100"}`} />
+        <Sun className={`h-3.5 w-3.5 text-amber-500 transition-opacity duration-300 ${!isDark ? "opacity-0" : "opacity-100"}`} />
       </div>
 
-      {/* Toggle Knob */}
+      {/* 3D Liquid Jelly Knob */}
       <div className="liquid-toggle-knob">
         {isDark ? (
-          <Moon className="h-3 w-3" strokeWidth={1.5} />
+          <Moon className="h-3 w-3 text-cyan-200 drop-shadow-[0_0_4px_rgba(56,189,248,0.8)]" />
         ) : (
-          <Sun className="h-3 w-3" strokeWidth={1.5} />
+          <Sun className="h-3 w-3 text-white drop-shadow-[0_0_4px_rgba(251,191,36,0.9)]" />
         )}
       </div>
     </button>
