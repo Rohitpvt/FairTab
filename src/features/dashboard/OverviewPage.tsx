@@ -396,11 +396,13 @@ export const OverviewPage: React.FC = () => {
   }
 
   const activeGroupCount = groups.filter(g => g.status === "active").length;
+  const rawName = profile?.displayName || user?.displayName || user?.email?.split("@")[0];
+  const userName = rawName ? rawName.split(" ")[0] : "there";
 
   return (
     <PageContainer
-      title="Overview"
-      description="Shared balances, recent expenses, and pending settlements"
+      title={`Greetings, ${userName}!`}
+      description="Track shared balances, settle transactions and stay square."
       action={
         <div className="flex items-center gap-2">
           <Button variant="secondary" size="sm" onClick={triggerSync} className="flex gap-2">
