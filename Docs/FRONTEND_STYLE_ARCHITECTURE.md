@@ -92,27 +92,42 @@ src/styles/tokens.css
 
 ```css
 :root {
-  --color-bg-base: 224 38% 5%;
-  --color-bg-deep: 225 35% 7%;
+  /* Default Dark Theme: Warm Graphite Ledger */
+  --bg-base: 240 4% 8%;            /* #141415 Page background */
+  --bg-deep: 240 5% 6%;            /* #0f0f10 Deepest surface (sidebar) */
+  --surface-primary: 240 4% 10%;   /* #19191b Card */
+  --surface-secondary: 240 3% 14%; /* #232325 Raised / input / active row */
+  --surface-elevated: 240 4% 14%;  /* #232325 Modal & popover */
+  --surface-hover: 240 4% 17%;     /* #2a2a2d Interactive hover */
+  --border-color: 240 4% 19%;
 
-  --color-surface-primary: 224 32% 10%;
-  --color-surface-secondary: 222 29% 13%;
-  --color-surface-elevated: 222 26% 16%;
-  --color-surface-hover: 221 24% 19%;
+  --text-primary: 0 0% 93%;
+  --text-secondary: 240 3% 64%;
+  --text-muted: 240 3% 53%;
+  --text-disabled: 240 3% 35%;
 
-  --color-text-primary: 220 33% 97%;
-  --color-text-secondary: 220 18% 72%;
-  --color-text-muted: 221 13% 51%;
-  --color-text-disabled: 220 10% 38%;
+  --accent-gold: 48 72% 61%;       /* #e2c854 */
+  --accent-gold-hover: 48 72% 52%;
+  --accent-indigo: 246 100% 71%;
+  --accent-violet: 271 91% 65%;
+  --accent-cyan: 188 86% 53%;
 
-  --color-accent-indigo: 246 100% 71%;
-  --color-accent-violet: 271 91% 65%;
-  --color-accent-cyan: 188 86% 53%;
+  --success: 152 51% 53%;
+  --warning: 48 72% 61%;
+  --danger: 358 75% 59%;
+  --info: 205 65% 55%;
+}
 
-  --color-success: 158 64% 52%;
-  --color-warning: 43 96% 56%;
-  --color-danger: 350 89% 70%;
-  --color-info: 198 93% 60%;
+/* Light Theme: Warm Paper & Ink Ledger */
+.light {
+  --bg-base: 40 27% 95%;
+  --bg-deep: 38 25% 92%;
+  --surface-primary: 40 60% 99%;
+  --surface-secondary: 38 28% 91%;
+  --surface-elevated: 40 60% 99%;
+  --surface-hover: 38 22% 88%;
+  --border-color: 35 15% 84%;
+  --accent-gold: 43 82% 36%;
 }
 ```
 
@@ -136,11 +151,12 @@ Use a 4px base and an 8px dominant rhythm.
 
 ```css
 :root {
-  --radius-sm: 0.625rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.125rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1rem;
+  --radius-bento: 1rem;
   --radius-full: 9999px;
 }
 ```
@@ -149,10 +165,10 @@ Use a 4px base and an 8px dominant rhythm.
 
 ```css
 :root {
-  --duration-fast: 120ms;
+  --duration-fast: 140ms;
   --duration-standard: 180ms;
-  --duration-slow: 260ms;
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }
 ```
 
@@ -187,6 +203,8 @@ Use tabular numerals for balances, percentages, totals, and chart values:
   font-variant-numeric: tabular-nums lining-nums;
 }
 ```
+
+Inter is loaded as a variable font (`wght@100..900` in `index.html`) with calibrated weight tokens in `src/styles/globals.css` (`--font-weight-light: 310`, `--font-weight-normal: 412`, `--font-weight-medium: 515`, `--font-weight-semibold: 620`, `--font-weight-bold: 720`, `--font-weight-extrabold: 820`) and `text-rendering: optimizeLegibility`.
 
 Type hierarchy:
 

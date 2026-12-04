@@ -75,7 +75,7 @@ Domain algorithms must not import React or Firebase.
 
 ---
 
-## 5. Proposed repository structure
+## 5. Repository structure
 
 ```text
 FairTab/
@@ -83,60 +83,64 @@ FairTab/
 │   └── workflows/
 │       ├── ci.yml
 │       └── deploy-pages.yml
-├── docs/
+├── api/                         # Vercel serverless API endpoints
+├── Docs/
 │   ├── PRD.md
 │   ├── SDD.md
 │   └── ...
+├── e2e/                         # Playwright E2E tests
+├── functions/                   # Firebase Cloud Functions
+├── packages/
+│   └── domain/                  # Shared @fairtab/domain package (pure math, split & settlement engines)
 ├── public/
 │   ├── icons/
 │   ├── offline.html
-│   └── robots.txt
+│   └── favicon.svg
+├── scripts/
+│   └── verify-paths.js
 ├── src/
 │   ├── app/
-│   │   ├── App.tsx
-│   │   ├── providers/
-│   │   ├── router/
-│   │   └── bootstrap/
+│   │   ├── providers/           # AppActionProvider, NotificationProvider
 │   ├── components/
 │   │   ├── ui/
 │   │   ├── feedback/
+│   │   ├── legal/
 │   │   └── layout/
-│   ├── domain/
-│   │   ├── money/
-│   │   ├── expenses/
-│   │   ├── balances/
-│   │   ├── settlements/
-│   │   └── recurring/
 │   ├── features/
 │   │   ├── auth/
+│   │   ├── budgets/
 │   │   ├── dashboard/
+│   │   ├── error/
 │   │   ├── groups/
 │   │   ├── expenses/
+│   │   ├── insights/
+│   │   ├── invitations/
+│   │   ├── legal/
+│   │   ├── notifications/
+│   │   ├── onboarding/
 │   │   ├── settlements/
 │   │   ├── analytics/
 │   │   ├── receipts/
-│   │   ├── search/
 │   │   ├── recurring/
 │   │   └── settings/
 │   ├── infrastructure/
+│   │   ├── api/
 │   │   ├── firebase/
-│   │   ├── indexeddb/
-│   │   ├── pwa/
-│   │   └── logging/
-│   ├── services/
-│   │   ├── sync/
-│   │   ├── export/
-│   │   └── currency/
+│   │   ├── notifications/
+│   │   ├── offline/
+│   │   └── pwa/
 │   ├── hooks/
 │   ├── styles/
-│   ├── types/
 │   ├── test/
+│   ├── utils/
+│   ├── App.tsx
 │   ├── main.tsx
 │   └── sw.ts
 ├── firebase.json
 ├── firestore.indexes.json
 ├── firestore.rules
 ├── storage.rules
+├── vercel.json
 ├── vite.config.ts
 ├── package.json
 └── README.md

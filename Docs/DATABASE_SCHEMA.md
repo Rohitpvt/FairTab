@@ -55,6 +55,7 @@ interface AuditMetadata {
 users/{uid}
 users/{uid}/devices/{deviceId}
 users/{uid}/preferences/{documentId}
+users/{uid}/notifications/{notificationId}
 
 groups/{groupId}
 groups/{groupId}/members/{memberId}
@@ -67,7 +68,6 @@ groups/{groupId}/exchangeRates/{rateId}
 groups/{groupId}/balanceSnapshots/{snapshotId}
 
 invitations/{invitationId}
-notifications/{uid}/items/{notificationId}
 userGroupIndex/{uid}/groups/{groupId}
 ```
 

@@ -3,30 +3,30 @@
 ## 1. Navigation model
 
 ### Desktop
-Persistent left sidebar:
-- Overview
-- Groups
-- Expenses
-- Settlements
-- Analytics
-- Recurring
-- Notifications
-- Settings
+Persistent collapsible left sidebar:
+- Overview (`/overview`)
+- Groups (`/groups`)
+- Expenses (`/expenses`)
+- Settlements (`/settlements`)
+- Analytics & Insights (`/analytics`)
+- Budgets (`/budgets`)
+- Recurring (`/recurring`)
+- Notifications (`/notifications`) — displays real-time unseen notification count badge when unread/unseen items exist
+- Settings (`/settings`)
 
 Header:
-- current context/group selector;
-- global search/command palette;
-- sync state;
-- notifications;
-- user menu.
+- current page/context title;
+- global search/command palette (`Ctrl + K`);
+- 3D liquid dark/light theme toggle;
+- user profile avatar & name (routes to `/settings`).
 
 ### Mobile
 Bottom navigation:
 - Home (`/overview`)
 - Groups (`/groups`)
 - Add (Primary action modal trigger)
-- Activity (`/notifications`)
-- More (Slide-over drawer containing: Expenses, Settlements, Analytics, Budgets, Smart Insights, Recurring, and Sign Out)
+- Activity (`/notifications`) — displays real-time unseen notification count badge on the `Bell` icon when unseen items exist
+- More (Slide-over drawer containing: Expenses, Settlements, Analytics & Insights, Budgets, Recurring, Legal links, and Sign Out)
 
 Top header:
 - Profile Avatar & Name (Direct route to `/settings`)

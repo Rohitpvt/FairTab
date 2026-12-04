@@ -55,6 +55,11 @@ git clone https://github.com/Rohitpvt/FairTab.git && cd FairTab && npm install &
 - **Cross-Group Net Balance**: Instant high-level summary of your global financial position (what you are owed vs what you owe across all groups).
 - **Interactive Shared Activity Modal**: Breakdown of all mutual expenses and repayments between you and any specific friend.
 
+### 🔔 Real-Time Notifications & Unseen Badges
+- **Live Activity & Approval Alerts**: Real-time Firestore listener for group join requests and settlement approvals/resolutions.
+- **Unseen Count Badges**: Dynamic unread badge on the Notifications / Activity icon in both desktop sidebar and mobile navigation, automatically clearing when viewed.
+- **Web Push Alerts**: Service Worker push and device notification support for new expenses, budgets, and settlements.
+
 ### 🔐 Granular Role-Based Access Control (RBAC)
 - **Role Hierarchy**: `Owner` ➜ `Admin` ➜ `Member` ➜ `Viewer`.
 - **Security Rules**: Enforced cryptographically and backed by comprehensive Firestore Security Rules.
@@ -66,10 +71,10 @@ git clone https://github.com/Rohitpvt/FairTab.git && cd FairTab && npm install &
 | Domain | Technology |
 | :--- | :--- |
 | **Frontend Framework** | React 19 (Hooks, Context, Modern Concurrency) |
-| **Language & Types** | TypeScript 5+ (Strict mode, zero `any` policy) |
-| **Bundler & Build Tool** | Vite 6 + Rolldown |
-| **Styling & UI Design** | TailwindCSS + Vanilla Glassmorphism + Radix UI Primitives |
-| **Backend & Cloud** | Firebase (Firestore, Authentication, Cloud Functions, Storage, Hosting) |
+| **Language & Types** | TypeScript 6.0 (Strict mode, zero `any` policy) |
+| **Bundler & Build Tool** | Vite 8 + Rolldown |
+| **Styling & UI Design** | Tailwind CSS v4 + Warm Graphite/Paper Ledger Theme + Ambient Glassmorphism + Radix UI Primitives |
+| **Backend & Cloud** | Firebase (Firestore, Authentication, Cloud Functions, Storage, Hosting) + Vercel API |
 | **Local-First Database** | Dexie.js / IndexedDB Outbox Engine |
 | **Service Worker & PWA** | Vite PWA Plugin + Workbox |
 | **Icons & Feedback** | Lucide React + Sonner Toasts |
@@ -80,7 +85,7 @@ git clone https://github.com/Rohitpvt/FairTab.git && cd FairTab && npm install &
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js `18.x` or higher
+- Node.js `22.x` (pinned in `.nvmrc`; `18.x`+ supported)
 - npm `9.x` or higher
 - A Firebase Project (with Firestore, Authentication, and Storage enabled)
 
@@ -127,12 +132,19 @@ Open `http://localhost:5173` in your browser.
 | :--- | :--- |
 | `npm run dev` | Starts Vite development server with HMR |
 | `npm run lint` | Runs ESLint with zero-warning threshold (`--max-warnings=0`) |
-| `npm run build` | Compiles TypeScript and builds production distribution bundle |
+| `npm run typecheck` | Validates strict TypeScript compilation (`tsc -b --noEmit`) |
+| `npm test` | Runs Vitest unit and domain calculation test suites |
+| `npm run test:rules` | Runs Firestore Security Rules tests against the Firebase Emulator |
+| `npm run test:e2e` | Runs Playwright end-to-end tests against Firebase Emulators |
+| `npm run build` | Compiles TypeScript, builds production bundle, and verifies PWA asset paths |
 | `npm run preview` | Previews the production build locally |
 
 ---
 
 ## 🌐 Deployment
+
+### GitHub Pages (Automated CI/CD)
+Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which builds `@fairtab/domain` and `functions`, runs `lint`, `typecheck`, `test`, and `test:rules`, builds the Vite PWA bundle, and deploys to GitHub Pages.
 
 ### Deploying to Firebase Hosting
 1. Build the production application:

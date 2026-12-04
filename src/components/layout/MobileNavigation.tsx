@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { Home, Compass, Plus, Bell, Menu } from "lucide-react";
 
 import { triggerHaptic } from "../../utils/haptics";
+import { useUnseenNotifications } from "../../app/providers/NotificationProvider";
 
 export interface MobileNavigationProps {
   onAddClick: () => void;
@@ -24,6 +25,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   isMoreOpen = false,
 }) => {
   const location = useLocation();
+  const { unseenCount } = useUnseenNotifications();
 
   const isDrawerRoute = [
     "/expenses",
@@ -113,12 +115,23 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                   {isActive && (
                     <span className="absolute top-0 left-3 right-3 h-0.5 rounded-full bg-accent-gold" />
                   )}
-                  <Icon
-                    className={`h-[18px] w-[18px] ${
-                      isActive ? "text-accent-gold" : ""
-                    }`}
-                    strokeWidth={1.5}
-                  />
+                  <div className="relative">
+                    <Icon
+                      className={`h-[18px] w-[18px] ${
+                        isActive ? "text-accent-gold" : ""
+                      }`}
+                      strokeWidth={1.5}
+                    />
+                    {tab.path === "/notifications" && unseenCount > 0 && (
+                      <span
+                        data-testid="mobile-notification-badge"
+                        aria-label={`${unseenCount} unseen notifications`}
+                        className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-danger text-white text-[10px] font-bold leading-none flex items-center justify-center shadow-sm ring-2 ring-bg-deep financial-number"
+                      >
+                        {unseenCount > 99 ? "99+" : unseenCount}
+                      </span>
+                    )}
+                  </div>
                   <span className="text-[10px]">
                     {tab.label}
                   </span>

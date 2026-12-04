@@ -17,6 +17,7 @@ import { groupService } from "../../infrastructure/firebase/groupService";
 import type { UserGroupIndexDocument } from "../../features/groups/userGroupIndexSchema";
 
 import { useNotificationWatcher } from "../../hooks/useNotificationWatcher";
+import { NotificationProvider } from "../../app/providers/NotificationProvider";
 
 // Isolated dialog component to prevent AppShell and active routes from re-rendering when open state changes
 const AddExpenseDialog: React.FC = () => {
@@ -150,7 +151,8 @@ export const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen text-text-primary app-background selection:bg-accent-gold/25 relative">
+    <NotificationProvider>
+      <div className="flex flex-col min-h-screen text-text-primary app-background selection:bg-accent-gold/25 relative">
       {/* Liquid Ambient Light Blobs */}
       <div className="bg-mesh-container">
         <div className="ambient-blob ambient-blob-1" />
@@ -215,7 +217,8 @@ export const AppShell: React.FC = () => {
 
       {/* Isolated Mock Add Expense Dialog */}
       {isAddExpenseOpen && <AddExpenseDialog />}
-    </div>
+      </div>
+    </NotificationProvider>
   );
 };
 export default AppShell;

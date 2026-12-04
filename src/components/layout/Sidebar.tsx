@@ -15,6 +15,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { useAuth } from "../../features/auth/AuthProvider";
+import { useUnseenNotifications } from "../../app/providers/NotificationProvider";
 import { BrandLogo } from "../ui/BrandLogo";
 
 export interface SidebarProps {
@@ -27,6 +28,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleCollapse,
 }) => {
   const { signOut } = useAuth();
+  const { unseenCount } = useUnseenNotifications();
 
   const menuItems = [
     { label: "Overview", path: "/overview", icon: Home },
@@ -88,12 +90,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   {isActive && !isCollapsed && (
                     <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-accent-gold" />
                   )}
-                  <Icon
-                    className={`h-[18px] w-[18px] shrink-0 transition-colors duration-150 ${
-                      isActive ? "text-accent-gold" : "text-text-muted group-hover:text-text-secondary"
-                    }`}
-                    strokeWidth={1.5}
-                  />
+                  <div className="relative shrink-0">
+                    <Icon
+                      className={`h-[18px] w-[18px] transition-colors duration-150 ${
+                        isActive ? "text-accent-gold" : "text-text-muted group-hover:text-text-secondary"
+                      }`}
+                      strokeWidth={1.5}
+                    />
+                    {item.path === "/notifications" && unseenCount > 0 && isCollapsed && (
+                      <span
+                        data-testid="sidebar-notification-badge-collapsed"
+                        aria-label={`${unseenCount} unseen notifications`}
+                        className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-danger text-white text-[10px] font-bold leading-none flex items-center justify-center shadow-sm ring-2 ring-bg-deep financial-number"
+                      >
+                        {unseenCount > 99 ? "99+" : unseenCount}
+                      </span>
+                    )}
+                  </div>
                   <span
                     className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isCollapsed ? "max-w-0 opacity-0" : "max-w-[180px] opacity-100"
@@ -101,6 +114,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   >
                     {item.label}
                   </span>
+                  {item.path === "/notifications" && unseenCount > 0 && !isCollapsed && (
+                    <span
+                      data-testid="sidebar-notification-badge"
+                      aria-label={`${unseenCount} unseen notifications`}
+                      className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-danger text-white text-[11px] font-bold leading-none flex items-center justify-center shadow-sm financial-number"
+                    >
+                      {unseenCount > 99 ? "99+" : unseenCount}
+                    </span>
+                  )}
                 </>
               )}
             </NavLink>

@@ -113,25 +113,36 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Build Domain Package
+        run: npm run build -w @fairtab/domain
+
+      - name: Build Functions Package
+        run: npm run build --prefix functions
+
       - name: Lint
         run: npm run lint
 
       - name: Type check
         run: npm run typecheck
 
-      - name: Test
-        run: npm test -- --run
+      - name: Unit Tests
+        run: npm run test
+
+      - name: Firestore Security Rules Tests
+        run: npm run test:rules
 
       - name: Build
         run: npm run build
         env:
-          VITE_APP_BASE_PATH: /FairTab/
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_APP_BASE_PATH: ${{ vars.VITE_APP_BASE_PATH || '/FairTab/' }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://fairtab-api.vercel.app' }}
+          VITE_USE_FIREBASE_EMULATORS: ${{ vars.VITE_USE_FIREBASE_EMULATORS || 'false' }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID || 'fairtab-48340' }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_REQUIRE_EMAIL_VERIFICATION: ${{ vars.VITE_REQUIRE_EMAIL_VERIFICATION }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

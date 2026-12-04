@@ -42,9 +42,9 @@ Do not hardcode a stale Node version in this blueprint; select current supported
 ## 3. Design system requirements
 
 ### Theme
-- dark default;
-- optional light theme later;
-- theme persisted locally;
+- dark default (`Warm Graphite Ledger`);
+- light theme supported (`Warm Paper & Ink Ledger` via `.light` class and 3D liquid `ThemeToggle`);
+- theme persisted locally (`fairtab:theme`);
 - semantic tokens independent of raw colour classes.
 
 ### Glassmorphism
