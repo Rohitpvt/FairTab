@@ -47,7 +47,7 @@ export const BalanceProjectionCard: React.FC<BalanceProjectionCardProps> = ({
   }, [members, balances]);
 
   return (
-    <div className="glass-elevated border border-white/10 rounded-2xl p-6 text-left">
+    <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 text-left">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
           <Scale className="h-4 w-4 text-accent-cyan" />
@@ -68,9 +68,9 @@ export const BalanceProjectionCard: React.FC<BalanceProjectionCardProps> = ({
             <div
               key={member.id}
               onClick={() => onSelectMember?.(member)}
-              className={`flex items-center justify-between p-3 bg-white/[0.02] border border-white/5 rounded-xl transition-all ${
+              className={`flex items-center justify-between p-3 bg-surface-secondary border border-border-color/30 rounded-xl transition-all ${
                 onSelectMember
-                  ? "cursor-pointer hover:bg-white/[0.06] hover:border-white/15"
+                  ? "cursor-pointer hover:bg-surface-hover hover:border-border-color"
                   : ""
               }`}
               title={onSelectMember ? `View ${resolveName(member)}'s ledger & debts` : undefined}

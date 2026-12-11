@@ -36,7 +36,7 @@ export const ConflictResolutionDialog: React.FC<ConflictResolutionDialogProps> =
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 bg-background-primary/80 backdrop-blur-sm z-50 transition-opacity" />
-        <Dialog.Content className="dialog-content fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-4xl max-h-[90vh] overflow-y-auto bg-surface-primary border border-white/10 rounded-2xl p-6 shadow-2xl z-50 text-left flex flex-col gap-6">
+        <Dialog.Content className="dialog-content fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-4xl max-h-[90vh] overflow-y-auto bg-surface-primary border border-border-color/30 rounded-2xl p-6 shadow-2xl z-50 text-left flex flex-col gap-6">
           
           {/* Header */}
           <div className="flex justify-between items-start">
@@ -54,7 +54,7 @@ export const ConflictResolutionDialog: React.FC<ConflictResolutionDialogProps> =
               </div>
             </div>
             <Dialog.Close asChild>
-              <button className="p-1.5 text-text-muted hover:text-text-primary rounded-lg hover:bg-white/5 transition-colors">
+              <button className="p-1.5 text-text-muted hover:text-text-primary rounded-lg hover:bg-surface-hover transition-colors">
                 <X className="h-4 w-4" />
               </button>
             </Dialog.Close>
@@ -64,7 +64,7 @@ export const ConflictResolutionDialog: React.FC<ConflictResolutionDialogProps> =
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {/* Local Version Panel */}
             <div className="glass-elevated border border-accent-indigo/20 rounded-xl p-5 flex flex-col gap-4 bg-accent-indigo/[0.02]">
-              <div className="flex justify-between items-center border-b border-white/5 pb-2">
+              <div className="flex justify-between items-center border-b border-border-color/30 pb-2">
                 <span className="text-sm font-bold text-accent-indigo">Your Local Edit</span>
                 <span className="text-[10px] bg-accent-indigo/10 border border-accent-indigo/20 px-1.5 py-0.5 rounded text-accent-cyan font-mono">
                   v{serverData.version} &rarr; Local Draft
@@ -118,7 +118,7 @@ export const ConflictResolutionDialog: React.FC<ConflictResolutionDialogProps> =
 
             {/* Server Version Panel */}
             <div className="glass-elevated border border-accent-cyan/20 rounded-xl p-5 flex flex-col gap-4 bg-accent-cyan/[0.01]">
-              <div className="flex justify-between items-center border-b border-white/5 pb-2">
+              <div className="flex justify-between items-center border-b border-border-color/30 pb-2">
                 <span className="text-sm font-bold text-accent-cyan">Current Cloud Version</span>
                 <span className="text-[10px] bg-accent-cyan/10 border border-accent-cyan/20 px-1.5 py-0.5 rounded text-accent-cyan font-mono">
                   v{serverData.version} (Authoritative)
@@ -172,7 +172,7 @@ export const ConflictResolutionDialog: React.FC<ConflictResolutionDialogProps> =
           </div>
 
           {/* Resolutions */}
-          <div className="flex flex-col sm:flex-row gap-3 border-t border-white/5 pt-4">
+          <div className="flex flex-col sm:flex-row gap-3 border-t border-border-color/30 pt-4">
             <Button
               onClick={() => onResolve("reapply")}
               variant="gradient"

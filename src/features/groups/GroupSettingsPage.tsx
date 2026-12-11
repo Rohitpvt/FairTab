@@ -174,7 +174,7 @@ export const GroupSettingsPage: React.FC = () => {
 
         <div className="flex flex-col gap-6">
           {/* Edit Form */}
-          <div className="glass-elevated border border-white/10 rounded-2xl p-6 md:p-8">
+          <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 md:p-8">
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 text-left">
               {/* Group Name */}
               <div className="flex flex-col gap-2">
@@ -186,7 +186,7 @@ export const GroupSettingsPage: React.FC = () => {
                   type="text"
                   {...register("name")}
                   placeholder="e.g. Apartment bills"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
                 />
                 {errors.name && (
                   <span className="text-xs text-danger font-medium mt-0.5">{errors.name.message}</span>
@@ -203,7 +203,7 @@ export const GroupSettingsPage: React.FC = () => {
                   {...register("description")}
                   placeholder="Trips agenda or rent policies..."
                   rows={3}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors resize-none"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors resize-none"
                 />
                 {errors.description && (
                   <span className="text-xs text-danger font-medium mt-0.5">{errors.description.message}</span>
@@ -220,7 +220,7 @@ export const GroupSettingsPage: React.FC = () => {
                   <select
                     id="grp-type"
                     {...register("type")}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                   >
                     <option value="trip">✈️ Trip</option>
                     <option value="home">🏠 Home & Rent</option>
@@ -239,7 +239,7 @@ export const GroupSettingsPage: React.FC = () => {
                   <select
                     id="grp-currency"
                     {...register("baseCurrency")}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                   >
                     <option value="INR">INR (₹)</option>
                     <option value="USD">USD ($)</option>
@@ -251,7 +251,7 @@ export const GroupSettingsPage: React.FC = () => {
               </div>
 
               {/* Debt Simplification */}
-              <div className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-xl">
+              <div className="flex items-center justify-between p-4 bg-surface-secondary border border-border-color/30 rounded-xl">
                 <div className="flex flex-col gap-1 pr-4">
                   <div className="flex items-center gap-2">
                     <Landmark className="h-4 w-4 text-accent-indigo" />
@@ -265,12 +265,12 @@ export const GroupSettingsPage: React.FC = () => {
                   id="grp-simplify"
                   type="checkbox"
                   {...register("simplifyDebts")}
-                  className="w-4 h-4 rounded border-white/10 bg-white/5 text-accent-cyan focus:ring-accent-cyan"
+                  className="w-4 h-4 rounded border-border-color/30 bg-surface-secondary text-accent-cyan focus:ring-accent-cyan"
                 />
               </div>
 
               {/* Settlement Strategy */}
-              <div className="flex flex-col gap-2 p-4 bg-white/[0.02] border border-white/5 rounded-xl">
+              <div className="flex flex-col gap-2 p-4 bg-surface-secondary border border-border-color/30 rounded-xl">
                 <div className="flex items-center gap-2">
                   <HandCoins className="h-4 w-4 text-accent-cyan" />
                   <span className="text-sm font-semibold text-text-primary">Balance Calculation</span>
@@ -281,7 +281,7 @@ export const GroupSettingsPage: React.FC = () => {
                 <select
                   id="grp-strategy"
                   {...register("settlementStrategy")}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary text-sm focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary text-sm focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                 >
                   <option value="preserve_relationships">🔗 Preserve Relationships — shows who actually owes whom</option>
                   <option value="minimum_transactions">⚡ Minimum Transactions — fewest total payments</option>
@@ -318,7 +318,7 @@ export const GroupSettingsPage: React.FC = () => {
           {/* Export Group Data Section (Owner/Admin only) */}
           {(currentUserRole === "owner" || currentUserRole === "admin") && (
             <GlassPanel variant="standard" className="flex flex-col gap-4">
-              <div className="flex items-center gap-2 border-b border-white/5 pb-3">
+              <div className="flex items-center gap-2 border-b border-border-color/30 pb-3">
                 <Download className="h-5 w-5 text-success" />
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider text-left">
                   Export Group Data
@@ -369,7 +369,7 @@ export const GroupSettingsPage: React.FC = () => {
 
           {/* Danger Zone: Archive & Delete */}
           <div className="glass-elevated border border-danger/20 rounded-2xl p-6 text-left flex flex-col gap-4">
-            <h4 className="text-sm font-bold text-danger flex items-center gap-1.5 border-b border-white/5 pb-3">
+            <h4 className="text-sm font-bold text-danger flex items-center gap-1.5 border-b border-border-color/30 pb-3">
               <Trash2 className="h-4 w-4" /> Danger Zone
             </h4>
 
@@ -392,7 +392,7 @@ export const GroupSettingsPage: React.FC = () => {
             )}
 
             {currentUserRole === "owner" && (
-              <div className="flex justify-between items-center gap-4 border-t border-white/5 pt-4">
+              <div className="flex justify-between items-center gap-4 border-t border-border-color/30 pt-4">
                 <div className="pr-2">
                   <span className="text-xs font-semibold text-text-primary block">Delete Group</span>
                   <span className="text-[10px] text-text-muted">

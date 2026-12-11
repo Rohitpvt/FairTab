@@ -66,7 +66,7 @@ export const CreateGroupPage: React.FC = () => {
         </button>
 
         {/* Form Container */}
-        <div className="glass-elevated border border-white/10 rounded-2xl p-6 md:p-8">
+        <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 md:p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 text-left">
             {/* Group Name */}
             <div className="flex flex-col gap-2">
@@ -78,7 +78,7 @@ export const CreateGroupPage: React.FC = () => {
                 type="text"
                 {...register("name")}
                 placeholder="e.g. Europe Trip 2026, Apartment 4B"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
+                className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
               />
               {errors.name && (
                 <span className="text-xs text-danger font-medium mt-0.5">{errors.name.message}</span>
@@ -95,7 +95,7 @@ export const CreateGroupPage: React.FC = () => {
                 {...register("description")}
                 placeholder="Brief summary or trip agenda..."
                 rows={3}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors resize-none"
+                className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors resize-none"
               />
               {errors.description && (
                 <span className="text-xs text-danger font-medium mt-0.5">{errors.description.message}</span>
@@ -112,7 +112,7 @@ export const CreateGroupPage: React.FC = () => {
                 <select
                   id="grp-type"
                   {...register("type")}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                 >
                   <option value="trip">✈️ Trip</option>
                   <option value="home">🏠 Home & Rent</option>
@@ -131,7 +131,7 @@ export const CreateGroupPage: React.FC = () => {
                 <select
                   id="grp-currency"
                   {...register("baseCurrency")}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-3 text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                 >
                   <option value="INR">INR (₹)</option>
                   <option value="USD">USD ($)</option>
@@ -143,7 +143,7 @@ export const CreateGroupPage: React.FC = () => {
             </div>
 
             {/* Debt Simplification Toggle */}
-            <div className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-xl">
+            <div className="flex items-center justify-between p-4 bg-surface-secondary border border-border-color/30 rounded-xl">
               <div className="flex flex-col gap-1 pr-4">
                 <div className="flex items-center gap-2">
                   <Landmark className="h-4 w-4 text-accent-indigo" />
@@ -157,7 +157,7 @@ export const CreateGroupPage: React.FC = () => {
                 id="grp-simplify"
                 type="checkbox"
                 {...register("simplifyDebts")}
-                className="w-4 h-4 rounded border-white/10 bg-white/5 text-accent-cyan focus:ring-accent-cyan"
+                className="w-4 h-4 rounded border-border-color/30 bg-surface-secondary text-accent-cyan focus:ring-accent-cyan"
               />
             </div>
 

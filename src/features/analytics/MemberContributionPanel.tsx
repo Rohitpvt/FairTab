@@ -30,7 +30,7 @@ export const MemberContributionPanel: React.FC<MemberContributionPanelProps> = (
             const isCreditor = item.netMinor >= 0;
 
             return (
-              <div key={idx} role="listitem" className="flex flex-col gap-1.5 border-b border-white/5 pb-3 last:border-b-0 last:pb-0">
+              <div key={idx} role="listitem" className="flex flex-col gap-1.5 border-b border-border-color/30 pb-3 last:border-b-0 last:pb-0">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span className="text-text-primary truncate">{item.displayName}</span>
                   <div className="flex items-center gap-2">
@@ -44,7 +44,7 @@ export const MemberContributionPanel: React.FC<MemberContributionPanelProps> = (
                 <div className="grid grid-cols-1 sm:grid-cols-2 text-[10px] text-text-muted gap-2">
                   <div>
                     <span>Paid: {formatAmount(item.paidMinor)}</span>
-                    <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden mt-1">
+                    <div className="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden mt-1">
                       <div
                         style={{ width: `${paidPercent}%` }}
                         className="h-full bg-accent-indigo"

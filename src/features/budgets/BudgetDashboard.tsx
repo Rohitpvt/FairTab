@@ -233,7 +233,7 @@ export const BudgetDashboard: React.FC = () => {
     >
       <div className="flex flex-col gap-6">
         {/* Top selector filter bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-secondary border border-border-color/30 p-4 rounded-xl backdrop-blur-md">
           <div className="flex items-center gap-3">
             <label htmlFor="budget-group-select" className="text-xs font-bold text-text-secondary uppercase tracking-wider">
               Select Group:
@@ -242,7 +242,7 @@ export const BudgetDashboard: React.FC = () => {
               id="budget-group-select"
               value={selectedGroupId}
               onChange={handleGroupChange}
-              className="bg-background-dark border border-white/15 text-text-primary text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-accent-indigo"
+              className="bg-background-dark border border-border-color/30 text-text-primary text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-accent-indigo"
             >
               {activeGroups.map((g) => (
                 <option key={g.groupId} value={g.groupId}>
@@ -279,7 +279,7 @@ export const BudgetDashboard: React.FC = () => {
             <BudgetCardSkeleton />
           </div>
         ) : activeGroups.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 border border-white/5 rounded-xl bg-white/5 text-center">
+          <div className="flex flex-col items-center justify-center py-16 border border-border-color/30 rounded-xl bg-surface-secondary text-center">
             <Wallet className="h-10 w-10 text-text-muted mb-2" />
             <p className="text-sm font-semibold text-text-secondary">No groups configured.</p>
             <p className="text-xs text-text-muted mt-1">Join a group to manage budgets.</p>
@@ -307,7 +307,7 @@ export const BudgetDashboard: React.FC = () => {
               ))}
 
               {budgetProgresses.length === 0 && (
-                <div className="col-span-full py-16 border border-dashed border-white/10 rounded-xl bg-white/5 flex flex-col items-center justify-center text-center">
+                <div className="col-span-full py-16 border border-dashed border-border-color/30 rounded-xl bg-surface-secondary flex flex-col items-center justify-center text-center">
                   <Wallet className="h-8 w-8 text-text-muted mb-2" />
                   <p className="text-sm font-semibold text-text-secondary">No active budgets.</p>
                   <p className="text-xs text-text-muted mt-1">Define an overall or category-specific budget to track spending.</p>

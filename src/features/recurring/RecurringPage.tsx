@@ -285,7 +285,7 @@ export const RecurringPage: React.FC = () => {
             <select
               value={selectedGroupId}
               onChange={handleGroupChange}
-              className="w-full pl-3.5 pr-10 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer"
+              className="w-full pl-3.5 pr-10 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer"
             >
               <option value="" disabled>-- Select Group --</option>
               {groups.map((g) => (
@@ -468,7 +468,7 @@ export const RecurringPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-5 border-t sm:border-none pt-3 sm:pt-0 border-white/5">
+                    <div className="flex items-center justify-between sm:justify-end gap-5 border-t sm:border-none pt-3 sm:pt-0 border-border-color/30">
                       <div className="text-left sm:text-right">
                         <span className="text-base font-bold text-text-primary financial-number">
                           {formatCurrency(temp.amountMinor, temp.currency)}
@@ -480,7 +480,7 @@ export const RecurringPage: React.FC = () => {
                       <button
                         onClick={() => handleToggleTemplate(temp)}
                         className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-cyan ${
-                          temp.status === "active" ? "bg-accent-indigo" : "bg-white/10"
+                          temp.status === "active" ? "bg-accent-indigo" : "bg-surface-secondary"
                         }`}
                         aria-label={`Toggle active status for ${temp.title}`}
                       >
@@ -649,7 +649,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Broadband Subscription"
-              className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+              className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
             />
           </div>
 
@@ -659,7 +659,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Monthly broadband split"
-              className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+              className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
             />
           </div>
 
@@ -669,7 +669,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c.value} value={c.value}>{c.label}</option>
@@ -681,7 +681,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none"
               >
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
@@ -701,7 +701,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none"
               />
             </div>
             <div>
@@ -709,7 +709,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
               <select
                 value={splitMethod}
                 onChange={(e) => setSplitMethod(e.target.value as any)}
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none"
               >
                 <option value="equal">Split Equally</option>
                 <option value="exact">Exact Amounts</option>
@@ -718,13 +718,13 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
           </div>
 
           {/* Schedule parameters */}
-          <div className="grid grid-cols-3 gap-3 border-t border-white/5 pt-3">
+          <div className="grid grid-cols-3 gap-3 border-t border-border-color/30 pt-3">
             <div>
               <label className="block text-xs font-semibold text-text-secondary mb-1">Frequency</label>
               <select
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value as any)}
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-xs text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-xs text-text-primary focus:outline-none"
               >
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
@@ -740,7 +740,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
                 required
                 value={interval}
                 onChange={(e) => setIntervalVal(e.target.value)}
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-xs text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-xs text-text-primary focus:outline-none"
               />
             </div>
             <div>
@@ -750,7 +750,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
                 required
                 value={startLocalDate}
                 onChange={(e) => setStartLocalDate(e.target.value)}
-                className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-xs text-text-primary focus:outline-none"
+                className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-xs text-text-primary focus:outline-none"
               />
             </div>
           </div>
@@ -762,7 +762,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
               required
               value={timeZone}
               onChange={(e) => setTimeZone(e.target.value)}
-              className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-xs text-text-primary focus:outline-none"
+              className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-xs text-text-primary focus:outline-none"
             />
           </div>
 
@@ -772,7 +772,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
             <select
               value={payers[0]?.memberId || ""}
               onChange={(e) => setPayers([{ memberId: e.target.value, amountMinor: 0 }])}
-              className="w-full px-3 py-2 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none"
+              className="w-full px-3 py-2 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none"
             >
               {members.map((m) => (
                 <option key={m.id} value={m.id}>{resolveName(m)}</option>
@@ -782,7 +782,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
 
           {/* Exact amount splits listing if splitMethod is exact */}
           {splitMethod === "exact" && (
-            <div className="border-t border-white/5 pt-3">
+            <div className="border-t border-border-color/30 pt-3">
               <label className="block text-xs font-semibold text-text-secondary mb-1.5">Participant Splits</label>
               <div className="flex flex-col gap-2 max-h-40 overflow-y-auto">
                 {splits.map((s, idx) => {
@@ -800,7 +800,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
                           newSplits[idx].amountMinor = val;
                           setSplits(newSplits);
                         }}
-                        className="w-24 px-2 py-1 bg-surface-primary border border-white/10 rounded text-right"
+                        className="w-24 px-2 py-1 bg-surface-primary border border-border-color/30 rounded text-right"
                       />
                     </div>
                   );
@@ -809,7 +809,7 @@ const CreateTemplateModal: React.FC<CreateTemplateModalProps> = ({
             </div>
           )}
 
-          <div className="flex gap-2 justify-end border-t border-white/5 pt-4">
+          <div className="flex gap-2 justify-end border-t border-border-color/30 pt-4">
             <Button variant="secondary" onClick={onClose} type="button">Cancel</Button>
             <Button variant="gradient" type="submit">Create Template</Button>
           </div>
@@ -873,7 +873,7 @@ const EditSplitsModal: React.FC<EditSplitsModalProps> = ({
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="p-3 bg-white/5 rounded-lg text-xs text-text-secondary">
+          <div className="p-3 bg-surface-secondary rounded-lg text-xs text-text-secondary">
             <span className="font-semibold">Template amount:</span> {formatCurrency(template.amountMinor, template.currency)}
           </div>
 
@@ -895,7 +895,7 @@ const EditSplitsModal: React.FC<EditSplitsModalProps> = ({
                         newSplits[idx].amountMinor = val;
                         setSplits(newSplits);
                       }}
-                      className="w-24 px-2 py-1.5 bg-surface-primary border border-white/10 rounded text-right"
+                      className="w-24 px-2 py-1.5 bg-surface-primary border border-border-color/30 rounded text-right"
                     />
                     <span className="text-text-muted">{template.currency}</span>
                   </div>
@@ -904,7 +904,7 @@ const EditSplitsModal: React.FC<EditSplitsModalProps> = ({
             })}
           </div>
 
-          <div className="flex gap-2 justify-end border-t border-white/5 pt-4">
+          <div className="flex gap-2 justify-end border-t border-border-color/30 pt-4">
             <Button variant="secondary" onClick={onClose} type="button">Cancel</Button>
             <Button variant="gradient" type="submit">Submit & Approve</Button>
           </div>

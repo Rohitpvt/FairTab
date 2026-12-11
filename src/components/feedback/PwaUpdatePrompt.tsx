@@ -138,7 +138,7 @@ export const PwaUpdatePrompt: React.FC = () => {
     <div
       role="alert"
       aria-live="assertive"
-      className="fixed bottom-20 left-4 right-4 md:left-auto md:right-6 md:bottom-6 max-w-sm glass-elevated border border-white/10 rounded-xl p-4 shadow-2xl flex flex-col gap-3 z-50 transition-all duration-200"
+      className="fixed bottom-20 left-4 right-4 md:left-auto md:right-6 md:bottom-6 max-w-sm glass-elevated border border-border-color/30 rounded-xl p-4 shadow-2xl flex flex-col gap-3 z-50 transition-all duration-200"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
@@ -161,7 +161,7 @@ export const PwaUpdatePrompt: React.FC = () => {
         {showOffline && (
           <button
             onClick={closeOfflineToast}
-            className="p-1 rounded-full text-text-secondary hover:bg-white/5 hover:text-text-primary transition-colors cursor-pointer min-w-[28px] min-h-[28px] flex items-center justify-center"
+            className="p-1 rounded-full text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors cursor-pointer min-w-[28px] min-h-[28px] flex items-center justify-center"
             aria-label="Close notification"
           >
             <X className="h-3.5 w-3.5" />

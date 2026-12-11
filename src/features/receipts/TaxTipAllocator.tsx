@@ -119,9 +119,9 @@ export const TaxTipAllocator: React.FC<TaxTipAllocatorProps> = ({
   return (
     <div className="space-y-4">
       <h3 className="text-sm font-semibold text-white/80">Pro-rata Tax & Tip Allocation</h3>
-      <div className="overflow-x-auto border border-white/10 rounded-lg">
-        <table className="min-w-full divide-y divide-white/10 text-left text-xs">
-          <thead className="bg-white/5 text-white/60">
+      <div className="overflow-x-auto border border-border-color/30 rounded-lg">
+        <table className="min-w-full divide-y divide-border-color/20 text-left text-xs">
+          <thead className="bg-surface-secondary text-white/60">
             <tr>
               <th className="px-4 py-2 font-medium">Participant ID</th>
               <th className="px-4 py-2 font-medium text-right">Items Share</th>
@@ -131,11 +131,11 @@ export const TaxTipAllocator: React.FC<TaxTipAllocatorProps> = ({
               <th className="px-4 py-2 font-medium text-right">Total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/10 text-white/80">
+          <tbody className="divide-y divide-border-color/20 text-white/80">
             {memberIds.map((id) => {
               const item = allocations[id];
               return (
-                <tr key={id} className="hover:bg-white/5">
+                <tr key={id} className="hover:bg-surface-hover">
                   <td className="px-4 py-2 font-mono">{id}</td>
                   <td className="px-4 py-2 text-right">{(item.base / 100).toFixed(2)}</td>
                   <td className="px-4 py-2 text-right text-amber-300">+{(item.tax / 100).toFixed(2)}</td>

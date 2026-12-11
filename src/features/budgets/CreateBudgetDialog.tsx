@@ -91,7 +91,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
             placeholder="e.g. Monthly Grocery Cap"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+            className="bg-surface-secondary border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
           />
         </div>
 
@@ -108,7 +108,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
                   setMemberId(activeMembers[0].id);
                 }
               }}
-              className="bg-background-dark border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-background-dark border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             >
               <option value="overall">Overall Group</option>
               <option value="category">Category-Specific</option>
@@ -126,7 +126,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
               placeholder="0.00"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-surface-secondary border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             />
           </div>
         </div>
@@ -138,7 +138,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
               id="budget-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as ExpenseCategory)}
-              className="bg-background-dark border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-background-dark border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -156,7 +156,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
               id="budget-member"
               value={memberId}
               onChange={(e) => setMemberId(e.target.value)}
-              className="bg-background-dark border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-background-dark border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             >
               {activeMembers.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -174,7 +174,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
               id="budget-period"
               value={period}
               onChange={(e) => setPeriod(e.target.value as "weekly" | "monthly" | "custom")}
-              className="bg-background-dark border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-background-dark border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             >
               <option value="weekly">Weekly</option>
               <option value="monthly">Monthly</option>
@@ -190,7 +190,7 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
               required
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-surface-secondary border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             />
           </div>
         </div>
@@ -204,12 +204,12 @@ export const CreateBudgetDialog: React.FC<CreateBudgetDialogProps> = ({
               required
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="bg-white/5 border border-white/10 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
+              className="bg-surface-secondary border border-border-color/30 rounded-lg p-2.5 text-xs text-text-primary focus:outline-none focus:border-accent-indigo"
             />
           </div>
         )}
 
-        <div className="flex items-center justify-end gap-2 mt-2 pt-3 border-t border-white/5">
+        <div className="flex items-center justify-end gap-2 mt-2 pt-3 border-t border-border-color/30">
           <Button variant="ghost" type="button" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>

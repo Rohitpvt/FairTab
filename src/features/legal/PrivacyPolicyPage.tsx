@@ -9,7 +9,7 @@ export const PrivacyPolicyPage: React.FC = () => {
     <div className="min-h-screen text-text-primary app-background p-4 sm:p-8 flex justify-center selection:bg-accent-cyan/30">
       <div className="w-full max-w-4xl flex flex-col gap-6">
         {/* Header & Back Navigation */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-border-color/30 pb-4">
           <Link
             to="/"
             className="flex items-center gap-2 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-accent-cyan rounded-lg p-1"
@@ -121,7 +121,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         </div>
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between text-xs text-text-muted border-t border-white/10 pt-4 mt-2">
+        <div className="flex flex-wrap items-center justify-between text-xs text-text-muted border-t border-border-color/30 pt-4 mt-2">
           <p>© 2026 FairTab. All rights reserved.</p>
           <div className="flex gap-4">
             <Link to="/terms" className="hover:text-text-primary transition-colors">Terms of Service</Link>

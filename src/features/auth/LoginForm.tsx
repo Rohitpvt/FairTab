@@ -118,7 +118,7 @@ export const LoginForm: React.FC = () => {
             autoComplete="email"
             placeholder="name@example.com"
             className={`px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan ${
-              errors.email ? "border-danger" : "border-white/10"
+              errors.email ? "border-danger" : "border-border-color/30"
             }`}
             aria-invalid={errors.email ? "true" : "false"}
             aria-describedby={errors.email ? "login-email-error" : undefined}
@@ -151,7 +151,7 @@ export const LoginForm: React.FC = () => {
               autoComplete="current-password"
               placeholder="••••••••"
               className={`w-full px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan pr-10 ${
-                errors.password ? "border-danger" : "border-white/10"
+                errors.password ? "border-danger" : "border-border-color/30"
               }`}
               aria-invalid={errors.password ? "true" : "false"}
               aria-describedby={errors.password ? "login-password-error" : undefined}
@@ -178,7 +178,7 @@ export const LoginForm: React.FC = () => {
           <input
             id="remember-device"
             type="checkbox"
-            className="w-4 h-4 bg-surface-primary border border-white/10 rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer"
+            className="w-4 h-4 bg-surface-primary border border-border-color/30 rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer"
             {...register("rememberDevice")}
           />
           <div className="flex flex-col text-xs leading-normal">
@@ -205,9 +205,9 @@ export const LoginForm: React.FC = () => {
 
       {/* Divider */}
       <div className="flex items-center gap-3 my-1">
-        <div className="flex-1 h-px bg-white/5" />
+        <div className="flex-1 h-px bg-surface-secondary" />
         <span className="text-xxs text-text-muted uppercase tracking-wider font-semibold">Or continue with</span>
-        <div className="flex-1 h-px bg-white/5" />
+        <div className="flex-1 h-px bg-surface-secondary" />
       </div>
 
       {/* Google Provider Button */}

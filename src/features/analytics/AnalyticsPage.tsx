@@ -412,7 +412,7 @@ export const AnalyticsPage: React.FC = () => {
                 ))}
 
                 {displayInsights.length === 0 && (
-                  <div className="col-span-full py-10 px-6 border border-dashed border-white/15 rounded-2xl bg-white/5 flex flex-col items-center justify-center text-center backdrop-blur-sm">
+                  <div className="col-span-full py-10 px-6 border border-dashed border-border-color/30 rounded-2xl bg-surface-secondary flex flex-col items-center justify-center text-center backdrop-blur-sm">
                     <div className="p-3 rounded-full bg-emerald-500/10 text-emerald-400 mb-2 border border-emerald-500/20">
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
@@ -427,7 +427,7 @@ export const AnalyticsPage: React.FC = () => {
 
             {/* 3. Deep Visual Charts & Breakdown Analysis */}
             <section className="flex flex-col gap-4">
-              <div className="flex items-center gap-2.5 border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2.5 border-b border-border-color/30 pb-3">
                 <div className="p-2 rounded-xl bg-accent-indigo/15 text-accent-indigo dark:text-accent-cyan border border-accent-indigo/25">
                   <BarChart2 className="h-4 w-4" />
                 </div>

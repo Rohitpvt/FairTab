@@ -147,7 +147,7 @@ export const ExportAnalyticsDialog: React.FC<ExportAnalyticsDialogProps> = ({
               className={`p-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                 exportType === "expenses"
                   ? "bg-accent-indigo/25 border-accent-indigo text-text-primary"
-                  : "bg-white/5 border-white/10 text-text-muted hover:text-text-primary"
+                  : "bg-surface-secondary border-border-color/30 text-text-muted hover:text-text-primary"
               }`}
             >
               <FileSpreadsheet className="h-4 w-4" />
@@ -158,7 +158,7 @@ export const ExportAnalyticsDialog: React.FC<ExportAnalyticsDialogProps> = ({
               className={`p-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                 exportType === "settlements"
                   ? "bg-accent-indigo/25 border-accent-indigo text-text-primary"
-                  : "bg-white/5 border-white/10 text-text-muted hover:text-text-primary"
+                  : "bg-surface-secondary border-border-color/30 text-text-muted hover:text-text-primary"
               }`}
             >
               <FileSpreadsheet className="h-4 w-4" />
@@ -175,7 +175,7 @@ export const ExportAnalyticsDialog: React.FC<ExportAnalyticsDialogProps> = ({
               className={`p-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                 format === "csv"
                   ? "bg-accent-indigo/25 border-accent-indigo text-text-primary"
-                  : "bg-white/5 border-white/10 text-text-muted hover:text-text-primary"
+                  : "bg-surface-secondary border-border-color/30 text-text-muted hover:text-text-primary"
               }`}
             >
               <FileSpreadsheet className="h-4 w-4" />
@@ -186,7 +186,7 @@ export const ExportAnalyticsDialog: React.FC<ExportAnalyticsDialogProps> = ({
               className={`p-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                 format === "json"
                   ? "bg-accent-indigo/25 border-accent-indigo text-text-primary"
-                  : "bg-white/5 border-white/10 text-text-muted hover:text-text-primary"
+                  : "bg-surface-secondary border-border-color/30 text-text-muted hover:text-text-primary"
               }`}
             >
               <FileJson className="h-4 w-4" />
@@ -195,7 +195,7 @@ export const ExportAnalyticsDialog: React.FC<ExportAnalyticsDialogProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 mt-2 pt-3 border-t border-white/5">
+        <div className="flex items-center justify-end gap-2 mt-2 pt-3 border-t border-border-color/30">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>

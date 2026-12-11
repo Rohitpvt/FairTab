@@ -90,7 +90,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({
         {getBalanceText()}
       </div>
 
-      <div className="flex items-center justify-between mt-2 pt-3 border-t border-white/5">
+      <div className="flex items-center justify-between mt-2 pt-3 border-t border-border-color/30">
         <AvatarGroup members={members} max={3} />
         <span className="text-xs text-text-muted" aria-label={`Last active ${lastActivity}`}>
           {lastActivity}

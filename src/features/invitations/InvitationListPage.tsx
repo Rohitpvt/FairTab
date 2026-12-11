@@ -106,7 +106,7 @@ export const InvitationListPage: React.FC = () => {
             return (
               <div
                 key={invite.id}
-                className="glass-elevated border border-white/10 rounded-2xl p-6 text-left flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300 hover:border-white/20"
+                className="glass-elevated border border-border-color/30 rounded-2xl p-6 text-left flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300 hover:border-border-color"
               >
                 {/* Details */}
                 <div className="flex flex-col gap-1">
@@ -136,7 +136,7 @@ export const InvitationListPage: React.FC = () => {
                     onClick={() => handleDecline(invite.id)}
                     variant="ghost"
                     size="sm"
-                    className="flex-1 sm:flex-initial text-danger hover:bg-danger/5 border border-white/10 rounded-xl"
+                    className="flex-1 sm:flex-initial text-danger hover:bg-danger/5 border border-border-color/30 rounded-xl"
                     disabled={isProcessing || isExpired}
                   >
                     <X className="h-4 w-4 mr-1.5" />

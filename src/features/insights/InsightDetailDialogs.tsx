@@ -32,7 +32,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
       case "category_spike":
         return (
           <div className="flex flex-col gap-4 text-xs">
-            <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-surface-secondary border border-border-color/30 rounded-lg">
               <TrendingUp className="h-5 w-5 text-accent-indigo" />
               <div>
                 <p className="font-semibold text-text-primary">Spike Detection Details</p>
@@ -41,13 +41,13 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Current Month Spend</span>
                 <p className="text-sm font-bold text-text-primary mt-1">
                   {formatMinor(Number(vals.currentMtdSpend || 0))}
                 </p>
               </div>
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Historical Average</span>
                 <p className="text-sm font-bold text-text-secondary mt-1">
                   {formatMinor(Number(vals.baselineMtdSpend || 0))}
@@ -55,7 +55,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3.5 rounded-lg border border-white/5 flex flex-col gap-2">
+            <div className="bg-surface-secondary p-3.5 rounded-lg border border-border-color/30 flex flex-col gap-2">
               <p className="font-semibold text-text-primary">Calculation Formula:</p>
               <code className="bg-black/30 p-2 rounded text-[10px] text-accent-indigo font-mono block">
                 Increase = (Current - Baseline) / Baseline = {String(vals.percentIncrease)}%
@@ -70,7 +70,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
       case "mom_anomaly":
         return (
           <div className="flex flex-col gap-4 text-xs">
-            <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-surface-secondary border border-border-color/30 rounded-lg">
               <AlertTriangle className="h-5 w-5 text-amber-400" />
               <div>
                 <p className="font-semibold text-text-primary">Group Anomaly Details</p>
@@ -79,13 +79,13 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Current Month Total</span>
                 <p className="text-sm font-bold text-text-primary mt-1">
                   {formatMinor(Number(vals.currentMtdSpend || 0))}
                 </p>
               </div>
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Historical Average</span>
                 <p className="text-sm font-bold text-text-secondary mt-1">
                   {formatMinor(Number(vals.baselineMtdSpend || 0))}
@@ -93,7 +93,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3.5 rounded-lg border border-white/5 flex flex-col gap-2">
+            <div className="bg-surface-secondary p-3.5 rounded-lg border border-border-color/30 flex flex-col gap-2">
               <p className="font-semibold text-text-primary">Calculation Formula:</p>
               <code className="bg-black/30 p-2 rounded text-[10px] text-amber-400 font-mono block">
                 MoM Increase = (Current - Baseline) / Baseline = {String(vals.percentIncrease)}%
@@ -108,7 +108,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
       case "budget_risk":
         return (
           <div className="flex flex-col gap-4 text-xs">
-            <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-surface-secondary border border-border-color/30 rounded-lg">
               <Layers className="h-5 w-5 text-accent-indigo" />
               <div>
                 <p className="font-semibold text-text-primary">Budget Risk Details</p>
@@ -117,13 +117,13 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Budget Limit</span>
                 <p className="text-sm font-bold text-text-primary mt-1">
                   {formatMinor(Number(vals.limitMinor || 0))}
                 </p>
               </div>
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Amount Spent</span>
                 <p className="text-sm font-bold text-text-secondary mt-1">
                   {formatMinor(Number(vals.spentMinor || 0))}
@@ -131,13 +131,13 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3.5 rounded-lg border border-white/5 flex flex-col gap-3">
+            <div className="bg-surface-secondary p-3.5 rounded-lg border border-border-color/30 flex flex-col gap-3">
               <p className="font-semibold text-text-primary">Risk Indicators:</p>
               <div className="flex justify-between items-center text-[11px] text-text-secondary">
                 <span>Budget Spent:</span>
                 <span className="font-bold text-text-primary">{String(vals.spentPercent ?? 100)}%</span>
               </div>
-              <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-surface-secondary h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-accent-indigo h-full rounded-full"
                   style={{ width: `${Math.min(100, Number(vals.spentPercent ?? 100))}%` }}
@@ -148,7 +148,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
                 <span>Time Elapsed:</span>
                 <span className="font-bold text-text-primary">{String(vals.elapsedPercent ?? 100)}%</span>
               </div>
-              <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-surface-secondary h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-accent-indigo h-full rounded-full opacity-60"
                   style={{ width: `${Math.min(100, Number(vals.elapsedPercent ?? 100))}%` }}
@@ -165,7 +165,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
       case "contribution_imbalance":
         return (
           <div className="flex flex-col gap-4 text-xs">
-            <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-surface-secondary border border-border-color/30 rounded-lg">
               <UserCheck className="h-5 w-5 text-accent-indigo" />
               <div>
                 <p className="font-semibold text-text-primary">Contribution Balance Details</p>
@@ -173,7 +173,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3.5 rounded-lg border border-white/5 flex flex-col gap-2">
+            <div className="bg-surface-secondary p-3.5 rounded-lg border border-border-color/30 flex flex-col gap-2">
               <span className="text-[10px] text-text-muted uppercase tracking-wide">Net Member Position</span>
               <p className="text-lg font-bold text-text-primary">
                 {formatMinor(Number(vals.netBalanceMinor || 0))}
@@ -188,7 +188,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
       case "recurring_change":
         return (
           <div className="flex flex-col gap-4 text-xs">
-            <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-surface-secondary border border-border-color/30 rounded-lg">
               <RefreshCw className="h-5 w-5 text-accent-indigo" />
               <div>
                 <p className="font-semibold text-text-primary">Recurring Deviation Details</p>
@@ -197,13 +197,13 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Occurrence Cost</span>
                 <p className="text-sm font-bold text-text-primary mt-1">
                   {formatMinor(Number(vals.actualAmountMinor || 0))}
                 </p>
               </div>
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-center">
+              <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-center">
                 <span className="text-[10px] text-text-muted uppercase tracking-wide">Template Baseline</span>
                 <p className="text-sm font-bold text-text-secondary mt-1">
                   {formatMinor(Number(vals.baselineAmountMinor || 0))}
@@ -211,7 +211,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3.5 rounded-lg border border-white/5 flex flex-col gap-2">
+            <div className="bg-surface-secondary p-3.5 rounded-lg border border-border-color/30 flex flex-col gap-2">
               <span className="text-[10px] text-text-muted uppercase tracking-wide">Deviation Ratio</span>
               <p className="text-lg font-bold text-text-primary">
                 +{String(vals.deviationPercent)}%
@@ -234,7 +234,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3 rounded-lg border border-white/5 flex flex-col gap-2">
+            <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 flex flex-col gap-2">
               <p className="font-semibold text-text-primary">Comparison Metrics:</p>
               <ul className="list-disc list-inside text-text-muted flex flex-col gap-1 text-[11px]">
                 <li>Amount: {formatMinor(Number(vals.amountMinor || 0))} ({String(vals.currency)})</li>
@@ -244,7 +244,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </ul>
             </div>
 
-            <div className="bg-white/5 p-3 rounded-lg border border-white/5 text-[10px] text-text-muted italic leading-relaxed">
+            <div className="bg-surface-secondary p-3 rounded-lg border border-border-color/30 text-[10px] text-text-muted italic leading-relaxed">
               * Important: FairTab will never automatically delete, merge, void, or edit ledger entries. You must manually verify if these represent separate valid charges or a double-entry error, then void the duplicate if necessary.
             </div>
           </div>
@@ -254,7 +254,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
       default:
         return (
           <div className="flex flex-col gap-4 text-xs">
-            <div className="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex items-center gap-3 p-3 bg-surface-secondary border border-border-color/30 rounded-lg">
               <Calendar className="h-5 w-5 text-accent-indigo" />
               <div>
                 <p className="font-semibold text-text-primary">Spending Trend Details</p>
@@ -262,7 +262,7 @@ export const InsightExplanationDialog: React.FC<InsightExplanationDialogProps> =
               </div>
             </div>
 
-            <div className="bg-white/5 p-3.5 rounded-lg border border-white/5 flex flex-col gap-2">
+            <div className="bg-surface-secondary p-3.5 rounded-lg border border-border-color/30 flex flex-col gap-2">
               <span className="text-[10px] text-text-muted uppercase tracking-wide">Average Trend Change</span>
               <p className="text-lg font-bold text-text-primary">
                 {Number(vals.averageMomChangePercent || 0) >= 0 ? "+" : ""}

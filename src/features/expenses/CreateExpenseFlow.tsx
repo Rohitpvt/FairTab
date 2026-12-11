@@ -104,7 +104,7 @@ export const CreateExpenseFlow: React.FC = () => {
       title="Add Expense"
       description={`Record a shared transaction for group ${group.name}.`}
     >
-      <div className="max-w-2xl mx-auto glass-elevated border border-white/10 rounded-2xl p-6">
+      <div className="max-w-2xl mx-auto glass-elevated border border-border-color/30 rounded-2xl p-6">
         <ExpenseForm
           members={members}
           baseCurrency={group.baseCurrency}

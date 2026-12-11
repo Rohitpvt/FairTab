@@ -84,7 +84,7 @@ export const SettlementsPage: React.FC = () => {
       <PageContainer title="Reconcile Settlements" description="Preparing debt optimization engine...">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 flex flex-col gap-4">
-            <div className="glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-4">
               <Skeleton className="h-6 w-48" />
               <div className="flex flex-col gap-3">
                 <Skeleton className="h-20 w-full rounded-xl" />
@@ -93,7 +93,7 @@ export const SettlementsPage: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="glass-standard border border-white/10 rounded-2xl p-5 flex flex-col gap-3">
+            <div className="glass-standard border border-border-color/30 rounded-2xl p-5 flex flex-col gap-3">
               <Skeleton className="h-5 w-32" />
               <Skeleton className="h-16 w-full rounded-xl" />
               <Skeleton className="h-16 w-full rounded-xl" />
@@ -216,7 +216,7 @@ export const SettlementsPage: React.FC = () => {
                   return (
                     <div
                       key={set.id}
-                      className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                      className="p-3 rounded-xl bg-surface-secondary border border-border-color/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 font-semibold text-text-primary flex-wrap">
@@ -308,7 +308,7 @@ export const SettlementsPage: React.FC = () => {
               </div>
             </GlassPanel>
           )}
-          <div className="flex items-center justify-between border-b border-white/5 pb-2">
+          <div className="flex items-center justify-between border-b border-border-color/30 pb-2">
             <div className="flex items-center gap-2">
               <History className="h-5 w-5 text-accent-indigo" />
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
@@ -318,7 +318,7 @@ export const SettlementsPage: React.FC = () => {
             <select
               value={settlementFilter}
               onChange={(e) => setSettlementFilter(e.target.value as "me" | "all")}
-              className="bg-white/[0.02] border border-white/10 rounded-lg px-2 py-1 text-xs text-text-secondary focus:outline-none focus:border-accent-cyan transition-colors"
+              className="bg-surface-secondary border border-border-color/30 rounded-lg px-2 py-1 text-xs text-text-secondary focus:outline-none focus:border-accent-cyan transition-colors"
             >
               <option value="me">Involving Me</option>
               <option value="all">All Settlements</option>
@@ -343,7 +343,7 @@ export const SettlementsPage: React.FC = () => {
 
               if (displayedSettlements.length === 0) {
                 return (
-                  <div className="p-6 text-center bg-white/5 border border-white/5 rounded-xl">
+                  <div className="p-6 text-center bg-surface-secondary border border-border-color/30 rounded-xl">
                     <p className="text-xs text-text-muted">
                       {settlementFilter === "me"
                         ? "No settlements involving you recorded yet."
@@ -363,7 +363,7 @@ export const SettlementsPage: React.FC = () => {
                 >
                   <GlassPanel
                     variant="subtle"
-                    className="p-4 flex items-center justify-between gap-3 text-xs hover:bg-white/10 transition-colors border border-white/5 group-hover:border-white/10"
+                    className="p-4 flex items-center justify-between gap-3 text-xs hover:bg-surface-hover transition-colors border border-border-color/30 group-hover:border-border-color"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 font-semibold text-text-primary">

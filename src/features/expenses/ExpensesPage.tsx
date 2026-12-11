@@ -204,12 +204,12 @@ export const ExpensesPage: React.FC = () => {
             placeholder="Search by title, group, or payer..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-surface-primary border border-white/10 rounded-xl text-sm text-text-primary focus:outline-none focus:border-accent-cyan transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 bg-surface-primary border border-border-color/30 rounded-xl text-sm text-text-primary focus:outline-none focus:border-accent-cyan transition-colors"
           />
         </div>
 
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto shrink-0">
-          <div className="flex items-center gap-1.5 glass-subtle px-3 py-2 rounded-xl border border-white/5 text-xs text-text-secondary w-full sm:w-auto min-h-[42px]">
+          <div className="flex items-center gap-1.5 glass-subtle px-3 py-2 rounded-xl border border-border-color/30 text-xs text-text-secondary w-full sm:w-auto min-h-[42px]">
             <Filter className="h-3.5 w-3.5 text-text-muted shrink-0" />
             <select
               value={categoryFilter}
@@ -225,7 +225,7 @@ export const ExpensesPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 glass-subtle px-3 py-2 rounded-xl border border-white/5 text-xs text-text-secondary w-full sm:w-auto min-h-[42px]">
+          <div className="flex items-center gap-1.5 glass-subtle px-3 py-2 rounded-xl border border-border-color/30 text-xs text-text-secondary w-full sm:w-auto min-h-[42px]">
             <SlidersHorizontal className="h-3.5 w-3.5 text-text-muted shrink-0" />
             <select
               value={syncFilter}

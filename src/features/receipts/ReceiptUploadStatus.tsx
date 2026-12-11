@@ -46,13 +46,13 @@ export const ReceiptUploadStatus: React.FC<{ groupId: string; currentDraftId?: s
   if (receiptDrafts.length === 0) return null;
 
   return (
-    <div className="glass-elevated border border-white/10 rounded-xl p-4 space-y-3">
+    <div className="glass-elevated border border-border-color/30 rounded-xl p-4 space-y-3">
       <h3 className="text-xs font-semibold text-white/60 uppercase tracking-wider">Receipt Upload Queue</h3>
       <div className="space-y-2">
         {receiptDrafts.map((draft) => {
           let icon = <Clock className="w-4 h-4 text-white/40" />;
           let statusText = "Queued offline";
-          let badgeColor = "bg-white/5 border-white/10 text-white/60";
+          let badgeColor = "bg-surface-secondary border-border-color/30 text-white/60";
 
           if (draft.status === "uploading") {
             icon = <CoolLoader size="xs" />;

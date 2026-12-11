@@ -53,7 +53,7 @@ export const OnboardingFlow: React.FC = () => {
 
   return (
     <div className="flex min-h-screen text-text-primary app-background items-center justify-center p-4 pt-[max(env(safe-area-inset-top),24px)] pb-8">
-      <div className="w-full max-w-lg glass-elevated border border-white/10 rounded-2xl p-6 md:p-8 shadow-2xl relative">
+      <div className="w-full max-w-lg glass-elevated border border-border-color/30 rounded-2xl p-6 md:p-8 shadow-2xl relative">
         
         {/* Step indicator bar */}
         <div className="flex gap-1.5 mb-6 justify-center">
@@ -61,7 +61,7 @@ export const OnboardingFlow: React.FC = () => {
             <div
               key={idx}
               className={`h-1 flex-1 max-w-[40px] rounded-full transition-all duration-300 ${
-                idx + 1 <= step ? "bg-accent-cyan" : "bg-white/5"
+                idx + 1 <= step ? "bg-accent-cyan" : "bg-surface-secondary"
               }`}
             />
           ))}
@@ -109,7 +109,7 @@ export const OnboardingFlow: React.FC = () => {
                     placeholder="Jane Doe"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+                    className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
                   />
                 </div>
 
@@ -121,7 +121,7 @@ export const OnboardingFlow: React.FC = () => {
                     id="onboard-currency"
                     value={defaultCurrency}
                     onChange={(e) => setDefaultCurrency(e.target.value)}
-                    className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-secondary focus:outline-none focus:border-accent-cyan cursor-pointer"
+                    className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-secondary focus:outline-none focus:border-accent-cyan cursor-pointer"
                   >
                     {CURRENCY_LIST.map((cur) => (
                       <option key={cur.code} value={cur.code}>
@@ -140,13 +140,13 @@ export const OnboardingFlow: React.FC = () => {
                   Trusted Device Choice
                 </h2>
                 
-                <div className="flex items-start gap-3 p-4 bg-surface-primary/30 border border-white/5 rounded-xl mt-2">
+                <div className="flex items-start gap-3 p-4 bg-surface-primary/30 border border-border-color/30 rounded-xl mt-2">
                   <input
                     id="onboard-remember"
                     type="checkbox"
                     checked={isTrusted}
                     onChange={(e) => setIsTrusted(e.target.checked)}
-                    className="w-5 h-5 bg-surface-primary border border-white/10 rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer shrink-0"
+                    className="w-5 h-5 bg-surface-primary border border-border-color/30 rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer shrink-0"
                   />
                   <div className="flex flex-col text-xs leading-normal">
                     <label htmlFor="onboard-remember" className="font-semibold text-text-secondary cursor-pointer">
@@ -218,7 +218,7 @@ export const OnboardingFlow: React.FC = () => {
         </AnimatePresence>
 
         {/* Action Buttons */}
-        <div className="flex justify-between items-center gap-3 mt-6 border-t border-white/5 pt-4">
+        <div className="flex justify-between items-center gap-3 mt-6 border-t border-border-color/30 pt-4">
           {step > 1 ? (
             <Button
               onClick={prevStep}

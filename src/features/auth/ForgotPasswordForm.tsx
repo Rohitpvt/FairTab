@@ -76,7 +76,7 @@ export const ForgotPasswordForm: React.FC = () => {
               type="email"
               placeholder="name@example.com"
               className={`px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan ${
-                errors.email ? "border-danger" : "border-white/10"
+                errors.email ? "border-danger" : "border-border-color/30"
               }`}
               aria-invalid={errors.email ? "true" : "false"}
               aria-describedby={errors.email ? "reset-email-error" : undefined}

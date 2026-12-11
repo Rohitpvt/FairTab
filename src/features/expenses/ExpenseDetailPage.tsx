@@ -220,8 +220,8 @@ export const ExpenseDetailPage: React.FC = () => {
       <PageContainer title="Expense details" description="Loading transaction ledger...">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           <div className="lg:col-span-2 flex flex-col gap-6">
-            <div className="glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
-              <div className="flex justify-between items-start border-b border-white/5 pb-4">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-4">
+              <div className="flex justify-between items-start border-b border-border-color/30 pb-4">
                 <div className="flex flex-col gap-2">
                   <Skeleton className="h-3 w-20" />
                   <Skeleton className="h-9 w-36" />
@@ -234,7 +234,7 @@ export const ExpenseDetailPage: React.FC = () => {
                 <Skeleton className="h-10 rounded-xl" />
               </div>
             </div>
-            <div className="glass-standard border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
+            <div className="glass-standard border border-border-color/30 rounded-2xl p-6 flex flex-col gap-4">
               <Skeleton className="h-5 w-32" />
               <div className="flex flex-col gap-2">
                 <Skeleton className="h-12 w-full rounded-xl" />
@@ -244,11 +244,11 @@ export const ExpenseDetailPage: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="glass-standard border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
+            <div className="glass-standard border border-border-color/30 rounded-2xl p-6 flex flex-col gap-3">
               <Skeleton className="h-5 w-24" />
               <Skeleton className="h-12 w-full rounded-xl" />
             </div>
-            <div className="glass-standard border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
+            <div className="glass-standard border border-border-color/30 rounded-2xl p-6 flex flex-col gap-3">
               <Skeleton className="h-5 w-28" />
               <Skeleton className="h-10 w-full rounded-xl" />
               <Skeleton className="h-10 w-full rounded-xl" />
@@ -337,15 +337,15 @@ export const ExpenseDetailPage: React.FC = () => {
           )}
 
           {/* Core Info card */}
-          <div className="glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
-            <div className="flex justify-between items-start border-b border-white/5 pb-4">
+          <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-4">
+            <div className="flex justify-between items-start border-b border-border-color/30 pb-4">
               <div>
                 <span className="text-[10px] text-text-muted uppercase tracking-wider block">Total Amount</span>
                 <span className="text-3xl font-semibold text-text-primary mt-1 block">
                   {formatMinorUnit(expense.amountMinor, expense.currency)}
                 </span>
               </div>
-              <span className="text-xs bg-white/5 border border-white/10 px-2.5 py-1 rounded-full font-mono capitalize">
+              <span className="text-xs bg-surface-secondary border border-border-color/30 px-2.5 py-1 rounded-full font-mono capitalize">
                 v{expense.version} • {expense.splitMethod}
               </span>
             </div>
@@ -379,7 +379,7 @@ export const ExpenseDetailPage: React.FC = () => {
             </div>
 
             {expense.notes && (
-              <div className="border-t border-white/5 pt-4 text-xs">
+              <div className="border-t border-border-color/30 pt-4 text-xs">
                 <span className="text-text-muted block text-[10px] uppercase font-bold mb-1">Notes</span>
                 <p className="text-text-secondary italic leading-relaxed">{expense.notes}</p>
               </div>
@@ -387,7 +387,7 @@ export const ExpenseDetailPage: React.FC = () => {
 
             {/* Currency conversion snapshot if foreign currency */}
             {expense.currency !== group.baseCurrency && expense.fx && (
-              <div className="border-t border-white/5 pt-4 text-xs flex justify-between text-text-secondary">
+              <div className="border-t border-border-color/30 pt-4 text-xs flex justify-between text-text-secondary">
                 <span>FX Conversion Snapshot:</span>
                 <span className="font-bold">
                   1 {expense.currency} = {(expense.fx.numerator / expense.fx.denominator).toFixed(4)} {group.baseCurrency}
@@ -400,7 +400,7 @@ export const ExpenseDetailPage: React.FC = () => {
 
           {/* Payers & Splits Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="glass-elevated border border-white/10 rounded-2xl p-6">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-6">
               <h3 className="text-sm font-bold text-text-primary mb-4 uppercase tracking-wider">Paid By</h3>
               <div className="flex flex-col gap-3">
                 {expense.payers.map((p) => (
@@ -414,7 +414,7 @@ export const ExpenseDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="glass-elevated border border-white/10 rounded-2xl p-6">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-6">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">Split Breakdown</h3>
                 <span className="text-[10px] text-accent-cyan font-semibold bg-accent-cyan/10 px-2.5 py-1 rounded-full">
@@ -435,7 +435,7 @@ export const ExpenseDetailPage: React.FC = () => {
                   );
                   const canToggleSplit = !isViewer && (isAuthorized || isSelfSplit || isExpenseCreditor);
                   return (
-                    <div key={s.memberId} className="flex justify-between items-center text-xs border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                    <div key={s.memberId} className="flex justify-between items-center text-xs border-b border-border-color/30 pb-3 last:border-0 last:pb-0">
                       <div className="flex flex-col gap-1">
                         <span className="text-text-secondary font-medium">{getMemberName(s.memberId)}</span>
                         <div className="flex items-center gap-1.5">
@@ -452,7 +452,7 @@ export const ExpenseDetailPage: React.FC = () => {
                               ⏳ Pending Approval
                             </span>
                           ) : (
-                            <span className="text-[10px] text-text-muted bg-white/5 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] text-text-muted bg-surface-secondary px-2 py-0.5 rounded-full">
                               Unpaid
                             </span>
                           )}
@@ -516,15 +516,15 @@ export const ExpenseDetailPage: React.FC = () => {
         </div>
 
         {/* Right side: Revisions trail / History */}
-        <div className="glass-elevated border border-white/10 rounded-2xl p-6 text-left flex flex-col gap-4">
-          <h3 className="text-sm font-bold text-text-primary flex items-center gap-2 uppercase tracking-wider border-b border-white/5 pb-2">
+        <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 text-left flex flex-col gap-4">
+          <h3 className="text-sm font-bold text-text-primary flex items-center gap-2 uppercase tracking-wider border-b border-border-color/30 pb-2">
             <History className="h-4 w-4 text-accent-cyan" />
             Audit trail ({revisions.length})
           </h3>
 
           <div className="flex flex-col gap-4 overflow-y-auto max-h-[400px] pr-1">
             {revisions.map((rev) => (
-              <div key={rev.id} className="relative pl-4 border-l border-white/10 flex flex-col gap-1 text-xs">
+              <div key={rev.id} className="relative pl-4 border-l border-border-color/30 flex flex-col gap-1 text-xs">
                 <div className="absolute left-[-4.5px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent-indigo" />
                 <div className="flex justify-between text-text-primary font-semibold">
                   <span>Version {rev.version}</span>
@@ -551,7 +551,7 @@ export const ExpenseDetailPage: React.FC = () => {
       {/* Void Dialog prompt */}
       {showVoidPrompt && (
         <div className="fixed inset-0 bg-background-primary/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-surface-primary border border-white/10 rounded-2xl p-6 max-w-md w-full text-left flex flex-col gap-4 shadow-2xl">
+          <div className="bg-surface-primary border border-border-color/30 rounded-2xl p-6 max-w-md w-full text-left flex flex-col gap-4 shadow-2xl">
             <h3 className="text-base font-bold text-text-primary">Void Expense</h3>
             <p className="text-xs text-text-secondary">
               Voiding will set this transaction status to read-only and remove its balance effect from group splits.
@@ -565,7 +565,7 @@ export const ExpenseDetailPage: React.FC = () => {
                   value={voidReason}
                   onChange={(e) => setVoidReason(e.target.value)}
                   placeholder="e.g. Accidental log / double entry"
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-lg px-3 py-2 mt-1.5 text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-lg px-3 py-2 mt-1.5 text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
                   maxLength={200}
                 />
               </label>

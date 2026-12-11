@@ -161,7 +161,7 @@ export const NotificationsPage: React.FC = () => {
     >
       <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full mt-4">
         {/* Phone & Browser Push Notifications quick status card */}
-        <div className="glass-standard border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 backdrop-blur-md">
+        <div className="glass-standard border border-border-color/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 backdrop-blur-md">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-accent-indigo/15 text-accent-indigo dark:text-accent-cyan border border-accent-indigo/25 shrink-0">
               <Smartphone className="h-5 w-5" />
@@ -223,7 +223,7 @@ export const NotificationsPage: React.FC = () => {
               return (
                 <div
                   key={notif.id}
-                  className="glass-elevated border border-white/10 rounded-2xl p-4 md:p-5 flex items-start gap-4 transition-all hover:border-white/15"
+                  className="glass-elevated border border-border-color/30 rounded-2xl p-4 md:p-5 flex items-start gap-4 transition-all hover:border-border-color"
                 >
                   <div className="p-2.5 bg-accent-cyan/10 rounded-xl text-accent-cyan shrink-0 mt-0.5">
                     {isSettlementNotif ? <HandCoins className="h-5 w-5" /> : <UserPlus className="h-5 w-5" />}
@@ -310,7 +310,7 @@ export const NotificationsPage: React.FC = () => {
                             <Button
                               onClick={() => handleDecline(notif)}
                               variant="ghost"
-                              className="px-3 py-1.5 h-8 text-xs text-danger hover:bg-danger/5 border border-white/5"
+                              className="px-3 py-1.5 h-8 text-xs text-danger hover:bg-danger/5 border border-border-color/30"
                               isLoading={processingId === `${notif.id}_decline`}
                               disabled={processingId !== null}
                             >
@@ -349,7 +349,7 @@ export const NotificationsPage: React.FC = () => {
                             <Button
                               onClick={() => handleSettlementResolution(notif, "reject")}
                               variant="ghost"
-                              className="px-3 py-1.5 h-8 text-xs text-danger hover:bg-danger/5 border border-white/5"
+                              className="px-3 py-1.5 h-8 text-xs text-danger hover:bg-danger/5 border border-border-color/30"
                               isLoading={processingId === `${notif.id}_reject`}
                               disabled={processingId !== null}
                             >

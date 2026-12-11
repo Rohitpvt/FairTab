@@ -48,7 +48,7 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({ disabled
       onClick={handleGoogleSignIn}
       aria-label="Sign in with your Google Account"
       aria-busy={isLoading ? "true" : undefined}
-      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg border border-white/10 glass-subtle hover:bg-surface-hover active:scale-98 transition-all duration-150 font-medium text-sm text-text-primary disabled:opacity-50 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-cyan focus-visible:outline-offset-2"
+      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg border border-border-color/30 glass-subtle hover:bg-surface-hover active:scale-98 transition-all duration-150 font-medium text-sm text-text-primary disabled:opacity-50 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-cyan focus-visible:outline-offset-2"
     >
       {isLoading ? (
         <CoolLoader size="xs" />

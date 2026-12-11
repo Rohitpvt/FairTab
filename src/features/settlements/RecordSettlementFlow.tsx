@@ -253,7 +253,7 @@ export const RecordSettlementFlow: React.FC = () => {
 
         <GlassPanel variant="standard" className="flex flex-col gap-6">
           <form onSubmit={handleRecord} className="flex flex-col gap-5">
-            <div className="flex items-center gap-3 border-b border-white/5 pb-3">
+            <div className="flex items-center gap-3 border-b border-border-color/30 pb-3">
               <HandCoins className="h-5 w-5 text-accent-cyan" />
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                 Reconciliation Details
@@ -278,7 +278,7 @@ export const RecordSettlementFlow: React.FC = () => {
                   value={payerId}
                   disabled={!!prefillFrom || isSubmitting}
                   onChange={(e) => setPayerId(e.target.value)}
-                  className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer disabled:opacity-50"
                 >
                   {activeMembers.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -297,7 +297,7 @@ export const RecordSettlementFlow: React.FC = () => {
                   value={receiverId}
                   disabled={!!prefillTo || isSubmitting}
                   onChange={(e) => setReceiverId(e.target.value)}
-                  className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer disabled:opacity-50"
                 >
                   {activeMembers.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -324,7 +324,7 @@ export const RecordSettlementFlow: React.FC = () => {
                   value={amount}
                   disabled={isSubmitting}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan financial-number"
+                  className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan financial-number"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export const RecordSettlementFlow: React.FC = () => {
                   id="currency"
                   value={currency}
                   disabled={true} // FX is manual snapshot, simplified to base group currency for this view
-                  className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-muted focus:outline-none focus:border-accent-cyan"
+                  className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-muted focus:outline-none focus:border-accent-cyan"
                 >
                   <option value={group.baseCurrency}>{group.baseCurrency}</option>
                 </select>
@@ -360,7 +360,7 @@ export const RecordSettlementFlow: React.FC = () => {
                 value={paymentReference}
                 disabled={isSubmitting}
                 onChange={(e) => setPaymentReference(e.target.value)}
-                className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+                className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
               />
               <p className="text-[10px] text-text-muted">
                 Helpful for the recipient to verify the transfer before confirming.
@@ -369,7 +369,7 @@ export const RecordSettlementFlow: React.FC = () => {
 
             {/* Suggested Obligation Info */}
             {payerId && receiverId && payerId !== receiverId && (
-              <div className="p-3 bg-white/5 border border-white/5 rounded-lg text-[11px] text-text-secondary flex flex-col gap-1.5">
+              <div className="p-3 bg-surface-secondary border border-border-color/30 rounded-lg text-[11px] text-text-secondary flex flex-col gap-1.5">
                 <div>
                   Suggested Debt from {payerMember ? resolveName(payerMember) : ""} to {receiverMember ? resolveName(receiverMember) : ""}:{" "}
                   <span className="font-bold text-text-primary">
@@ -415,7 +415,7 @@ export const RecordSettlementFlow: React.FC = () => {
                     type="checkbox"
                     checked={confirmOverpayment}
                     onChange={(e) => setConfirmOverpayment(e.target.checked)}
-                    className="h-4 w-4 rounded border-white/10 bg-surface-primary text-accent-cyan focus:ring-accent-cyan focus:ring-opacity-25"
+                    className="h-4 w-4 rounded border-border-color/30 bg-surface-primary text-accent-cyan focus:ring-accent-cyan focus:ring-opacity-25"
                   />
                   <span className="text-[11px] font-semibold text-text-primary">
                     I confirm and authorize this overpayment.
@@ -424,7 +424,7 @@ export const RecordSettlementFlow: React.FC = () => {
               </div>
             )}
 
-            <div className="flex justify-end gap-3 mt-2 border-t border-white/5 pt-4">
+            <div className="flex justify-end gap-3 mt-2 border-t border-border-color/30 pt-4">
               <Button
                 variant="ghost"
                 type="button"

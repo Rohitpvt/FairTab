@@ -327,7 +327,7 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
                                 item.groupItems
                               );
                             }}
-                            className="p-1.5 rounded-lg bg-white/5 hover:bg-success/20 text-text-muted hover:text-success border border-white/5 hover:border-success/30 transition-all flex items-center gap-1 text-[10px] font-medium cursor-pointer"
+                            className="p-1.5 rounded-lg bg-surface-secondary hover:bg-success/20 text-text-muted hover:text-success border border-border-color/30 hover:border-success/30 transition-all flex items-center gap-1 text-[10px] font-medium cursor-pointer"
                             title={`View shared expense summary with ${displayName}`}
                             aria-label={`View shared expenses with ${displayName}`}
                           >
@@ -339,7 +339,7 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
 
                       {/* If across multiple groups, list each group's balance */}
                       {!isGroupContext && item.groupItems.length > 1 && (
-                        <div className="pl-10.5 pt-1.5 border-t border-white/5 flex flex-col gap-1.5 text-[11px]">
+                        <div className="pl-10.5 pt-1.5 border-t border-border-color/30 flex flex-col gap-1.5 text-[11px]">
                           {item.groupItems.map((gi) => {
                             const isOwed = gi.type === "owed_to_user";
                             return (
@@ -462,7 +462,7 @@ export const PersonalDebtSummaryCard: React.FC<PersonalDebtSummaryCardProps> = (
 
                       {/* If across multiple groups, list each group's balance */}
                       {!isGroupContext && item.groupItems.length > 1 && (
-                        <div className="pl-10.5 pt-1.5 border-t border-white/5 flex flex-col gap-1.5 text-[11px]">
+                        <div className="pl-10.5 pt-1.5 border-t border-border-color/30 flex flex-col gap-1.5 text-[11px]">
                           {item.groupItems.map((gi) => {
                             const isOwed = gi.type === "owed_to_user";
                             return (

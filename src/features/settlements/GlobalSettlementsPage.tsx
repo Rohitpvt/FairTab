@@ -257,12 +257,12 @@ export const GlobalSettlementsPage: React.FC = () => {
           <BalanceCardSkeleton />
         </div>
         <div className="flex flex-col gap-6">
-          <div className="glass-standard border border-white/10 rounded-2xl p-5 flex flex-col gap-3">
+          <div className="glass-standard border border-border-color/30 rounded-2xl p-5 flex flex-col gap-3">
             <Skeleton className="h-5 w-44" />
             <ExpenseRowSkeleton />
             <ExpenseRowSkeleton />
           </div>
-          <div className="glass-standard border border-white/10 rounded-2xl p-5 flex flex-col gap-3">
+          <div className="glass-standard border border-border-color/30 rounded-2xl p-5 flex flex-col gap-3">
             <Skeleton className="h-5 w-36" />
             <ExpenseRowSkeleton />
             <ExpenseRowSkeleton />
@@ -296,7 +296,7 @@ export const GlobalSettlementsPage: React.FC = () => {
           {/* Summary Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* You Owe Card */}
-            <div className="glass-elevated border border-white/5 rounded-2xl p-5 text-left">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-5 text-left">
               <h4 className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">You Owe</h4>
               <div className="flex flex-col gap-2">
                 {Object.keys(currencySummary).length === 0 ||
@@ -318,7 +318,7 @@ export const GlobalSettlementsPage: React.FC = () => {
             </div>
 
             {/* You Are Owed Card */}
-            <div className="glass-elevated border border-white/5 rounded-2xl p-5 text-left">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-5 text-left">
               <h4 className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">You Are Owed</h4>
               <div className="flex flex-col gap-2">
                 {Object.keys(currencySummary).length === 0 ||
@@ -346,7 +346,7 @@ export const GlobalSettlementsPage: React.FC = () => {
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">Suggested Settlements</h3>
               <div className="flex flex-col gap-3">
                 {suggestedSettlements.length === 0 ? (
-                  <div className="p-6 text-center bg-white/[0.02] border border-white/5 rounded-2xl">
+                  <div className="p-6 text-center bg-surface-secondary border border-border-color/30 rounded-2xl">
                     <p className="text-xs text-text-muted">All balances are completely settled up!</p>
                   </div>
                 ) : (
@@ -356,7 +356,7 @@ export const GlobalSettlementsPage: React.FC = () => {
                       <GlassPanel
                         key={`${sim.groupId}-${index}`}
                         variant="subtle"
-                        className="p-4 flex items-center justify-between border border-white/5 rounded-2xl hover:border-white/10 transition-all"
+                        className="p-4 flex items-center justify-between border border-border-color/30 rounded-2xl hover:border-border-color transition-all"
                       >
                         <div>
                           <span className="text-[10px] font-bold text-accent-cyan uppercase tracking-wider block mb-0.5">
@@ -399,7 +399,7 @@ export const GlobalSettlementsPage: React.FC = () => {
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">Recent Settlement History</h3>
               <div className="flex flex-col gap-3 max-h-[500px] overflow-y-auto pr-1">
                 {recentSettlements.length === 0 ? (
-                  <div className="p-6 text-center bg-white/[0.02] border border-white/5 rounded-2xl">
+                  <div className="p-6 text-center bg-surface-secondary border border-border-color/30 rounded-2xl">
                     <p className="text-xs text-text-muted">No settlements logged yet.</p>
                   </div>
                 ) : (
@@ -413,7 +413,7 @@ export const GlobalSettlementsPage: React.FC = () => {
                     >
                       <GlassPanel
                         variant="subtle"
-                        className="p-4 flex items-center justify-between border border-white/5 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-colors"
+                        className="p-4 flex items-center justify-between border border-border-color/30 rounded-2xl hover:bg-surface-hover hover:border-border-color transition-colors"
                       >
                         <div className="min-w-0">
                           <span className="text-[9px] font-semibold text-text-muted block mb-0.5 uppercase tracking-wide">

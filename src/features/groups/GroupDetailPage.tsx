@@ -194,7 +194,7 @@ export const GroupDetailPage: React.FC = () => {
           </div>
           <div className="flex flex-col gap-4">
             <Skeleton className="h-6 w-28" />
-            <div className="glass-elevated border border-white/5 rounded-2xl p-4 flex flex-col gap-3">
+            <div className="glass-elevated border border-border-color/30 rounded-2xl p-4 flex flex-col gap-3">
               <MemberRowSkeleton />
               <MemberRowSkeleton />
               <MemberRowSkeleton />
@@ -414,7 +414,7 @@ export const GroupDetailPage: React.FC = () => {
         {/* Left Side: Summary & Actions */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Expense Ledger List */}
-          <div className="glass-elevated border border-white/10 rounded-2xl p-6">
+          <div className="glass-elevated border border-border-color/30 rounded-2xl p-6">
             <ExpenseListPage
               groupId={group.id}
               members={members}
@@ -426,7 +426,7 @@ export const GroupDetailPage: React.FC = () => {
 
         {/* Right Side: Unified Members & Balances Card */}
         <div className="flex flex-col gap-6">
-          <div className="glass-elevated border border-white/10 rounded-2xl p-5 sm:p-6 text-left">
+          <div className="glass-elevated border border-border-color/30 rounded-2xl p-5 sm:p-6 text-left">
             <div className="flex justify-between items-center mb-4">
               <div>
                 <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
@@ -451,7 +451,7 @@ export const GroupDetailPage: React.FC = () => {
                     }}
                     variant="ghost"
                     size="sm"
-                    className="text-accent-cyan hover:bg-white/5 h-8 px-2.5"
+                    className="text-accent-cyan hover:bg-surface-hover h-8 px-2.5"
                     title="Invite via URL link"
                   >
                     <UserPlus className="h-3.5 w-3.5 mr-1" />
@@ -461,7 +461,7 @@ export const GroupDetailPage: React.FC = () => {
                     onClick={() => setIsPlaceholderOpen(true)}
                     variant="ghost"
                     size="sm"
-                    className="text-accent-indigo hover:bg-white/5 h-8 px-2"
+                    className="text-accent-indigo hover:bg-surface-hover h-8 px-2"
                     title="Add Placeholder Member"
                   >
                     <Plus className="h-4 w-4" />
@@ -482,7 +482,7 @@ export const GroupDetailPage: React.FC = () => {
                   <div
                     key={member.id}
                     onClick={() => setSelectedLedgerMember(member)}
-                    className="flex items-center justify-between p-3 bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 hover:border-white/15 rounded-2xl transition-all cursor-pointer group"
+                    className="flex items-center justify-between p-3 bg-surface-secondary hover:bg-surface-hover border border-border-color/30 hover:border-border-color rounded-2xl transition-all cursor-pointer group"
                   >
                     {/* Left: Avatar + Name + Role */}
                     <div className="flex items-center gap-3 min-w-0 flex-1 pr-2">
@@ -492,7 +492,7 @@ export const GroupDetailPage: React.FC = () => {
                             ? "bg-accent-indigo/15 text-accent-indigo border border-accent-indigo/25"
                             : isSelf
                             ? "bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/25"
-                            : "bg-white/5 text-text-secondary border border-white/10"
+                            : "bg-surface-secondary text-text-secondary border border-border-color/30"
                         }`}
                       >
                         {member.kind === "placeholder" ? (
@@ -525,7 +525,7 @@ export const GroupDetailPage: React.FC = () => {
                             ? "bg-success/10 text-success border-success/20"
                             : isNegative
                             ? "bg-danger/10 text-danger border-danger/20"
-                            : "bg-white/5 text-text-muted border-white/10"
+                            : "bg-surface-secondary text-text-muted border-border-color/30"
                         }`}
                       >
                         {isPositive ? "+" : ""}
@@ -539,7 +539,7 @@ export const GroupDetailPage: React.FC = () => {
 
               {/* Former / Inactive Members */}
               {formerMembers.length > 0 && (
-                <div className="mt-2 pt-3 border-t border-white/5 flex flex-col gap-2">
+                <div className="mt-2 pt-3 border-t border-border-color/30 flex flex-col gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
                     Former Members ({formerMembers.length})
                   </span>
@@ -553,10 +553,10 @@ export const GroupDetailPage: React.FC = () => {
                       <div
                         key={member.id}
                         onClick={() => setSelectedLedgerMember(member)}
-                        className="flex items-center justify-between p-2.5 bg-white/[0.01] hover:bg-white/[0.04] border border-white/5 rounded-xl opacity-75 hover:opacity-100 transition-all cursor-pointer group"
+                        className="flex items-center justify-between p-2.5 bg-white/[0.01] hover:bg-surface-hover border border-border-color/30 rounded-xl opacity-75 hover:opacity-100 transition-all cursor-pointer group"
                       >
                         <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
-                          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-bold text-xs text-text-muted shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-surface-secondary border border-border-color/30 flex items-center justify-center font-bold text-xs text-text-muted shrink-0">
                             {(resolveName(member).charAt(0) || "M").toUpperCase()}
                           </div>
                           <div className="flex flex-col min-w-0">
@@ -577,7 +577,7 @@ export const GroupDetailPage: React.FC = () => {
                                   ? "bg-success/10 text-success border-success/20"
                                   : isNegative
                                   ? "bg-danger/10 text-danger border-danger/20"
-                                  : "bg-white/5 text-text-muted border-white/10"
+                                  : "bg-surface-secondary text-text-muted border-border-color/30"
                               }`}
                             >
                               {isPositive ? "+" : ""}
@@ -597,7 +597,7 @@ export const GroupDetailPage: React.FC = () => {
     </div>
 
       {/* Activity Logs Timeline — Full Width at Bottom */}
-      <div className="glass-elevated border border-white/10 rounded-2xl p-6 text-left">
+      <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 text-left">
         <h3 className="text-base font-bold text-text-primary mb-4">Recent Activity Feed</h3>
         {activities.length === 0 ? (
           <p className="text-xs text-text-muted">No group timeline events logged yet.</p>

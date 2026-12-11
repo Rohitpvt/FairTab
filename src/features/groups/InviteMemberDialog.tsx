@@ -142,7 +142,7 @@ export const InviteMemberDialog: React.FC<InviteMemberDialogProps> = ({
                 type="text"
                 readOnly
                 value={generatedLink}
-                className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-xs text-text-secondary focus:outline-none font-mono"
+                className="flex-1 bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-2 text-xs text-text-secondary focus:outline-none font-mono"
               />
               <Button onClick={handleCopyLink} variant="secondary" className="px-3">
                 {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
@@ -163,7 +163,7 @@ export const InviteMemberDialog: React.FC<InviteMemberDialogProps> = ({
         ) : (
           <>
             {/* Navigation Tabs */}
-            <div className="flex border-b border-white/10 w-full">
+            <div className="flex border-b border-border-color/30 w-full">
               <button
                 type="button"
                 onClick={() => {
@@ -209,7 +209,7 @@ export const InviteMemberDialog: React.FC<InviteMemberDialogProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="friend@example.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
                   />
                 </div>
 
@@ -221,7 +221,7 @@ export const InviteMemberDialog: React.FC<InviteMemberDialogProps> = ({
                     id="inv-role"
                     value={emailRole}
                     onChange={(e) => setEmailRole(e.target.value as any)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                   >
                     <option value="member">Member (Can split expenses)</option>
                     <option value="admin">Admin (Can manage members)</option>
@@ -255,7 +255,7 @@ export const InviteMemberDialog: React.FC<InviteMemberDialogProps> = ({
                     id="global-role-input"
                     value={globalRole}
                     onChange={(e) => setGlobalRole(e.target.value as any)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent-cyan transition-colors [&>option]:bg-[#0c0f1d]"
                   >
                     <option value="member">Member (Can split expenses)</option>
                     <option value="admin">Admin (Can manage members)</option>

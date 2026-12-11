@@ -30,7 +30,7 @@ export const MemberAvatar: React.FC<MemberAvatarProps> = ({
 
   return (
     <RadixAvatar.Root
-      className={`inline-flex items-center justify-center align-middle overflow-hidden select-none rounded-full glass-subtle border border-white/10 ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center align-middle overflow-hidden select-none rounded-full glass-subtle border border-border-color/30 ${sizeClasses[size]} ${className}`}
     >
       {avatarUrl && (
         <RadixAvatar.Image

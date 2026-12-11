@@ -62,7 +62,7 @@ export const BudgetProgressCard: React.FC<BudgetProgressCardProps> = ({
         <div className="flex items-center gap-2">
           {getScopeBadge()}
           {isPaused && (
-            <span className="text-[10px] text-text-muted bg-white/5 px-2 py-0.5 rounded font-semibold uppercase tracking-wider border border-white/5">
+            <span className="text-[10px] text-text-muted bg-surface-secondary px-2 py-0.5 rounded font-semibold uppercase tracking-wider border border-border-color/30">
               Paused
             </span>
           )}
@@ -73,14 +73,14 @@ export const BudgetProgressCard: React.FC<BudgetProgressCardProps> = ({
             <>
               <button
                 onClick={() => onToggleStatus(budget)}
-                className="p-1 rounded text-text-secondary hover:bg-white/5 hover:text-text-primary transition-colors cursor-pointer"
+                className="p-1 rounded text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors cursor-pointer"
                 title={isPaused ? "Resume Budget" : "Pause Budget"}
               >
                 {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
               </button>
               <button
                 onClick={() => onDelete(budget)}
-                className="p-1 rounded text-text-secondary hover:bg-white/5 hover:text-danger transition-colors cursor-pointer"
+                className="p-1 rounded text-text-secondary hover:bg-surface-hover hover:text-danger transition-colors cursor-pointer"
                 title="Delete Budget"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -116,7 +116,7 @@ export const BudgetProgressCard: React.FC<BudgetProgressCardProps> = ({
 
       {/* CSS-Only Progress Bar */}
       <div className="flex flex-col gap-1.5">
-        <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+        <div className="w-full h-2 rounded-full bg-surface-secondary overflow-hidden">
           <div
             style={{ width: `${Math.min(percent, 100)}%` }}
             className={`h-full ${progressColor}`}

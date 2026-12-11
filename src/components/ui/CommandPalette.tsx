@@ -84,11 +84,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         
         {/* Command dialog container */}
         <DialogPrimitive.Content
-          className="command-palette-content fixed top-[15%] left-1/2 -translate-x-1/2 w-[90vw] max-w-lg glass-elevated rounded-xl border border-white/10 shadow-2xl focus:outline-none z-50 overflow-hidden"
+          className="command-palette-content fixed top-[15%] left-1/2 -translate-x-1/2 w-[90vw] max-w-lg glass-elevated rounded-xl border border-border-color/30 shadow-2xl focus:outline-none z-50 overflow-hidden"
           onOpenAutoFocus={(e) => e.preventDefault()}
         >
           {/* Header search bar */}
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-white/5">
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-border-color/30">
             <Search className="h-5 w-5 text-text-muted shrink-0" />
             <input
               ref={inputRef}
@@ -119,7 +119,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     }}
                     onMouseEnter={() => setActiveIndex(index)}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-colors text-left cursor-pointer ${
-                      isActive ? "bg-accent-indigo text-text-primary" : "text-text-secondary hover:bg-white/5"
+                      isActive ? "bg-accent-indigo text-text-primary" : "text-text-secondary hover:bg-surface-hover"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -138,16 +138,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           </div>
 
           {/* Footer guides */}
-          <div className="flex items-center justify-between px-4 py-2 border-t border-white/5 bg-black/20 text-[10px] text-text-muted font-medium">
+          <div className="flex items-center justify-between px-4 py-2 border-t border-border-color/30 bg-black/20 text-[10px] text-text-muted font-medium">
             <div className="flex items-center gap-1.5">
               <span>Navigate:</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans">↑↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-surface-secondary border border-border-color/30 font-sans">↑↓</kbd>
               <span>Select:</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans">Enter</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-surface-secondary border border-border-color/30 font-sans">Enter</kbd>
             </div>
             <div>
               <span>Close:</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans">Esc</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-surface-secondary border border-border-color/30 font-sans">Esc</kbd>
             </div>
           </div>
         </DialogPrimitive.Content>

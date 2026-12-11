@@ -365,7 +365,7 @@ export const SettingsPage: React.FC = () => {
             <ProfileCardSkeleton />
           ) : (
             <GlassPanel variant="standard" className="flex flex-col gap-4">
-              <div className="flex items-center gap-2 border-b border-white/5 pb-3">
+              <div className="flex items-center gap-2 border-b border-border-color/30 pb-3">
                 <UserIcon className="h-5 w-5 text-accent-indigo" />
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                   User Profile
@@ -379,7 +379,7 @@ export const SettingsPage: React.FC = () => {
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="px-3 py-1.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan flex-grow"
+                    className="px-3 py-1.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan flex-grow"
                     disabled={isSavingName}
                     autoFocus
                   />
@@ -427,7 +427,7 @@ export const SettingsPage: React.FC = () => {
 
           {/* Balance Calculation & Debt Strategy */}
           <GlassPanel variant="standard" className="flex flex-col gap-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border-color/30 pb-3">
               <div className="flex items-center gap-2">
                 <HandCoins className="h-5 w-5 text-accent-gold" />
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
@@ -507,7 +507,7 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               {/* Strategy Details Toggle */}
-              <div className="rounded-lg bg-white/[0.02] border border-white/5 p-3 text-xs flex flex-col gap-2 mt-1">
+              <div className="rounded-lg bg-surface-secondary border border-border-color/30 p-3 text-xs flex flex-col gap-2 mt-1">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 font-semibold text-text-secondary">
                     <Info className="h-3.5 w-3.5 text-accent-gold" />
@@ -524,7 +524,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
 
                 {showStrategyExplanation && (
-                  <div className="text-text-muted leading-relaxed text-[11px] flex flex-col gap-1.5 pt-1 border-t border-white/5">
+                  <div className="text-text-muted leading-relaxed text-[11px] flex flex-col gap-1.5 pt-1 border-t border-border-color/30">
                     <p>
                       <strong>Preserve Relationships:</strong> Pairwise obligations are created directly from expense splits. When you pay a member back, it settles that specific direct obligation.
                     </p>
@@ -536,7 +536,7 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               {/* Sync / Apply Action */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-white/5 mt-1">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-border-color/30 mt-1">
                 <p className="text-[10px] text-text-muted">
                   Applied as the default for new groups and global debt overviews.
                 </p>
@@ -558,21 +558,21 @@ export const SettingsPage: React.FC = () => {
 
           {/* Sync & Local Storage parameters */}
           <GlassPanel variant="standard" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-white/5 pb-3">
+            <div className="flex items-center justify-between border-b border-border-color/30 pb-3">
               <div className="flex items-center gap-2">
                 <Database className="h-5 w-5 text-accent-cyan" />
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                   Cloud Sync & Device Storage
                 </h3>
               </div>
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10">
+              <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-secondary border border-border-color/30">
                 <SyncIndicator syncStatus="synced" />
               </div>
             </div>
 
             <div className="flex flex-col gap-4">
               {/* Cloud Health Row */}
-              <div className="flex items-center justify-between gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-secondary border border-border-color/30">
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="text-xs font-semibold text-text-primary">Cloud Ledger Synchronization</h4>
@@ -609,7 +609,7 @@ export const SettingsPage: React.FC = () => {
                 <button
                   onClick={handleTogglePersistence}
                   className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
-                    trustedDevice ? "bg-accent-indigo" : "bg-white/10"
+                    trustedDevice ? "bg-accent-indigo" : "bg-surface-secondary"
                   }`}
                   aria-label="Toggle offline persistence"
                 >
@@ -621,7 +621,7 @@ export const SettingsPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-4 border-t border-white/5 pt-4">
+              <div className="flex items-center justify-between gap-4 border-t border-border-color/30 pt-4">
                 <div>
                   <h4 className="text-xs font-semibold text-text-primary">Synchronize on Startup</h4>
                   <p className="text-[10px] text-text-muted mt-0.5 leading-normal">
@@ -631,7 +631,7 @@ export const SettingsPage: React.FC = () => {
                 <button
                   onClick={() => setSyncOnStart(!syncOnStart)}
                   className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
-                    syncOnStart ? "bg-accent-indigo" : "bg-white/10"
+                    syncOnStart ? "bg-accent-indigo" : "bg-surface-secondary"
                   }`}
                   aria-label="Toggle sync on start"
                 >
@@ -647,7 +647,7 @@ export const SettingsPage: React.FC = () => {
 
           {/* Push & Phone Screen Notifications */}
           <GlassPanel variant="standard" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-white/5 pb-3">
+            <div className="flex items-center justify-between border-b border-border-color/30 pb-3">
               <div className="flex items-center gap-2">
                 <Smartphone className="h-5 w-5 text-accent-indigo" />
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
@@ -673,7 +673,7 @@ export const SettingsPage: React.FC = () => {
 
             <div className="flex flex-col gap-4">
               {/* Master Push Toggle */}
-              <div className="flex items-center justify-between gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-secondary border border-border-color/30">
                 <div>
                   <h4 className="text-xs font-semibold text-text-primary">
                     Instant Mobile & Browser Alerts
@@ -687,7 +687,7 @@ export const SettingsPage: React.FC = () => {
                   className={`w-11 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
                     notifPrefs.enabled && permissionState === "granted"
                       ? "bg-accent-indigo"
-                      : "bg-white/10"
+                      : "bg-surface-secondary"
                   }`}
                   aria-label="Toggle master notifications"
                 >
@@ -702,7 +702,7 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               {/* Granular notification category toggles */}
-              <div className="flex flex-col gap-3 border-t border-white/5 pt-3">
+              <div className="flex flex-col gap-3 border-t border-border-color/30 pt-3">
                 <h5 className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
                   Notification Triggers
                 </h5>
@@ -721,7 +721,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => handleTogglePrefCategory("expenses")}
                     disabled={!notifPrefs.enabled}
                     className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 disabled:opacity-40 ${
-                      notifPrefs.expenses ? "bg-accent-indigo" : "bg-white/10"
+                      notifPrefs.expenses ? "bg-accent-indigo" : "bg-surface-secondary"
                     }`}
                     aria-label="Toggle expense notifications"
                   >
@@ -747,7 +747,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => handleTogglePrefCategory("budgets")}
                     disabled={!notifPrefs.enabled}
                     className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 disabled:opacity-40 ${
-                      notifPrefs.budgets ? "bg-accent-indigo" : "bg-white/10"
+                      notifPrefs.budgets ? "bg-accent-indigo" : "bg-surface-secondary"
                     }`}
                     aria-label="Toggle budget notifications"
                   >
@@ -773,7 +773,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => handleTogglePrefCategory("settlements")}
                     disabled={!notifPrefs.enabled}
                     className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 disabled:opacity-40 ${
-                      notifPrefs.settlements ? "bg-accent-indigo" : "bg-white/10"
+                      notifPrefs.settlements ? "bg-accent-indigo" : "bg-surface-secondary"
                     }`}
                     aria-label="Toggle settlement notifications"
                   >
@@ -799,7 +799,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => handleTogglePrefCategory("reminders")}
                     disabled={!notifPrefs.enabled}
                     className={`w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 disabled:opacity-40 ${
-                      notifPrefs.reminders ? "bg-accent-indigo" : "bg-white/10"
+                      notifPrefs.reminders ? "bg-accent-indigo" : "bg-surface-secondary"
                     }`}
                     aria-label="Toggle reminder notifications"
                   >
@@ -813,7 +813,7 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               {/* Action row: Send Test Notification */}
-              <div className="flex items-center justify-between gap-3 border-t border-white/5 pt-3">
+              <div className="flex items-center justify-between gap-3 border-t border-border-color/30 pt-3">
                 <p className="text-[11px] text-text-muted">
                   Test your mobile lock-screen & browser push delivery
                 </p>
@@ -833,7 +833,7 @@ export const SettingsPage: React.FC = () => {
 
           {/* Export tools */}
           <GlassPanel variant="standard" className="flex flex-col gap-4">
-            <div className="flex items-center gap-2 border-b border-white/5 pb-3">
+            <div className="flex items-center gap-2 border-b border-border-color/30 pb-3">
               <Download className="h-5 w-5 text-success" />
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                 Data Portability & Export
@@ -885,7 +885,7 @@ export const SettingsPage: React.FC = () => {
         {/* Danger zone side pane */}
         <div className="flex flex-col gap-6">
           <GlassPanel variant="standard" className="flex flex-col gap-4 border-danger/10">
-            <div className="flex items-center gap-2 text-danger border-b border-white/5 pb-3">
+            <div className="flex items-center gap-2 text-danger border-b border-border-color/30 pb-3">
               <Trash2 className="h-5 w-5" />
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                 Danger Zone
@@ -917,7 +917,7 @@ export const SettingsPage: React.FC = () => {
             </div>
           </GlassPanel>
 
-          <div className="flex items-start gap-2.5 text-text-muted p-4 rounded-xl border border-white/5 bg-white/5 text-[10px]">
+          <div className="flex items-start gap-2.5 text-text-muted p-4 rounded-xl border border-border-color/30 bg-surface-secondary text-[10px]">
             <Info className="h-4 w-4 shrink-0 text-accent-cyan mt-0.5" />
             <div className="leading-relaxed">
               <span className="font-semibold text-text-secondary">App Version:</span> 1.0.0-Beta
@@ -936,7 +936,7 @@ export const SettingsPage: React.FC = () => {
             <p className="text-[10px] text-text-muted leading-relaxed">
               FairTab complies with global data sovereignty standards. Zero tracking, zero ad cookies, strict data minimization.
             </p>
-            <div className="flex flex-col gap-1.5 pt-1 border-t border-white/5 text-xs">
+            <div className="flex flex-col gap-1.5 pt-1 border-t border-border-color/30 text-xs">
               <a href="#/privacy" className="text-accent-cyan hover:underline font-medium py-1">
                 Privacy Policy
               </a>
@@ -990,7 +990,7 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           {user?.providerData.some((p) => p.providerId === "password") ? (
-            <div className="flex flex-col gap-2 border-t border-white/5 pt-3">
+            <div className="flex flex-col gap-2 border-t border-border-color/30 pt-3">
               <label htmlFor="delete-passwd" className="text-xs font-semibold text-text-secondary">
                 Verify Password to Authenticate *
               </label>
@@ -1000,12 +1000,12 @@ export const SettingsPage: React.FC = () => {
                 value={deletePassword}
                 onChange={(e) => setDeletePassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan"
+                className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan"
                 disabled={isDeleting}
               />
             </div>
           ) : (
-            <div className="flex flex-col gap-1 border-t border-white/5 pt-3">
+            <div className="flex flex-col gap-1 border-t border-border-color/30 pt-3">
               <p className="text-xs text-text-muted">
                 Requires recent Google authentication. Click <span className="font-semibold text-text-primary">Confirm Delete</span> to prompt Google credentials login.
               </p>

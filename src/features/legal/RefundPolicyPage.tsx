@@ -9,7 +9,7 @@ export const RefundPolicyPage: React.FC = () => {
     <div className="min-h-screen text-text-primary app-background p-4 sm:p-8 flex justify-center selection:bg-accent-cyan/30">
       <div className="w-full max-w-4xl flex flex-col gap-6">
         {/* Header & Back Navigation */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-border-color/30 pb-4">
           <Link
             to="/"
             className="flex items-center gap-2 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-accent-cyan rounded-lg p-1"
@@ -51,7 +51,7 @@ export const RefundPolicyPage: React.FC = () => {
           </GlassPanel>
 
           {/* Section 2: P2P Expense Reimbursements */}
-          <GlassPanel variant="standard" className="flex flex-col gap-3 p-5 sm:p-6 rounded-2xl border-white/10">
+          <GlassPanel variant="standard" className="flex flex-col gap-3 p-5 sm:p-6 rounded-2xl border-border-color/30">
             <h2 className="text-base font-bold text-text-primary flex items-center gap-2">
               <DollarSign className="h-4 w-4 text-amber-400" />
               2. Member-to-Member Settlement Disputes &amp; Off-Platform Payments
@@ -84,7 +84,7 @@ export const RefundPolicyPage: React.FC = () => {
         </div>
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between text-xs text-text-muted border-t border-white/10 pt-4 mt-2">
+        <div className="flex flex-wrap items-center justify-between text-xs text-text-muted border-t border-border-color/30 pt-4 mt-2">
           <p>© 2026 FairTab. All rights reserved.</p>
           <div className="flex gap-4">
             <Link to="/privacy" className="hover:text-text-primary transition-colors">Privacy Policy</Link>

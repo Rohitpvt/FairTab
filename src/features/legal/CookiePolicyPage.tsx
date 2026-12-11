@@ -9,7 +9,7 @@ export const CookiePolicyPage: React.FC = () => {
     <div className="min-h-screen text-text-primary app-background p-4 sm:p-8 flex justify-center selection:bg-accent-cyan/30">
       <div className="w-full max-w-4xl flex flex-col gap-6">
         {/* Header & Back Navigation */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-border-color/30 pb-4">
           <Link
             to="/"
             className="flex items-center gap-2 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-accent-cyan rounded-lg p-1"
@@ -62,13 +62,13 @@ export const CookiePolicyPage: React.FC = () => {
             <div className="overflow-x-auto mt-2">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-text-primary font-bold">
+                  <tr className="border-b border-border-color/30 text-text-primary font-bold">
                     <th className="py-2 pr-4">Storage Key / Engine</th>
                     <th className="py-2 pr-4">Purpose</th>
                     <th className="py-2">Duration</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-border-color/20">
                   <tr>
                     <td className="py-2.5 pr-4 font-mono text-accent-cyan">fairtab:theme</td>
                     <td className="py-2.5 pr-4">Remembers your Dark / Light theme preference.</td>
@@ -116,7 +116,7 @@ export const CookiePolicyPage: React.FC = () => {
         </div>
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between text-xs text-text-muted border-t border-white/10 pt-4 mt-2">
+        <div className="flex flex-wrap items-center justify-between text-xs text-text-muted border-t border-border-color/30 pt-4 mt-2">
           <p>© 2026 FairTab. All rights reserved.</p>
           <div className="flex gap-4">
             <Link to="/privacy" className="hover:text-text-primary transition-colors">Privacy Policy</Link>

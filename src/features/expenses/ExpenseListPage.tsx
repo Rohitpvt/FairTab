@@ -220,7 +220,7 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
                     setFailedOpsList([]);
                     toast.success("Outbox sync queue reset.");
                   }}
-                  className="text-xs text-text-muted hover:text-danger hover:bg-danger/10 border border-white/10"
+                  className="text-xs text-text-muted hover:text-danger hover:bg-danger/10 border border-border-color/30"
                 >
                   Clear Queue
                 </Button>
@@ -250,14 +250,14 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
             placeholder="Search by title or payer..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-white/[0.02] border border-white/10 rounded-lg text-xs text-text-primary focus:outline-none focus:border-accent-cyan transition-colors"
+            className="w-full pl-9 pr-3 py-2 bg-surface-secondary border border-border-color/30 rounded-lg text-xs text-text-primary focus:outline-none focus:border-accent-cyan transition-colors"
           />
         </div>
         <div className="flex gap-2">
           <select
             value={involvementFilter}
             onChange={(e) => setInvolvementFilter(e.target.value as "me" | "all")}
-            className="bg-white/[0.02] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-text-secondary focus:outline-none focus:border-accent-cyan transition-colors"
+            className="bg-surface-secondary border border-border-color/30 rounded-lg px-2.5 py-2 text-xs text-text-secondary focus:outline-none focus:border-accent-cyan transition-colors"
           >
             <option value="me">Involving Me</option>
             <option value="all">All Expenses</option>
@@ -265,7 +265,7 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-white/[0.02] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-text-secondary focus:outline-none focus:border-accent-cyan transition-colors"
+            className="bg-surface-secondary border border-border-color/30 rounded-lg px-2.5 py-2 text-xs text-text-secondary focus:outline-none focus:border-accent-cyan transition-colors"
           >
             <option value="all">All Categories</option>
             <option value="food">Food</option>
@@ -290,7 +290,7 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
           <ExpenseRowSkeleton />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="glass-elevated border border-white/5 rounded-2xl py-12 text-center text-xs text-text-muted italic">
+        <div className="glass-elevated border border-border-color/30 rounded-2xl py-12 text-center text-xs text-text-muted italic">
           No matching transactions logged in this group ledger.
         </div>
       ) : (
@@ -305,10 +305,10 @@ export const ExpenseListPage: React.FC<ExpenseListPageProps> = ({
             return (
               <div
                 key={exp.id}
-                className={`glass-elevated border rounded-xl p-4 flex justify-between items-center transition-all hover:bg-white/[0.02] ${
+                className={`glass-elevated border rounded-xl p-4 flex justify-between items-center transition-all hover:bg-surface-hover ${
                   isVoided
                     ? "border-danger/10 opacity-60 bg-danger/[0.01]"
-                    : "border-white/5 hover:border-white/10"
+                    : "border-border-color/30 hover:border-border-color"
                 }`}
               >
                 <div className="flex flex-col gap-0.5">

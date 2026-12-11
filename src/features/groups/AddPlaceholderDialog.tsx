@@ -78,7 +78,7 @@ export const AddPlaceholderDialog: React.FC<AddPlaceholderDialogProps> = ({
             type="text"
             {...register("displayName")}
             placeholder="e.g. John Doe (Offline)"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
+            className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors"
           />
           {errors.displayName && (
             <span className="text-xs text-danger font-medium mt-0.5">{errors.displayName.message}</span>

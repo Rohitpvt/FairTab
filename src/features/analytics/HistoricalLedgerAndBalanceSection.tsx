@@ -182,7 +182,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
 
           {/* Quick Metrics */}
           <div className="flex items-center gap-3">
-            <div className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 flex flex-col">
+            <div className="px-3.5 py-1.5 rounded-xl bg-surface-secondary border border-border-color/30 flex flex-col">
               <span className="text-[10px] font-bold text-text-muted uppercase">Total Expenses</span>
               <span className="text-sm font-semibold text-text-primary financial-number">
                 {formatCurrency(totalGroupVolume, currency)}
@@ -281,12 +281,12 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                 <GlassPanel
                   key={stat.member.id}
                   variant="standard"
-                  className="p-5 flex flex-col justify-between gap-4 text-left border border-white/5 hover:border-white/15 transition-all"
+                  className="p-5 flex flex-col justify-between gap-4 text-left border border-border-color/30 hover:border-border-color transition-all"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-bold text-xs text-text-primary">
+                        <div className="w-8 h-8 rounded-lg bg-surface-secondary border border-border-color/30 flex items-center justify-center font-bold text-xs text-text-primary">
                           {stat.displayName.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
@@ -305,7 +305,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                             ? "bg-success/15 text-success border border-success/20"
                             : isNegative
                             ? "bg-danger/15 text-danger border border-danger/20"
-                            : "bg-white/5 text-text-muted border border-white/10"
+                            : "bg-surface-secondary text-text-muted border border-border-color/30"
                         }`}
                       >
                         {isPositive ? (
@@ -328,7 +328,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                     </div>
 
                     {/* Paid vs Share Stats */}
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/5">
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border-color/30">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-semibold text-text-muted uppercase">Total Paid</span>
                         <span className="text-xs font-bold text-text-secondary financial-number">
@@ -345,14 +345,14 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                   </div>
 
                   {/* Direct Relationship Debts */}
-                  <div className="flex flex-col gap-1.5 pt-2 border-t border-white/5 text-[11px]">
+                  <div className="flex flex-col gap-1.5 pt-2 border-t border-border-color/30 text-[11px]">
                     {stat.debtsOwedToThisMember.length > 0 && (
                       <div className="flex flex-col gap-1">
                         <span className="text-[10px] font-bold text-success uppercase">Owed By:</span>
                         {stat.debtsOwedToThisMember.map((d) => (
                           <div
                             key={d.fromMemberId}
-                            className="flex items-center justify-between text-text-secondary bg-white/[0.02] px-2 py-1 rounded"
+                            className="flex items-center justify-between text-text-secondary bg-surface-secondary px-2 py-1 rounded"
                           >
                             <span>{getMemberDisplayName(d.fromMemberId)}</span>
                             <span className="font-bold text-success financial-number">
@@ -369,7 +369,7 @@ export const HistoricalLedgerAndBalanceSection: React.FC<HistoricalLedgerAndBala
                         {stat.debtsThisMemberOwes.map((d) => (
                           <div
                             key={d.toMemberId}
-                            className="flex items-center justify-between text-text-secondary bg-white/[0.02] px-2 py-1 rounded"
+                            className="flex items-center justify-between text-text-secondary bg-surface-secondary px-2 py-1 rounded"
                           >
                             <span>{getMemberDisplayName(d.toMemberId)}</span>
                             <span className="font-bold text-danger financial-number">

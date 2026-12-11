@@ -300,7 +300,7 @@ export const OCRReviewPage: React.FC = () => {
   if (!group) {
     return (
       <PageContainer title="Error" description="Group not found.">
-        <div className="text-center py-10 text-white/60">Group not found.</div>
+        <div className="text-center py-10 text-text-muted">Group not found.</div>
       </PageContainer>
     );
   }
@@ -312,10 +312,10 @@ export const OCRReviewPage: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Navigation & Status Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-border-color/30">
           <button
             onClick={() => navigate(`/groups/${groupId}`)}
-            className="flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition"
+            className="flex items-center gap-1.5 text-xs text-text-muted hover:text-white transition"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Group
           </button>
@@ -372,24 +372,24 @@ export const OCRReviewPage: React.FC = () => {
               {/* Receipt metadata inputs */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Merchant</label>
+                  <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Merchant</label>
                   <input
                     type="text"
                     required
                     value={merchant}
                     onChange={(e) => setMerchant(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-lg px-3 py-2 text-sm text-text-primary focus:border-sky-400 focus:outline-none"
                     placeholder="Merchant Name"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Date</label>
+                  <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Date</label>
                   <input
                     type="date"
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                    className="w-full bg-surface-secondary border border-border-color/30 rounded-lg px-3 py-2 text-sm text-text-primary focus:border-sky-400 focus:outline-none"
                   />
                 </div>
               </div>
@@ -397,75 +397,75 @@ export const OCRReviewPage: React.FC = () => {
               {/* Financial inputs in Cents/Minor Units */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Subtotal</label>
+                  <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Subtotal</label>
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-xs">$</span>
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-xs">$</span>
                     <input
                       type="number"
                       step="0.01"
                       required
                       value={(subtotalMinor / 100).toFixed(2)}
                       onChange={(e) => setSubtotalMinor(Math.round((parseFloat(e.target.value) || 0) * 100))}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg pl-6 pr-2.5 py-2 text-sm text-white focus:border-sky-400 focus:outline-none text-right"
+                      className="w-full bg-surface-secondary border border-border-color/30 rounded-lg pl-6 pr-2.5 py-2 text-sm text-text-primary focus:border-sky-400 focus:outline-none text-right"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Tax</label>
+                  <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Tax</label>
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-xs">$</span>
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-xs">$</span>
                     <input
                       type="number"
                       step="0.01"
                       value={(taxMinor / 100).toFixed(2)}
                       onChange={(e) => setTaxMinor(Math.round((parseFloat(e.target.value) || 0) * 100))}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg pl-6 pr-2.5 py-2 text-sm text-white focus:border-sky-400 focus:outline-none text-right"
+                      className="w-full bg-surface-secondary border border-border-color/30 rounded-lg pl-6 pr-2.5 py-2 text-sm text-text-primary focus:border-sky-400 focus:outline-none text-right"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Tip</label>
+                  <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Tip</label>
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-xs">$</span>
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-xs">$</span>
                     <input
                       type="number"
                       step="0.01"
                       value={(tipMinor / 100).toFixed(2)}
                       onChange={(e) => setTipMinor(Math.round((parseFloat(e.target.value) || 0) * 100))}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg pl-6 pr-2.5 py-2 text-sm text-white focus:border-sky-400 focus:outline-none text-right"
+                      className="w-full bg-surface-secondary border border-border-color/30 rounded-lg pl-6 pr-2.5 py-2 text-sm text-text-primary focus:border-sky-400 focus:outline-none text-right"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Discount</label>
+                  <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Discount</label>
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-xs">$</span>
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-xs">$</span>
                     <input
                       type="number"
                       step="0.01"
                       value={(discountMinor / 100).toFixed(2)}
                       onChange={(e) => setDiscountMinor(Math.round((parseFloat(e.target.value) || 0) * 100))}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg pl-6 pr-2.5 py-2 text-sm text-white focus:border-sky-400 focus:outline-none text-right"
+                      className="w-full bg-surface-secondary border border-border-color/30 rounded-lg pl-6 pr-2.5 py-2 text-sm text-text-primary focus:border-sky-400 focus:outline-none text-right"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 bg-white/5 rounded-xl border border-white/10">
+              <div className="flex items-center justify-between p-3.5 bg-surface-secondary rounded-xl border border-border-color/30">
                 <div>
-                  <span className="text-xs font-semibold text-white/60">AUTHORITATIVE TOTAL</span>
-                  <p className="text-[10px] text-white/40">Verified by user click confirmation</p>
+                  <span className="text-xs font-semibold text-text-muted">AUTHORITATIVE TOTAL</span>
+                  <p className="text-[10px] text-text-muted">Verified by user click confirmation</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-xs">$</span>
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-xs">$</span>
                     <input
                       type="number"
                       step="0.01"
                       required
                       value={(totalMinor / 100).toFixed(2)}
                       onChange={(e) => setTotalMinor(Math.round((parseFloat(e.target.value) || 0) * 100))}
-                      className="bg-white/5 border border-white/10 rounded-lg pl-6 pr-2.5 py-2 text-sm font-bold text-white w-32 focus:border-sky-400 focus:outline-none text-right"
+                      className="bg-surface-secondary border border-border-color/30 rounded-lg pl-6 pr-2.5 py-2 text-sm font-bold text-text-primary w-32 focus:border-sky-400 focus:outline-none text-right"
                     />
                   </div>
                 </div>
@@ -490,12 +490,12 @@ export const OCRReviewPage: React.FC = () => {
               />
 
               {/* Payer selection */}
-              <div className="pt-3 border-t border-white/15">
-                <label className="block text-xs font-semibold text-white/60 uppercase mb-1">Who Paid?</label>
+              <div className="pt-3 border-t border-border-color/30">
+                <label className="block text-xs font-semibold text-text-muted uppercase mb-1">Who Paid?</label>
                 <select
                   value={payerMemberId}
                   onChange={(e) => setPayerMemberId(e.target.value)}
-                  className="w-full bg-zinc-800 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="w-full bg-surface-secondary border border-border-color/30 rounded-lg px-3 py-2.5 text-sm text-text-primary focus:border-sky-400 focus:outline-none"
                 >
                   {members.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -513,7 +513,7 @@ export const OCRReviewPage: React.FC = () => {
                   className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition duration-200 ${
                     isReconciled && !isProcessingOcr
                       ? "bg-sky-500 hover:bg-sky-600 text-white shadow-lg shadow-sky-500/25"
-                      : "bg-white/5 border border-white/10 text-white/40 cursor-not-allowed"
+                      : "bg-surface-secondary border border-border-color/30 text-text-muted cursor-not-allowed"
                   }`}
                 >
                   {isSubmitting ? (

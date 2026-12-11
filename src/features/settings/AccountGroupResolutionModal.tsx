@@ -240,7 +240,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
                         ? "bg-success/5 border-success/30"
                         : isFailed
                         ? "bg-danger/10 border-danger/40"
-                        : "bg-white/[0.03] border-white/10 hover:border-white/20"
+                        : "bg-surface-secondary border-border-color/30 hover:border-border-color"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -273,7 +273,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
                           </span>
                         )}
                         {!isCompleted && !isFailed && (
-                          <span className="text-[11px] font-medium text-text-secondary capitalize px-2 py-0.5 rounded bg-white/5 border border-white/10">
+                          <span className="text-[11px] font-medium text-text-secondary capitalize px-2 py-0.5 rounded bg-surface-secondary border border-border-color/30">
                             {item.status.replace("_", " ")}
                           </span>
                         )}
@@ -287,7 +287,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
                     )}
 
                     {!isCompleted && (
-                      <div className="flex flex-col gap-2.5 pt-2 border-t border-white/5">
+                      <div className="flex flex-col gap-2.5 pt-2 border-t border-border-color/30">
                         <div className="flex items-center gap-4">
                           <label className="flex items-center gap-1.5 text-xs text-text-primary cursor-pointer">
                             <input
@@ -324,7 +324,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
                                 value={item.selectedSuccessorId}
                                 onChange={(e) => handleSuccessorChange(item.group.id, e.target.value)}
                                 disabled={isProcessing}
-                                className="w-full bg-surface-primary border border-white/10 rounded-xl px-3 py-2 text-xs text-text-primary focus:outline-none focus:border-accent-cyan"
+                                className="w-full bg-surface-primary border border-border-color/30 rounded-xl px-3 py-2 text-xs text-text-primary focus:outline-none focus:border-accent-cyan"
                               >
                                 {item.eligibleSuccessors.map((member) => (
                                   <option key={member.id} value={member.id}>
@@ -353,7 +353,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
               })}
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+            <div className="flex justify-end gap-2 pt-3 border-t border-border-color/30">
               <Button
                 variant="ghost"
                 onClick={onClose}
@@ -389,7 +389,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
                 return (
                   <div
                     key={item.group.id}
-                    className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs"
+                    className="flex items-center justify-between p-3 rounded-xl bg-surface-secondary border border-border-color/30 text-xs"
                   >
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-text-primary">{item.group.name}:</span>
@@ -418,7 +418,7 @@ export const AccountGroupResolutionModal: React.FC<AccountGroupResolutionModalPr
               })}
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+            <div className="flex justify-end gap-2 pt-3 border-t border-border-color/30">
               <Button
                 variant="ghost"
                 onClick={() => setShowConfirmationStep(false)}

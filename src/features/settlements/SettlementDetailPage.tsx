@@ -77,8 +77,8 @@ export const SettlementDetailPage: React.FC = () => {
       <PageContainer title="Settlement Details" description="Loading payment records...">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2 flex flex-col gap-6">
-            <div className="glass-standard border border-white/10 rounded-2xl p-6 flex flex-col gap-5">
-              <div className="flex justify-between items-center border-b border-white/5 pb-3">
+            <div className="glass-standard border border-border-color/30 rounded-2xl p-6 flex flex-col gap-5">
+              <div className="flex justify-between items-center border-b border-border-color/30 pb-3">
                 <Skeleton className="h-5 w-40" />
                 <Skeleton className="h-4 w-16 rounded" />
               </div>
@@ -104,7 +104,7 @@ export const SettlementDetailPage: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-col gap-6">
-            <div className="glass-standard border border-white/10 rounded-2xl p-5 flex flex-col gap-3">
+            <div className="glass-standard border border-border-color/30 rounded-2xl p-5 flex flex-col gap-3">
               <Skeleton className="h-5 w-32" />
               <Skeleton className="h-12 w-full rounded-xl" />
               <Skeleton className="h-12 w-full rounded-xl" />
@@ -322,7 +322,7 @@ export const SettlementDetailPage: React.FC = () => {
           {/* Main Details Panel */}
           <div className="md:col-span-2 flex flex-col gap-6">
             <GlassPanel variant="standard" className="flex flex-col gap-6">
-              <div className="flex items-center gap-3 border-b border-white/5 pb-3 justify-between">
+              <div className="flex items-center gap-3 border-b border-border-color/30 pb-3 justify-between">
                 <div className="flex items-center gap-2">
                   <HandCoins className="h-5 w-5 text-accent-cyan" />
                   <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
@@ -331,7 +331,7 @@ export const SettlementDetailPage: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-1">
                   <span className="text-[10px] text-text-muted">Version:</span>
-                  <span className="text-[10px] font-bold text-text-primary bg-white/10 px-1.5 py-0.5 rounded">
+                  <span className="text-[10px] font-bold text-text-primary bg-surface-secondary px-1.5 py-0.5 rounded">
                     {settlement.version}
                   </span>
                 </div>
@@ -363,7 +363,7 @@ export const SettlementDetailPage: React.FC = () => {
                   </div>
                 </div>
               ) : status === "cancelled" ? (
-                <div className="p-4 rounded-lg bg-white/5 border border-white/10 text-text-secondary text-xs flex gap-2.5">
+                <div className="p-4 rounded-lg bg-surface-secondary border border-border-color/30 text-text-secondary text-xs flex gap-2.5">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <div>
                     <p className="font-bold text-text-primary">Settlement Request Cancelled</p>
@@ -392,47 +392,47 @@ export const SettlementDetailPage: React.FC = () => {
 
               {/* Transfers info */}
               <div className="flex flex-col gap-4 text-xs">
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-border-color/30 pb-2">
                   <span className="text-text-secondary">Payer (Sender)</span>
                   <span className="font-semibold text-text-primary">{getMemberName(settlement.payerId)}</span>
                 </div>
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-border-color/30 pb-2">
                   <span className="text-text-secondary">Receiver (Recipient)</span>
                   <span className="font-semibold text-text-primary">{getMemberName(settlement.receiverId)}</span>
                 </div>
                 {settlement.paymentReference && (
-                  <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
+                  <div className="flex justify-between gap-4 border-b border-border-color/30 pb-2">
                     <span className="text-text-secondary shrink-0">Payment Reference</span>
                     <span className="font-semibold text-accent-cyan text-right break-words">
                       {settlement.paymentReference}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-border-color/30 pb-2">
                   <span className="text-text-secondary">Transfer Currency</span>
                   <span className="font-semibold text-text-primary">{settlement.currency}</span>
                 </div>
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-border-color/30 pb-2">
                   <span className="text-text-secondary">Amount (in Currency)</span>
                   <span className="font-bold text-text-primary financial-number">
                     {formatCurrency(settlement.amountMinor, settlement.currency)}
                   </span>
                 </div>
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-border-color/30 pb-2">
                   <span className="text-text-secondary">Converted Base Amount</span>
                   <span className="font-bold text-text-primary financial-number">
                     {formatCurrency(settlement.baseAmountMinor, group.baseCurrency)}
                   </span>
                 </div>
                 {settlement.fx.mode !== "same_currency" && (
-                  <div className="flex justify-between border-b border-white/5 pb-2">
+                  <div className="flex justify-between border-b border-border-color/30 pb-2">
                     <span className="text-text-secondary">Exchange Rate Ratio</span>
                     <span className="font-semibold text-text-primary">
                       {settlement.fx.numerator}:{settlement.fx.denominator}
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-border-color/30 pb-2">
                   <span className="text-text-secondary">Record ID</span>
                   <span className="text-[10px] font-mono text-text-muted break-all">{settlement.id}</span>
                 </div>
@@ -442,7 +442,7 @@ export const SettlementDetailPage: React.FC = () => {
 
           {/* Audit Log Panel */}
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2 border-b border-white/5 pb-2">
+            <div className="flex items-center gap-2 border-b border-border-color/30 pb-2">
               <History className="h-5 w-5 text-accent-indigo" />
               <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                 Revision Log
@@ -454,7 +454,7 @@ export const SettlementDetailPage: React.FC = () => {
                 <GlassPanel
                   key={rev.id}
                   variant="subtle"
-                  className="p-3 text-[11px] flex flex-col gap-1.5 border border-white/5"
+                  className="p-3 text-[11px] flex flex-col gap-1.5 border border-border-color/30"
                 >
                   <div className="flex justify-between font-semibold text-text-secondary">
                     <span>Revision v{rev.version}</span>
@@ -525,7 +525,7 @@ export const SettlementDetailPage: React.FC = () => {
               placeholder="e.g. Accidental transfer duplication"
               value={voidReason}
               onChange={(e) => setVoidReason(e.target.value)}
-              className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+              className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
             />
           </div>
         </form>
@@ -560,7 +560,7 @@ export const SettlementDetailPage: React.FC = () => {
               placeholder="e.g. Payment not received in bank/UPI yet"
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
-              className="px-3.5 py-2.5 bg-surface-primary border border-white/10 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
+              className="px-3.5 py-2.5 bg-surface-primary border border-border-color/30 rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan"
             />
           </div>
         </form>

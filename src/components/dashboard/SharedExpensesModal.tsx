@@ -233,7 +233,7 @@ export const SharedExpensesModal: React.FC<SharedExpensesModalProps> = ({
               ? "bg-success/10 border-success/20 text-success"
               : isNegative
               ? "bg-danger/10 border-danger/20 text-danger"
-              : "bg-white/5 border-white/10 text-text-primary"
+              : "bg-surface-secondary border-border-color/30 text-text-primary"
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -243,7 +243,7 @@ export const SharedExpensesModal: React.FC<SharedExpensesModalProps> = ({
                   ? "bg-success/20 text-success"
                   : isNegative
                   ? "bg-danger/20 text-danger"
-                  : "bg-white/10 text-text-muted"
+                  : "bg-surface-secondary text-text-muted"
               }`}
             >
               <User className="h-5 w-5" />
@@ -288,7 +288,7 @@ export const SharedExpensesModal: React.FC<SharedExpensesModalProps> = ({
 
         {/* Transactions List */}
         {transactions.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-2">
+          <div className="p-8 text-center rounded-2xl bg-surface-secondary border border-border-color/30 flex flex-col items-center justify-center gap-2">
             <Receipt className="h-8 w-8 text-text-muted/50" />
             <p className="text-xs text-text-muted">
               No shared expenses or repayments recorded with {otherMemberName} yet.
@@ -309,7 +309,7 @@ export const SharedExpensesModal: React.FC<SharedExpensesModalProps> = ({
                       : `/groups/${tx.groupId}/settlements/${tx.id}`
                   }
                   onClick={onClose}
-                  className="p-3 sm:p-3.5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-accent-cyan/30 hover:bg-white/[0.06] transition-all flex items-center justify-between gap-3 group"
+                  className="p-3 sm:p-3.5 rounded-xl bg-surface-secondary border border-border-color/30 hover:border-accent-cyan/30 hover:bg-surface-hover transition-all flex items-center justify-between gap-3 group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div

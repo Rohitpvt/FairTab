@@ -45,7 +45,7 @@ export const CategoryBreakdownChart: React.FC<CategoryBreakdownChartProps> = ({
         </div>
 
         {/* Accessible stacked progress bar visual */}
-        <div className="w-full h-3 rounded-full bg-white/5 overflow-hidden flex" aria-label="Visual category breakdown bar">
+        <div className="w-full h-3 rounded-full bg-surface-secondary overflow-hidden flex" aria-label="Visual category breakdown bar">
           {breakdown.map((cat, idx) => {
             const percent = cat.percentageBps / 100;
             const colorClass = CATEGORY_COLORS[cat.category] || "bg-slate-500";
@@ -59,7 +59,7 @@ export const CategoryBreakdownChart: React.FC<CategoryBreakdownChartProps> = ({
             );
           })}
           {breakdown.length === 0 && (
-            <div className="w-full h-full bg-white/5" title="No data available" />
+            <div className="w-full h-full bg-surface-secondary" title="No data available" />
           )}
         </div>
 

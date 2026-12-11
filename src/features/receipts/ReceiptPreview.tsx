@@ -112,7 +112,7 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 bg-white/5 border border-white/10 rounded-2xl h-[400px]">
+      <div className="flex flex-col items-center justify-center p-12 bg-surface-secondary border border-border-color/30 rounded-2xl h-[400px]">
         <CoolLoader size="md" label="Retrieving file securely from Firebase Storage..." />
       </div>
     );
@@ -130,7 +130,7 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({
 
   if (!blobUrl) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 bg-white/5 border border-white/10 rounded-2xl h-[400px] text-white/40">
+      <div className="flex flex-col items-center justify-center p-12 bg-surface-secondary border border-border-color/30 rounded-2xl h-[400px] text-white/40">
         <FileText className="w-8 h-8 mb-2" />
         <p className="text-xs font-medium">No receipt preview available.</p>
       </div>
@@ -139,7 +139,7 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({
 
   if (isPdf) {
     return (
-      <div className="border border-white/10 rounded-2xl overflow-hidden h-[450px] bg-zinc-900">
+      <div className="border border-border-color/30 rounded-2xl overflow-hidden h-[450px] bg-zinc-900">
         <iframe
           src={`${blobUrl}#toolbar=0`}
           title="PDF Receipt Preview"
@@ -150,7 +150,7 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({
   }
 
   return (
-    <div className="border border-white/10 rounded-2xl overflow-hidden bg-zinc-900/40 p-2 flex items-center justify-center h-[450px]">
+    <div className="border border-border-color/30 rounded-2xl overflow-hidden bg-zinc-900/40 p-2 flex items-center justify-center h-[450px]">
       <img
         src={blobUrl}
         alt="Receipt Attachment Preview"

@@ -124,7 +124,7 @@ export const RegisterForm: React.FC = () => {
             type="text"
             placeholder="Jane Doe"
             className={`px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan ${
-              errors.displayName ? "border-danger" : "border-white/10"
+              errors.displayName ? "border-danger" : "border-border-color/30"
             }`}
             aria-invalid={errors.displayName ? "true" : "false"}
             aria-describedby={errors.displayName ? "reg-name-error" : undefined}
@@ -147,7 +147,7 @@ export const RegisterForm: React.FC = () => {
             type="email"
             placeholder="name@example.com"
             className={`px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan ${
-              errors.email ? "border-danger" : "border-white/10"
+              errors.email ? "border-danger" : "border-border-color/30"
             }`}
             aria-invalid={errors.email ? "true" : "false"}
             aria-describedby={errors.email ? "reg-email-error" : undefined}
@@ -171,7 +171,7 @@ export const RegisterForm: React.FC = () => {
               type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               className={`w-full px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan pr-10 ${
-                errors.password ? "border-danger" : "border-white/10"
+                errors.password ? "border-danger" : "border-border-color/30"
               }`}
               aria-invalid={errors.password ? "true" : "false"}
               aria-describedby={errors.password ? "reg-password-error" : undefined}
@@ -204,7 +204,7 @@ export const RegisterForm: React.FC = () => {
               type={showConfirmPassword ? "text" : "password"}
               placeholder="••••••••"
               className={`w-full px-3.5 py-2.5 bg-surface-primary border rounded-lg text-sm text-text-primary focus:outline-none focus:border-accent-cyan pr-10 ${
-                errors.confirmPassword ? "border-danger" : "border-white/10"
+                errors.confirmPassword ? "border-danger" : "border-border-color/30"
               }`}
               aria-invalid={errors.confirmPassword ? "true" : "false"}
               aria-describedby={errors.confirmPassword ? "reg-confirm-password-error" : undefined}
@@ -231,7 +231,7 @@ export const RegisterForm: React.FC = () => {
           <input
             id="reg-remember-device"
             type="checkbox"
-            className="w-4 h-4 bg-surface-primary border border-white/10 rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer"
+            className="w-4 h-4 bg-surface-primary border border-border-color/30 rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer"
             {...register("rememberDevice")}
           />
           <div className="flex flex-col text-xs leading-normal">
@@ -245,12 +245,12 @@ export const RegisterForm: React.FC = () => {
         </div>
 
         {/* Terms of Service and Privacy Policy Consent */}
-        <div className="flex items-start gap-2.5 py-1 border-t border-white/5 pt-3">
+        <div className="flex items-start gap-2.5 py-1 border-t border-border-color/30 pt-3">
           <input
             id="reg-accept-terms"
             type="checkbox"
             className={`w-4 h-4 bg-surface-primary border rounded focus:ring-accent-cyan accent-accent-cyan mt-0.5 cursor-pointer ${
-              errors.acceptTerms ? "border-danger ring-1 ring-danger" : "border-white/10"
+              errors.acceptTerms ? "border-danger ring-1 ring-danger" : "border-border-color/30"
             }`}
             aria-invalid={errors.acceptTerms ? "true" : "false"}
             aria-describedby={errors.acceptTerms ? "reg-terms-error" : undefined}
@@ -290,9 +290,9 @@ export const RegisterForm: React.FC = () => {
 
       {/* Divider */}
       <div className="flex items-center gap-3 my-1">
-        <div className="flex-1 h-px bg-white/5" />
+        <div className="flex-1 h-px bg-surface-secondary" />
         <span className="text-xxs text-text-muted uppercase tracking-wider font-semibold">Or continue with</span>
-        <div className="flex-1 h-px bg-white/5" />
+        <div className="flex-1 h-px bg-surface-secondary" />
       </div>
 
       {/* Google Provider Button */}

@@ -71,7 +71,7 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-white/80">Itemized Line Items</h3>
+        <h3 className="text-sm font-semibold text-text-secondary">Itemized Line Items</h3>
         <button
           type="button"
           onClick={handleAddItem}
@@ -91,7 +91,7 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
               className={`p-4 rounded-xl border transition duration-200 ${
                 isLowConfidence
                   ? "bg-amber-500/5 border-amber-500/25 ring-1 ring-amber-500/15"
-                  : "bg-white/5 border-white/10"
+                  : "bg-surface-secondary border-border-color/30"
               }`}
             >
               <div className="flex flex-col md:flex-row gap-3 items-start md:items-center justify-between">
@@ -102,7 +102,7 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
                       type="text"
                       value={item.description}
                       onChange={(e) => handleItemFieldChange(idx, "description", e.target.value)}
-                      className="bg-transparent border-b border-transparent hover:border-white/20 focus:border-sky-400 focus:outline-none text-sm font-semibold text-white w-full truncate py-0.5"
+                      className="bg-transparent border-b border-transparent hover:border-border-color focus:border-sky-400 focus:outline-none text-sm font-semibold text-text-primary w-full truncate py-0.5"
                       placeholder="Item description"
                     />
                     <ReceiptConfidenceBadge confidence={item.confidence} />
@@ -117,7 +117,7 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
                 {/* Item price & delete button */}
                 <div className="flex items-center gap-3 w-full md:w-auto">
                   <div className="relative flex-1 md:flex-none">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-xs">$</span>
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-xs">$</span>
                     <input
                       type="number"
                       step="0.01"
@@ -126,13 +126,13 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
                         const val = parseFloat(e.target.value) || 0;
                         handleItemFieldChange(idx, "amountMinor", Math.round(val * 100));
                       }}
-                      className="bg-white/5 border border-white/10 rounded-lg pl-6 pr-2.5 py-1 text-sm font-medium text-white w-full md:w-28 focus:border-sky-400 focus:outline-none text-right"
+                      className="bg-surface-secondary border border-border-color/30 rounded-lg pl-6 pr-2.5 py-1 text-sm font-medium text-text-primary w-full md:w-28 focus:border-sky-400 focus:outline-none text-right"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => handleRemoveItem(idx)}
-                    className="p-1.5 text-white/40 hover:text-rose-400 bg-white/5 border border-white/10 hover:bg-rose-500/10 hover:border-rose-500/20 rounded-lg transition"
+                    className="p-1.5 text-text-muted hover:text-rose-400 bg-surface-secondary border border-border-color/30 hover:bg-rose-500/10 hover:border-rose-500/20 rounded-lg transition"
                     title="Delete item"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -141,9 +141,9 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
               </div>
 
               {/* Participant Selection */}
-              <div className="mt-3 pt-3 border-t border-white/5">
+              <div className="mt-3 pt-3 border-t border-border-color/30">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-[10px] text-white/60 font-semibold uppercase tracking-wider">Split with</p>
+                  <p className="text-[10px] text-text-muted font-semibold uppercase tracking-wider">Split with</p>
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -156,7 +156,7 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
                     <button
                       type="button"
                       onClick={() => handleClearParticipants(idx)}
-                      className="text-[10px] text-white/40 hover:underline"
+                      className="text-[10px] text-text-muted hover:underline"
                     >
                       Clear
                     </button>
@@ -174,7 +174,7 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition ${
                           isSelected
                             ? "bg-sky-500/15 border-sky-500/40 text-sky-300"
-                            : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white"
+                            : "bg-surface-secondary border-border-color/30 text-text-muted hover:bg-surface-hover hover:text-white"
                         }`}
                       >
                         {isSelected && <UserCheck className="w-3 h-3" />}
@@ -195,8 +195,8 @@ export const ItemizedSplitEditor: React.FC<ItemizedSplitEditorProps> = ({
         })}
       </div>
 
-      <div className="flex items-center justify-between p-3.5 bg-white/5 rounded-xl border border-white/10">
-        <span className="text-xs font-semibold text-white/60">Subtotal of Items</span>
+      <div className="flex items-center justify-between p-3.5 bg-surface-secondary rounded-xl border border-border-color/30">
+        <span className="text-xs font-semibold text-text-muted">Subtotal of Items</span>
         <span className="text-sm font-bold text-white">${(totalItemsSubtotal / 100).toFixed(2)}</span>
       </div>
     </div>

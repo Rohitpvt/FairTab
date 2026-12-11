@@ -217,7 +217,7 @@ export const InvitationAcceptPage: React.FC = () => {
   if (errorMsg || !resolvedDetails) {
     return (
       <PageContainer title="Invitation Unavailable" description={errorMsg || "The invitation could not be resolved."}>
-        <div className="max-w-md mx-auto text-center mt-8 glass-elevated border border-white/10 rounded-2xl p-6 md:p-8 flex flex-col gap-5">
+        <div className="max-w-md mx-auto text-center mt-8 glass-elevated border border-border-color/30 rounded-2xl p-6 md:p-8 flex flex-col gap-5">
           <div className="mx-auto w-12 h-12 rounded-2xl bg-danger/10 border border-danger/20 flex items-center justify-center text-danger">
             <AlertCircle className="w-6 h-6" />
           </div>
@@ -246,7 +246,7 @@ export const InvitationAcceptPage: React.FC = () => {
     if (!currentUser?.emailVerified) {
       return (
         <PageContainer title="Verify Email" description="Account verification required.">
-          <div className="max-w-md mx-auto text-left mt-8 glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
+          <div className="max-w-md mx-auto text-left mt-8 glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-4">
             <div className="flex gap-2.5 items-start text-xs text-warning leading-relaxed bg-warning/5 p-3 rounded-xl border border-warning/25">
               <AlertTriangle className="h-5 w-5 shrink-0" />
               <span>
@@ -268,7 +268,7 @@ export const InvitationAcceptPage: React.FC = () => {
       description={resolvedDetails.type === "email" ? "You've been invited to join a split ledger group." : "Request to join a shared split ledger group."}
     >
       <div className="max-w-md mx-auto mt-6">
-        <div className="glass-elevated border border-white/10 rounded-2xl p-6 md:p-8 flex flex-col gap-6 text-left">
+        <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 md:p-8 flex flex-col gap-6 text-left">
           <div>
             <span className="text-[10px] uppercase font-bold tracking-wider text-accent-cyan px-2 py-1 bg-accent-cyan/10 rounded-full">
               {resolvedDetails.type === "email" ? "Targeted Invite" : "Global Link"}
@@ -281,7 +281,7 @@ export const InvitationAcceptPage: React.FC = () => {
             )}
           </div>
 
-          <div className="flex flex-col gap-3.5 border-y border-white/5 py-4">
+          <div className="flex flex-col gap-3.5 border-y border-border-color/30 py-4">
             <div className="flex items-center gap-2.5 text-sm text-text-secondary">
               <UserCheck className="h-4 w-4 text-accent-cyan shrink-0" />
               <span>Proposed role: <span className="capitalize font-semibold text-text-primary">{resolvedDetails.proposedRole}</span></span>
@@ -300,7 +300,7 @@ export const InvitationAcceptPage: React.FC = () => {
             <Button
               onClick={() => navigate("/groups")}
               variant="ghost"
-              className="flex-1 border border-white/10"
+              className="flex-1 border border-border-color/30"
               disabled={isProcessing}
             >
               Cancel

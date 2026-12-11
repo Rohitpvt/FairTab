@@ -144,7 +144,7 @@ export const EditExpenseFlow: React.FC = () => {
       title="Edit Expense"
       description={`Update transaction details for "${expense.title}".`}
     >
-      <div className="max-w-2xl mx-auto glass-elevated border border-white/10 rounded-2xl p-6">
+      <div className="max-w-2xl mx-auto glass-elevated border border-border-color/30 rounded-2xl p-6">
         <ExpenseForm
           members={members}
           baseCurrency={group.baseCurrency}

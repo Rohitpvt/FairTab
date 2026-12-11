@@ -309,7 +309,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
   };
 
   const inputClass =
-    "w-full bg-white/[0.03] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors";
+    "w-full bg-surface-secondary border border-border-color/30 rounded-lg px-3 py-2.5 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan transition-colors";
   const labelClass = "text-xs font-semibold text-text-secondary mb-1.5 flex items-center gap-1.5";
 
   return (
@@ -465,7 +465,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
               className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all border cursor-pointer min-h-[40px] ${
                 splitMethod === sm.value
                   ? "bg-accent-indigo/20 border-accent-indigo/40 text-accent-cyan shadow-sm"
-                  : "bg-white/[0.02] border-white/5 text-text-muted hover:bg-white/[0.04] hover:text-text-primary"
+                  : "bg-surface-secondary border-border-color/30 text-text-muted hover:bg-surface-hover hover:text-text-primary"
               }`}
             >
               {sm.icon}
@@ -491,7 +491,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
                 className={`px-3 py-2 rounded-full text-xs font-semibold transition-all border cursor-pointer min-h-[36px] flex items-center gap-1.5 ${
                   isSelected
                     ? "bg-accent-cyan/15 border-accent-cyan/30 text-accent-cyan shadow-sm"
-                    : "bg-white/[0.02] border-white/10 text-text-muted hover:bg-white/[0.04] line-through opacity-50"
+                    : "bg-surface-secondary border-border-color/30 text-text-muted hover:bg-surface-hover line-through opacity-50"
                 }`}
               >
                 <span>{resolveName(m)}</span>
@@ -503,7 +503,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
 
       {/* Split Detail Editor */}
       {splitMethod !== "equal" && participantMembers.length > 0 && amountMinor > 0 && (
-        <div className="glass-subtle border border-white/10 rounded-xl p-4 flex flex-col gap-3">
+        <div className="glass-subtle border border-border-color/30 rounded-xl p-4 flex flex-col gap-3">
           <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider">
             {splitMethod === "exact" && "Enter exact amounts"}
             {splitMethod === "percentage" && "Enter percentages"}
@@ -511,7 +511,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           </h4>
 
           {participantMembers.map((m) => (
-            <div key={m.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 p-2 rounded-lg bg-white/[0.02]">
+            <div key={m.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 p-2 rounded-lg bg-surface-secondary">
               <span className="text-sm text-text-primary font-medium min-w-[100px] truncate">
                 {resolveName(m)}
               </span>
@@ -568,7 +568,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
 
           {/* Validation summary */}
           {splitMethod === "exact" && (
-            <div className="text-[10px] text-text-muted border-t border-white/5 pt-2 flex justify-between">
+            <div className="text-[10px] text-text-muted border-t border-border-color/30 pt-2 flex justify-between">
               <span>
                 Sum:{" "}
                 {formatMinorUnit(
@@ -583,7 +583,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
             </div>
           )}
           {splitMethod === "percentage" && (
-            <div className="text-[10px] text-text-muted border-t border-white/5 pt-2 flex justify-between">
+            <div className="text-[10px] text-text-muted border-t border-border-color/30 pt-2 flex justify-between">
               <span>
                 Sum:{" "}
                 {participantMembers
@@ -599,7 +599,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
 
       {/* Equal split preview */}
       {splitMethod === "equal" && participantMembers.length > 0 && amountMinor > 0 && (
-        <div className="text-xs text-text-muted glass-subtle border border-white/5 rounded-lg px-4 py-2.5">
+        <div className="text-xs text-text-muted glass-subtle border border-border-color/30 rounded-lg px-4 py-2.5">
           Each of {participantMembers.length} participants pays{" "}
           <span className="text-text-primary font-bold">
             {formatMinorUnit(Math.floor(amountMinor / participantMembers.length), currency)}

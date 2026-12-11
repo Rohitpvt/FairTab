@@ -53,7 +53,7 @@ export const MonthlyComparisonCard: React.FC<MonthlyComparisonCardProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 pt-2 border-t border-white/5">
+            <div className="flex items-center gap-2 pt-2 border-t border-border-color/30">
               {isDecrease ? (
                 <span className="text-xs text-success bg-success/15 px-2.5 py-1 rounded font-semibold flex items-center gap-1">
                   <TrendingDown className="h-3 w-3" />
@@ -68,7 +68,7 @@ export const MonthlyComparisonCard: React.FC<MonthlyComparisonCardProps> = ({
               <span className="text-xs text-text-muted">vs previous period</span>
             </div>
 
-            <div className="text-xs text-text-secondary leading-relaxed bg-white/5 p-2.5 rounded-lg border border-white/5 mt-1">
+            <div className="text-xs text-text-secondary leading-relaxed bg-surface-secondary p-2.5 rounded-lg border border-border-color/30 mt-1">
               Your group spent {formatAmount(Math.abs(currentMonthData.totalMinor - prevMonthData.totalMinor))}{" "}
               {isDecrease ? "less" : "more"} this month, with a total of {currentMonthData.count} transactions recorded.
             </div>

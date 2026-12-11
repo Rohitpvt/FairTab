@@ -29,7 +29,7 @@ export const BalanceCardSkeleton: React.FC = () => {
 
 export const ExpenseRowSkeleton: React.FC = () => {
   return (
-    <div className="glass-subtle border border-white/5 rounded-xl p-4 flex justify-between items-center w-full h-[70px]">
+    <div className="glass-subtle border border-border-color/30 rounded-xl p-4 flex justify-between items-center w-full h-[70px]">
       <div className="flex items-center gap-3 w-1/2">
         <Skeleton className="h-10 w-10 rounded-lg" />
         <div className="flex flex-col gap-2 w-full">
@@ -61,7 +61,7 @@ export const GroupCardSkeleton: React.FC = () => {
           <Skeleton className="h-4 w-20" />
         </div>
       </div>
-      <div className="flex justify-between items-center mt-2 pt-3 border-t border-white/5">
+      <div className="flex justify-between items-center mt-2 pt-3 border-t border-border-color/30">
         <div className="flex -space-x-2">
           <Skeleton className="h-6 w-6 rounded-full" />
           <Skeleton className="h-6 w-6 rounded-full" />
@@ -91,7 +91,7 @@ export const ChartSkeleton: React.FC = () => {
 
 export const DetailHeroSkeleton: React.FC = () => {
   return (
-    <div className="glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-5 w-full">
+    <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-5 w-full">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex items-center gap-3">
           <Skeleton className="h-12 w-12 rounded-xl" />
@@ -105,7 +105,7 @@ export const DetailHeroSkeleton: React.FC = () => {
           <Skeleton className="h-9 w-28 rounded-lg" />
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-border-color/30">
         <Skeleton className="h-16 rounded-xl" />
         <Skeleton className="h-16 rounded-xl" />
         <Skeleton className="h-16 rounded-xl" />
@@ -116,7 +116,7 @@ export const DetailHeroSkeleton: React.FC = () => {
 
 export const InsightCardSkeleton: React.FC = () => {
   return (
-    <div className="glass-standard border border-white/10 rounded-2xl p-5 flex flex-col justify-between h-[200px]">
+    <div className="glass-standard border border-border-color/30 rounded-2xl p-5 flex flex-col justify-between h-[200px]">
       <div>
         <div className="flex justify-between items-start mb-3">
           <Skeleton className="h-5 w-20 rounded-full" />
@@ -126,7 +126,7 @@ export const InsightCardSkeleton: React.FC = () => {
         <Skeleton className="h-3.5 w-full mb-1" />
         <Skeleton className="h-3.5 w-4/5" />
       </div>
-      <div className="pt-3 border-t border-white/5 flex justify-between items-center">
+      <div className="pt-3 border-t border-border-color/30 flex justify-between items-center">
         <Skeleton className="h-3.5 w-24" />
         <Skeleton className="h-4 w-16" />
       </div>
@@ -136,7 +136,7 @@ export const InsightCardSkeleton: React.FC = () => {
 
 export const BudgetCardSkeleton: React.FC = () => {
   return (
-    <div className="glass-standard border border-white/10 rounded-2xl p-5 flex flex-col justify-between h-[180px]">
+    <div className="glass-standard border border-border-color/30 rounded-2xl p-5 flex flex-col justify-between h-[180px]">
       <div>
         <div className="flex justify-between items-center mb-3">
           <div className="flex items-center gap-2">
@@ -151,7 +151,7 @@ export const BudgetCardSkeleton: React.FC = () => {
         </div>
         <Skeleton className="h-2 w-full rounded-full" />
       </div>
-      <div className="flex justify-between items-center pt-2 border-t border-white/5 text-xs">
+      <div className="flex justify-between items-center pt-2 border-t border-border-color/30 text-xs">
         <Skeleton className="h-3.5 w-20" />
         <Skeleton className="h-3.5 w-16" />
       </div>
@@ -161,7 +161,7 @@ export const BudgetCardSkeleton: React.FC = () => {
 
 export const RecurringOccurrenceSkeleton: React.FC = () => {
   return (
-    <div className="glass-standard border border-white/10 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="glass-standard border border-border-color/30 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div className="flex-1 min-w-0 flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <Skeleton className="h-4 w-24 rounded-full" />
@@ -179,7 +179,7 @@ export const RecurringOccurrenceSkeleton: React.FC = () => {
 
 export const RecurringTemplateSkeleton: React.FC = () => {
   return (
-    <div className="glass-standard border border-white/10 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="glass-standard border border-border-color/30 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div className="flex-1 min-w-0 flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <Skeleton className="h-4 w-32" />
@@ -197,7 +197,7 @@ export const RecurringTemplateSkeleton: React.FC = () => {
 
 export const NotificationItemSkeleton: React.FC = () => {
   return (
-    <div className="glass-elevated border border-white/10 rounded-2xl p-4 md:p-5 flex items-start gap-4">
+    <div className="glass-elevated border border-border-color/30 rounded-2xl p-4 md:p-5 flex items-start gap-4">
       <Skeleton className="h-10 w-10 rounded-xl shrink-0" />
       <div className="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-col gap-2 w-full max-w-sm">
@@ -215,7 +215,7 @@ export const NotificationItemSkeleton: React.FC = () => {
 
 export const ProfileCardSkeleton: React.FC = () => {
   return (
-    <div className="glass-standard border border-white/10 rounded-2xl p-6 flex items-center gap-4">
+    <div className="glass-standard border border-border-color/30 rounded-2xl p-6 flex items-center gap-4">
       <Skeleton className="h-14 w-14 rounded-full shrink-0" />
       <div className="flex flex-col gap-2 flex-grow">
         <Skeleton className="h-5 w-36" />
@@ -228,7 +228,7 @@ export const ProfileCardSkeleton: React.FC = () => {
 
 export const FormCardSkeleton: React.FC = () => {
   return (
-    <div className="glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-6 max-w-2xl mx-auto w-full">
+    <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-6 max-w-2xl mx-auto w-full">
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="h-10 w-full rounded-xl" />
@@ -247,7 +247,7 @@ export const FormCardSkeleton: React.FC = () => {
         <Skeleton className="h-4 w-32" />
         <Skeleton className="h-24 w-full rounded-xl" />
       </div>
-      <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+      <div className="flex justify-end gap-3 pt-4 border-t border-border-color/30">
         <Skeleton className="h-10 w-24 rounded-lg" />
         <Skeleton className="h-10 w-32 rounded-lg" />
       </div>
@@ -257,7 +257,7 @@ export const FormCardSkeleton: React.FC = () => {
 
 export const ReceiptScannerSkeleton: React.FC = () => {
   return (
-    <div className="glass-elevated border border-white/10 rounded-2xl p-6 flex flex-col gap-6 max-w-2xl mx-auto w-full">
+    <div className="glass-elevated border border-border-color/30 rounded-2xl p-6 flex flex-col gap-6 max-w-2xl mx-auto w-full">
       <div className="flex items-center gap-4">
         <Skeleton className="h-12 w-12 rounded-xl shrink-0" />
         <div className="flex flex-col gap-2 flex-1">
@@ -270,7 +270,7 @@ export const ReceiptScannerSkeleton: React.FC = () => {
         <Skeleton className="h-12 w-full rounded-xl" />
         <Skeleton className="h-12 w-full rounded-xl" />
       </div>
-      <div className="flex justify-between items-center pt-4 border-t border-white/5">
+      <div className="flex justify-between items-center pt-4 border-t border-border-color/30">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="h-10 w-36 rounded-lg" />
       </div>
@@ -280,7 +280,7 @@ export const ReceiptScannerSkeleton: React.FC = () => {
 
 export const MemberRowSkeleton: React.FC = () => {
   return (
-    <div className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02]">
+    <div className="flex items-center justify-between p-3 rounded-xl border border-border-color/30 bg-surface-secondary">
       <div className="flex items-center gap-3">
         <Skeleton className="h-8 w-8 rounded-full" />
         <div className="flex flex-col gap-1.5">

@@ -70,7 +70,7 @@ export const DeleteGroupDialog: React.FC<DeleteGroupDialogProps> = ({
             value={typedName}
             onChange={(e) => setTypedName(e.target.value)}
             placeholder="Enter group name"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan"
+            className="w-full bg-surface-secondary border border-border-color/30 rounded-xl px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan"
             disabled={isLoading}
           />
         </div>

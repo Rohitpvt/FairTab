@@ -68,7 +68,7 @@ export const ReceiptUploader: React.FC<ReceiptUploaderProps> = ({ onFileSelected
       className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 ${
         isDragActive
           ? "border-sky-400 bg-sky-500/10 scale-[0.98]"
-          : "border-white/20 bg-white/5 hover:border-white/35 hover:bg-white/10"
+          : "border-border-color/30 bg-surface-secondary hover:border-white/35 hover:bg-surface-hover"
       }`}
     >
       <input
@@ -79,7 +79,7 @@ export const ReceiptUploader: React.FC<ReceiptUploaderProps> = ({ onFileSelected
         onChange={handleChange}
       />
       <div className="flex flex-col items-center justify-center gap-3">
-        <div className="p-4 rounded-full bg-white/5 border border-white/10 text-white/60">
+        <div className="p-4 rounded-full bg-surface-secondary border border-border-color/30 text-white/60">
           <Upload className="w-8 h-8" />
         </div>
         <div>

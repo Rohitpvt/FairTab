@@ -300,7 +300,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
               ? "bg-success/10 border-success/25 text-success"
               : isNegative
               ? "bg-danger/10 border-danger/25 text-danger"
-              : "bg-white/5 border-white/10 text-text-primary"
+              : "bg-surface-secondary border-border-color/30 text-text-primary"
           }`}
         >
           <div className="flex items-center gap-3.5 min-w-0">
@@ -310,7 +310,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
                   ? "bg-success/20 text-success"
                   : isNegative
                   ? "bg-danger/20 text-danger"
-                  : "bg-white/10 text-text-muted"
+                  : "bg-surface-secondary text-text-muted"
               }`}
             >
               {isPlaceholder ? <CloudOff className="h-6 w-6" /> : <User className="h-6 w-6" />}
@@ -322,7 +322,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
                   <select
                     value={member.role}
                     onChange={(e) => onRoleChange(member, e.target.value as "admin" | "member" | "viewer")}
-                    className="bg-black/40 border border-white/15 hover:border-accent-cyan/40 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer transition-colors"
+                    className="bg-black/40 border border-border-color/30 hover:border-accent-cyan/40 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-text-primary focus:outline-none focus:border-accent-cyan cursor-pointer transition-colors"
                   >
                     <option value="member">Member</option>
                     <option value="admin">Admin</option>
@@ -333,7 +333,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
                     className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${
                       isPlaceholder
                         ? "bg-accent-indigo/15 text-accent-indigo border-accent-indigo/30"
-                        : "bg-white/10 text-text-muted border-white/10"
+                        : "bg-surface-secondary text-text-muted border-border-color/30"
                     }`}
                   >
                     {isPlaceholder ? "Offline Placeholder" : isFormer ? "Former Member" : member.role}
@@ -348,7 +348,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
             </div>
           </div>
 
-          <div className="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-white/5 flex flex-col items-start sm:items-end justify-between">
+          <div className="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-border-color/30 flex flex-col items-start sm:items-end justify-between">
             <div>
               <div className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
                 Current Net Balance
@@ -387,7 +387,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
         </div>
 
         {/* 2. Outstanding Repayments / Debts Section */}
-        <div className="bg-surface-primary/60 border border-white/5 rounded-2xl p-4 flex flex-col gap-3">
+        <div className="bg-surface-primary/60 border border-border-color/30 rounded-2xl p-4 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1.5">
               <Scale className="h-3.5 w-3.5 text-accent-cyan" />
@@ -399,7 +399,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
           </div>
 
           {whoOwesThisMember.length === 0 && whoThisMemberOwes.length === 0 ? (
-            <div className="p-4 text-center rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center gap-1.5">
+            <div className="p-4 text-center rounded-xl bg-surface-secondary border border-border-color/30 flex flex-col items-center gap-1.5">
               <CheckCircle2 className="h-5 w-5 text-success" />
               <span className="text-xs text-text-secondary font-medium">
                 {memberName} has zero outstanding debts in this group.
@@ -474,14 +474,14 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
 
         {/* 3. Transaction History Feed */}
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2 flex-wrap border-b border-white/5 pb-2">
+          <div className="flex items-center justify-between gap-2 flex-wrap border-b border-border-color/30 pb-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1.5">
               <Receipt className="h-3.5 w-3.5 text-accent-cyan" />
               Activity Ledger ({filteredTransactions.length})
             </h4>
 
             {/* Filter Tabs */}
-            <div className="flex bg-white/5 p-0.5 rounded-lg border border-white/5 text-[11px]">
+            <div className="flex bg-surface-secondary p-0.5 rounded-lg border border-border-color/30 text-[11px]">
               <button
                 onClick={() => setFilterTab("all")}
                 className={`px-2.5 py-1 rounded-md transition-colors ${
@@ -516,7 +516,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
           </div>
 
           {filteredTransactions.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center gap-2">
+            <div className="p-8 text-center rounded-2xl bg-surface-secondary border border-border-color/30 flex flex-col items-center gap-2">
               <Receipt className="h-6 w-6 text-text-muted opacity-40" />
               <p className="text-xs text-text-muted">
                 No {filterTab !== "all" ? filterTab : "transactions"} found involving {memberName}.
@@ -533,7 +533,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
                     key={`${tx.type}-${tx.id}`}
                     to={tx.linkUrl}
                     onClick={onClose}
-                    className="p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 hover:border-white/10 rounded-xl transition-all flex items-center justify-between gap-3 group"
+                    className="p-3 bg-surface-secondary hover:bg-surface-hover border border-border-color/30 hover:border-border-color rounded-xl transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
@@ -598,7 +598,7 @@ export const MemberLedgerModal: React.FC<MemberLedgerModalProps> = ({
         </div>
       </div>
 
-      <div className="flex justify-between items-center gap-2 pt-3 border-t border-white/10 mt-3">
+      <div className="flex justify-between items-center gap-2 pt-3 border-t border-border-color/30 mt-3">
         <Link to={`/groups/${groupId}/settlements`} onClick={onClose}>
           <Button variant="ghost" size="sm" className="text-xs text-accent-cyan hover:bg-accent-cyan/10">
             View All Group Settlements <ArrowRight className="h-3 w-3 ml-1" />

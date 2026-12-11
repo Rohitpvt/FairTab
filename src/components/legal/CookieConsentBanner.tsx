@@ -31,7 +31,7 @@ export const CookieConsentBanner: React.FC = () => {
       role="region"
       className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
     >
-      <div className="glass-elevated border border-white/15 bg-surface-primary/95 backdrop-blur-2xl rounded-2xl p-4 sm:p-5 shadow-2xl text-left flex flex-col gap-3">
+      <div className="glass-elevated border border-border-color/30 bg-surface-primary/95 backdrop-blur-2xl rounded-2xl p-4 sm:p-5 shadow-2xl text-left flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-text-primary font-bold text-xs">
             <div className="p-1.5 rounded-lg bg-accent-cyan/10 text-accent-cyan">
@@ -41,7 +41,7 @@ export const CookieConsentBanner: React.FC = () => {
           </div>
           <button
             onClick={handleAccept}
-            className="text-text-muted hover:text-text-primary p-1 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            className="text-text-muted hover:text-text-primary p-1 rounded-lg hover:bg-surface-hover transition-colors cursor-pointer"
             aria-label="Dismiss privacy notice"
           >
             <X className="h-4 w-4" />
@@ -52,7 +52,7 @@ export const CookieConsentBanner: React.FC = () => {
           FairTab uses strictly essential local storage and IndexedDB to keep your offline ledgers synced and remember your theme. We never use advertising trackers or sell your personal data.
         </p>
 
-        <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+        <div className="flex items-center justify-between gap-2 pt-1 border-t border-border-color/30">
           <div className="flex gap-2.5 text-[10px] text-text-muted">
             <Link to="/cookies" className="hover:text-accent-cyan transition-colors underline">
               Cookie Policy
