@@ -1,5 +1,9 @@
 import type { SettlementDocument, SettlementStatus } from "@fairtab/domain";
 import type { GroupMemberDocument } from "../groups/memberSchema";
+import { parseTimestamp } from "../../utils/format";
+
+export const AUTO_APPROVE_DELAY_MS = 24 * 60 * 60 * 1000;
+export const REMINDER_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
 export interface SettlementStatusMeta {
   label: string;
@@ -40,7 +44,7 @@ export function getSettlementStatusMeta(status: SettlementStatus): SettlementSta
 }
 
 export function canApproveOrRejectSettlement(
-  settlement: Pick<SettlementDocument, "status" | "receiverId">,
+  settlement: Pick<SettlementDocument, "status" | "payerId" | "receiverId" | "createdBy">,
   currentUid: string | undefined,
   currentUserRole: string,
   members: GroupMemberDocument[]
@@ -48,11 +52,18 @@ export function canApproveOrRejectSettlement(
   if (!currentUid || settlement.status !== "pending_approval" || currentUserRole === "viewer") {
     return false;
   }
+  const isOwnerOrAdmin = currentUserRole === "owner" || currentUserRole === "admin";
   const receiver = members.find((m) => m.id === settlement.receiverId);
   if (receiver?.kind === "placeholder") {
-    return currentUserRole === "owner" || currentUserRole === "admin";
+    return isOwnerOrAdmin;
   }
-  return Boolean(receiver && receiver.status === "active" && receiver.userId === currentUid);
+  if (receiver && receiver.status === "active" && receiver.userId === currentUid) {
+    return true;
+  }
+  const payer = members.find((m) => m.id === settlement.payerId);
+  const isPayerOrCreator =
+    settlement.createdBy === currentUid || Boolean(payer && payer.userId === currentUid);
+  return isOwnerOrAdmin && !isPayerOrCreator;
 }
 
 export function canCancelPendingSettlement(
@@ -91,11 +102,80 @@ export function canVoidActiveSettlement(
     return isOwnerOrAdmin;
   }
 
-  const isParticipant =
-    Boolean(payer && payer.userId === currentUid) ||
-    Boolean(receiver && receiver.userId === currentUid);
-  const isCreatorOrApprover =
-    settlement.createdBy === currentUid || settlement.approvedBy === currentUid;
+  const isReceiver = Boolean(
+    receiver && receiver.status === "active" && receiver.userId === currentUid
+  );
+  const isPayerCreator = Boolean(
+    payer && payer.userId === currentUid && settlement.createdBy === currentUid
+  );
+  const isOriginalApproverParticipant =
+    (Boolean(payer && payer.userId === currentUid) ||
+      Boolean(receiver && receiver.userId === currentUid)) &&
+    (settlement.createdBy === currentUid || settlement.approvedBy === currentUid);
 
-  return isParticipant && isCreatorOrApprover;
+  return isReceiver || isPayerCreator || isOriginalApproverParticipant;
+}
+
+export function canRemindPendingSettlement(
+  settlement: Pick<SettlementDocument, "status" | "payerId" | "createdBy">,
+  currentUid: string | undefined,
+  currentUserRole: string,
+  members: GroupMemberDocument[]
+): boolean {
+  if (!currentUid || settlement.status !== "pending_approval" || currentUserRole === "viewer") {
+    return false;
+  }
+  if (currentUserRole === "owner" || currentUserRole === "admin") {
+    return true;
+  }
+  if (settlement.createdBy === currentUid) {
+    return true;
+  }
+  const payer = members.find((m) => m.id === settlement.payerId);
+  return Boolean(payer && payer.userId === currentUid);
+}
+
+export function getAutoApproveDeadlineMs(
+  settlement: Pick<SettlementDocument, "createdAt" | "autoApproveAt">
+): number | null {
+  const explicit = parseTimestamp(settlement.autoApproveAt)?.getTime();
+  if (explicit) return explicit;
+  const created = parseTimestamp(settlement.createdAt)?.getTime();
+  return created ? created + AUTO_APPROVE_DELAY_MS : null;
+}
+
+export function isAutoApproveExpired(
+  settlement: Pick<SettlementDocument, "status" | "createdAt" | "autoApproveAt">,
+  nowMs: number = Date.now()
+): boolean {
+  if (settlement.status !== "pending_approval") return false;
+  const deadline = getAutoApproveDeadlineMs(settlement);
+  return deadline !== null && deadline <= nowMs;
+}
+
+export function getAutoApproveRemainingText(
+  settlement: Pick<SettlementDocument, "status" | "createdAt" | "autoApproveAt">,
+  nowMs: number = Date.now()
+): string | null {
+  if (settlement.status !== "pending_approval") return null;
+  const deadline = getAutoApproveDeadlineMs(settlement);
+  if (!deadline) return "Auto-approves after 24h";
+  const remainingMs = deadline - nowMs;
+  if (remainingMs <= 0) return "Auto-approving shortly";
+  const totalMinutes = Math.ceil(remainingMs / 60000);
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
+  if (hours >= 1) {
+    return mins > 0 ? `Auto-approves in ${hours}h ${mins}m` : `Auto-approves in ${hours}h`;
+  }
+  return `Auto-approves in ${mins}m`;
+}
+
+export function getReminderCooldownRemainingMs(
+  settlement: Pick<SettlementDocument, "lastRemindedAt">,
+  nowMs: number = Date.now()
+): number {
+  const lastRemindedMs = parseTimestamp(settlement.lastRemindedAt)?.getTime();
+  if (!lastRemindedMs) return 0;
+  return Math.max(0, REMINDER_COOLDOWN_MS - (nowMs - lastRemindedMs));
 }

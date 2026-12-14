@@ -17,6 +17,9 @@ import {
   handleRejectSettlement,
   handleCancelSettlement,
   handleVoidSettlement,
+  handleRemindSettlement,
+  handleAutoApproveGroupSettlements,
+  handleScheduledAutoApproveSettlements,
   handleSettleExpenseSplit,
   handleUnsettleExpenseSplit,
 } from "./settlementOperations.js";
@@ -63,6 +66,8 @@ export const approveSettlement = functions.https.onCall(handleApproveSettlement)
 export const rejectSettlement = functions.https.onCall(handleRejectSettlement);
 export const cancelSettlement = functions.https.onCall(handleCancelSettlement);
 export const voidSettlement = functions.https.onCall(handleVoidSettlement);
+export const remindSettlement = functions.https.onCall(handleRemindSettlement);
+export const autoApproveSettlements = functions.https.onCall(handleAutoApproveGroupSettlements);
 export const settleExpenseSplit = functions.https.onCall(handleSettleExpenseSplit);
 export const unsettleExpenseSplit = functions.https.onCall(handleUnsettleExpenseSplit);
 
@@ -100,5 +105,12 @@ export const generateDueRecurringDraftsScheduled = functions.pubsub
   .schedule("every 24 hours")
   .onRun(async () => {
     return handleScheduledDraftGeneration();
+  });
+
+export const autoApprovePendingSettlementsScheduled = functions.pubsub
+  .schedule("every 1 hours")
+  .onRun(async () => {
+    await handleScheduledAutoApproveSettlements();
+    return null;
   });
 

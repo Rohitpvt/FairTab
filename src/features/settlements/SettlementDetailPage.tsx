@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, HandCoins, AlertTriangle, History, Trash2, CheckCircle2, Clock, Check, X } from "lucide-react";
+import { ArrowLeft, HandCoins, AlertTriangle, History, Trash2, CheckCircle2, Clock, Check, X, BellRing } from "lucide-react";
 import { toast } from "sonner";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { GlassPanel } from "../../components/ui/GlassPanel";
@@ -21,6 +21,9 @@ import {
   canApproveOrRejectSettlement,
   canCancelPendingSettlement,
   canVoidActiveSettlement,
+  canRemindPendingSettlement,
+  getAutoApproveRemainingText,
+  getReminderCooldownRemainingMs,
 } from "./settlementStatus";
 
 export const SettlementDetailPage: React.FC = () => {
@@ -147,6 +150,27 @@ export const SettlementDetailPage: React.FC = () => {
   const canVoid =
     group.status === "active" &&
     canVoidActiveSettlement(settlement, currentUid, currentUserRole, members);
+  const canRemind =
+    group.status === "active" &&
+    canRemindPendingSettlement(settlement, currentUid, currentUserRole, members);
+  const reminderCooldownMs = getReminderCooldownRemainingMs(settlement);
+  const autoApproveText = getAutoApproveRemainingText(settlement);
+  const receiverMember = members.find((m) => m.id === settlement.receiverId);
+  const isReceiverActor = Boolean(receiverMember && receiverMember.userId === currentUid);
+
+  const handleRemind = async () => {
+    if (!canRemind || !groupId || !settlementId) return;
+    setIsSubmitting(true);
+    try {
+      await fairtabApi.settlements.remind({ groupId, settlementId });
+      toast.success("Confirmation reminder sent to recipient!");
+    } catch (error: unknown) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      toast.error(err.message || "Failed to send reminder.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleApprove = async () => {
     if (!canApproveOrReject || !groupId || !settlementId) return;
@@ -304,6 +328,24 @@ export const SettlementDetailPage: React.FC = () => {
               </Button>
             )}
 
+            {canRemind && (
+              <Button
+                variant="secondary"
+                size="sm"
+                className="flex items-center gap-1.5"
+                disabled={isSubmitting || isOffline || reminderCooldownMs > 0}
+                title={
+                  reminderCooldownMs > 0
+                    ? `Reminder sent recently. Wait ${Math.ceil(reminderCooldownMs / 3600000)}h.`
+                    : "Send payment confirmation reminder"
+                }
+                onClick={handleRemind}
+              >
+                <BellRing className="h-4 w-4" />
+                {reminderCooldownMs > 0 ? "Reminded" : "Remind"}
+              </Button>
+            )}
+
             {canVoid && (
               <Button
                 variant="danger"
@@ -312,7 +354,7 @@ export const SettlementDetailPage: React.FC = () => {
                 onClick={() => setIsVoidOpen(true)}
               >
                 <Trash2 className="h-4 w-4" />
-                Void Settlement
+                {isReceiverActor ? "Dispute / Void" : "Void Settlement"}
               </Button>
             )}
           </div>
@@ -342,13 +384,16 @@ export const SettlementDetailPage: React.FC = () => {
                 <div className="p-4 rounded-lg bg-warning/10 border border-warning/20 text-warning text-xs flex gap-2.5">
                   <Clock className="h-4 w-4 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold">Pending Recipient Confirmation</p>
+                    <p className="font-bold">
+                      Pending Recipient Confirmation
+                      {autoApproveText ? ` • ${autoApproveText}` : ""}
+                    </p>
                     <p className="text-text-muted mt-1">
                       Waiting for{" "}
                       {members.find((m) => m.id === settlement.receiverId)?.kind === "placeholder"
                         ? "a group Admin or Owner"
                         : getMemberName(settlement.receiverId)}{" "}
-                      to confirm receipt. Balances are not updated until approved.
+                      (or a group Admin) to confirm receipt. If no action is taken within 24 hours, it auto-confirms and the recipient can still dispute/void it afterward.
                     </p>
                   </div>
                 </div>

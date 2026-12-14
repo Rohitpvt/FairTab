@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 import * as admin from "firebase-admin";
 import * as functions from "firebase-functions";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
@@ -15,6 +15,9 @@ import type {
 import { computePayloadHash } from "./expenseOperations.js";
 
 const MAX_PAYMENT_REFERENCE_LENGTH = 200;
+export const AUTO_APPROVE_DELAY_MS = 24 * 60 * 60 * 1000;
+export const REMINDER_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+const SYSTEM_AUTO_APPROVE_ACTOR = "system:auto_approve";
 
 interface CreateSettlementInput {
   clientOperationId: string;
@@ -85,6 +88,8 @@ function shouldAutoApproveForReceiver(
 function assertCanApproveOrRejectSettlement(
   actorUid: string,
   actorRole: string,
+  settlement: SettlementDocument,
+  payerDoc: FirebaseFirestore.DocumentData | null,
   receiverDoc: FirebaseFirestore.DocumentData | null
 ): void {
   const isOwnerOrAdmin = actorRole === "owner" || actorRole === "admin";
@@ -98,12 +103,21 @@ function assertCanApproveOrRejectSettlement(
     return;
   }
 
-  if (!receiverDoc || receiverDoc.status !== "active" || receiverDoc.userId !== actorUid) {
-    throw new functions.https.HttpsError(
-      "permission-denied",
-      "Only the recipient of this settlement can approve or reject it."
-    );
+  if (receiverDoc && receiverDoc.status === "active" && receiverDoc.userId === actorUid) {
+    return;
   }
+
+  const isPayerOrCreator =
+    (payerDoc && payerDoc.userId === actorUid) || settlement.createdBy === actorUid;
+
+  if (isOwnerOrAdmin && !isPayerOrCreator) {
+    return;
+  }
+
+  throw new functions.https.HttpsError(
+    "permission-denied",
+    "Only the recipient or a non-payer group Owner/Admin can approve or reject this settlement."
+  );
 }
 
 function assertCanCancelPendingSettlement(
@@ -147,17 +161,23 @@ function assertCanVoidActiveSettlement(
     return;
   }
 
-  // Strictly apply to everyone including Owner/Admin when real users are involved:
-  const isParticipant =
-    (payerDoc && payerDoc.userId === actorUid) ||
-    (receiverDoc && receiverDoc.userId === actorUid);
-  const isCreatorOrApprover =
-    settlement.createdBy === actorUid || settlement.approvedBy === actorUid;
+  // Real-user settlements: the recipient can always void/dispute an active settlement
+  // (including auto-approved or admin-approved ones), and the creator/payer can void theirs.
+  const isReceiver = Boolean(receiverDoc && receiverDoc.status === "active" && receiverDoc.userId === actorUid);
+  const isPayerCreator = Boolean(
+    payerDoc && payerDoc.userId === actorUid && settlement.createdBy === actorUid
+  );
+  const isOriginalApproverParticipant =
+    Boolean(
+      (payerDoc && payerDoc.userId === actorUid) ||
+        (receiverDoc && receiverDoc.userId === actorUid)
+    ) &&
+    (settlement.createdBy === actorUid || settlement.approvedBy === actorUid);
 
-  if (!isParticipant || !isCreatorOrApprover) {
+  if (!isReceiver && !isPayerCreator && !isOriginalApproverParticipant) {
     throw new functions.https.HttpsError(
       "permission-denied",
-      "Only an involved creator or confirming recipient can void this settlement."
+      "Only an involved recipient or creator can void or dispute this settlement."
     );
   }
 }
@@ -438,6 +458,9 @@ export const handleCreateSettlement = async (
 
     // 6. Write documents
     const timestamp = Timestamp.now();
+    const autoApproveAt = autoApproved
+      ? undefined
+      : Timestamp.fromMillis(timestamp.toMillis() + AUTO_APPROVE_DELAY_MS);
     const settlementDoc: SettlementDocument = {
       id: settlementId,
       groupId,
@@ -453,7 +476,7 @@ export const handleCreateSettlement = async (
       },
       status: initialStatus,
       paymentReference,
-      ...(autoApproved ? { approvedAt: timestamp, approvedBy: actorUid } : {}),
+      ...(autoApproved ? { approvedAt: timestamp, approvedBy: actorUid } : { autoApproveAt }),
       createdAt: timestamp,
       createdBy: actorUid,
       updatedAt: timestamp,
@@ -542,6 +565,7 @@ export const handleCreateSettlement = async (
           requestedByUid: actorUid,
           requestedByName: actorDoc.displayName || payerName,
           isPlaceholderReceiver: receiverDoc.kind === "placeholder",
+          autoApproveAt,
           createdAt: timestamp,
         });
       }
@@ -558,6 +582,7 @@ export const handleCreateSettlement = async (
     return receipt.result;
   });
 };
+
 
 async function resolvePendingSettlement(
   data: ResolveSettlementInput,
@@ -696,7 +721,7 @@ async function resolvePendingSettlement(
     if (action === "cancel") {
       assertCanCancelPendingSettlement(actorUid, actorRole, settlement, payerDoc);
     } else {
-      assertCanApproveOrRejectSettlement(actorUid, actorRole, receiverDoc);
+      assertCanApproveOrRejectSettlement(actorUid, actorRole, settlement, payerDoc, receiverDoc);
     }
 
     // Read any pending approval notifications + linked expense payment tracking BEFORE writes
@@ -795,11 +820,18 @@ async function resolvePendingSettlement(
         : action === "reject"
         ? "settlement_rejected"
         : "settlement_cancelled";
+    const isAdminOverride =
+      Boolean(receiverDoc && receiverDoc.kind !== "placeholder" && receiverDoc.userId !== actorUid);
+    const approverLabel = isAdminOverride ? `${actorDoc.displayName || "Admin"} (Admin)` : receiverName;
     const summary =
       action === "approve"
-        ? `${receiverName} confirmed repayment of ${formattedAmount} from ${payerName}`
+        ? isAdminOverride
+          ? `${approverLabel} confirmed repayment of ${formattedAmount} from ${payerName} to ${receiverName}`
+          : `${receiverName} confirmed repayment of ${formattedAmount} from ${payerName}`
         : action === "reject"
-        ? `${receiverName} declined repayment request of ${formattedAmount} from ${payerName}`
+        ? isAdminOverride
+          ? `${approverLabel} declined repayment request of ${formattedAmount} from ${payerName} to ${receiverName}`
+          : `${receiverName} declined repayment request of ${formattedAmount} from ${payerName}`
         : `${payerName} cancelled pending repayment of ${formattedAmount} to ${receiverName}`;
 
     transaction.update(settlementRef, updatedSettlement);
@@ -1116,6 +1148,30 @@ export const handleVoidSettlement = async (
     transaction.set(operationRef, receipt);
     transaction.set(db.doc(`groups/${groupId}/activities/${activityId}`), activityDoc);
 
+    // Notify payer/creator if the receiver disputed/voided an active settlement
+    const isReceiverDispute = Boolean(
+      receiverDoc && receiverDoc.userId === actorUid && settlement.createdBy !== actorUid
+    );
+    if (isReceiverDispute && settlement.createdBy) {
+      const disputeNotifId = `settlement_dispute_${settlementId}_${newVersion}`;
+      transaction.set(db.doc(`users/${settlement.createdBy}/notifications/${disputeNotifId}`), {
+        id: disputeNotifId,
+        type: "settlement_rejected",
+        status: "read",
+        groupId,
+        groupName: group.name || "",
+        settlementId,
+        payerName,
+        receiverName,
+        amountMinor: settlement.amountMinor,
+        currency: settlement.currency,
+        paymentReference: settlement.paymentReference,
+        rejectionReason: voidReason || "Disputed by recipient",
+        actedByName: receiverName,
+        createdAt: timestamp,
+      });
+    }
+
     await syncLinkedPaymentStatusInTx(
       transaction,
       trackingSnap,
@@ -1138,6 +1194,7 @@ export const handleVoidSettlement = async (
     return receipt.result;
   });
 };
+
 
 interface SettleExpenseSplitInput {
   clientOperationId: string;
@@ -1549,6 +1606,7 @@ export const handleSettleExpenseSplit = async (
   });
 };
 
+
 export const handleUnsettleExpenseSplit = async (
   data: SettleExpenseSplitInput,
   context: functions.https.CallableContext
@@ -1834,4 +1892,422 @@ export const handleUnsettleExpenseSplit = async (
     return receipt.result;
   });
 };
+
+function toMillisSafe(val: any): number | null {
+  if (!val) return null;
+  if (typeof val === "number") return val;
+  if (val instanceof Date) return val.getTime();
+  if (typeof val.toMillis === "function") return val.toMillis();
+  if (typeof val.seconds === "number") return val.seconds * 1000;
+  if (typeof val._seconds === "number") return val._seconds * 1000;
+  return null;
+}
+
+interface RemindSettlementInput {
+  groupId: string;
+  settlementId: string;
+}
+
+export const handleRemindSettlement = async (
+  data: RemindSettlementInput,
+  context: functions.https.CallableContext
+): Promise<{ remindedAt: number; reminderCount: number }> => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError(
+      "unauthenticated",
+      "Only authenticated users can send settlement reminders."
+    );
+  }
+  const actorUid = context.auth.uid;
+  const { groupId, settlementId } = data || {};
+  if (!groupId || !settlementId) {
+    throw new functions.https.HttpsError(
+      "invalid-argument",
+      "groupId and settlementId are required."
+    );
+  }
+
+  const db = admin.firestore();
+  const groupRef = db.doc(`groups/${groupId}`);
+  const settlementRef = db.doc(`groups/${groupId}/settlements/${settlementId}`);
+  const actorRef = db.doc(`groups/${groupId}/members/${actorUid}`);
+
+  return db.runTransaction(async (transaction) => {
+    const [groupSnap, actorSnap, setSnap] = await Promise.all([
+      transaction.get(groupRef),
+      transaction.get(actorRef),
+      transaction.get(settlementRef),
+    ]);
+
+    if (!groupSnap.exists) {
+      throw new functions.https.HttpsError("not-found", "Group not found.");
+    }
+    const group = groupSnap.data()!;
+    if (group.status === "archived" || group.status === "deleted") {
+      throw new functions.https.HttpsError(
+        "failed-precondition",
+        "Cannot send reminders in an archived or deleted group."
+      );
+    }
+
+    if (!actorSnap.exists || actorSnap.data()!.status !== "active") {
+      throw new functions.https.HttpsError(
+        "permission-denied",
+        "Actor is not an active member of the group."
+      );
+    }
+    const actorDoc = actorSnap.data()!;
+    const actorRole = actorDoc.role;
+    if (actorRole === "viewer") {
+      throw new functions.https.HttpsError(
+        "permission-denied",
+        "Viewers cannot send settlement reminders."
+      );
+    }
+
+    if (!setSnap.exists) {
+      throw new functions.https.HttpsError("not-found", "Settlement not found.");
+    }
+    const settlement = setSnap.data() as SettlementDocument;
+
+    if (settlement.status !== "pending_approval") {
+      throw new functions.https.HttpsError(
+        "failed-precondition",
+        "Reminders can only be sent for pending settlements."
+      );
+    }
+
+    const [payerSnap, receiverSnap] = await Promise.all([
+      transaction.get(db.doc(`groups/${groupId}/members/${settlement.payerId}`)),
+      transaction.get(db.doc(`groups/${groupId}/members/${settlement.receiverId}`)),
+    ]);
+    const payerDoc = payerSnap.exists ? payerSnap.data()! : null;
+    const receiverDoc = receiverSnap.exists ? receiverSnap.data()! : null;
+
+    const isOwnerOrAdmin = actorRole === "owner" || actorRole === "admin";
+    const isPayerOrCreator =
+      settlement.createdBy === actorUid || Boolean(payerDoc && payerDoc.userId === actorUid);
+    if (!isOwnerOrAdmin && !isPayerOrCreator) {
+      throw new functions.https.HttpsError(
+        "permission-denied",
+        "Only the payer, creator, or group Owner/Admin can send a reminder."
+      );
+    }
+
+    const nowMs = Date.now();
+    const lastRemindedMs = toMillisSafe(settlement.lastRemindedAt);
+    if (lastRemindedMs !== null && nowMs - lastRemindedMs < REMINDER_COOLDOWN_MS) {
+      throw new functions.https.HttpsError(
+        "failed-precondition",
+        "A reminder was already sent recently. Please wait before reminding again."
+      );
+    }
+
+    const approverTargets = receiverDoc
+      ? await resolveApproverTargetUids(transaction, db, groupId, receiverDoc)
+      : [];
+    const recipientUids = approverTargets.filter((uid) => uid !== actorUid);
+
+    const timestamp = Timestamp.fromMillis(nowMs);
+    const nextReminderCount = (settlement.reminderCount || 0) + 1;
+    const newVersion = settlement.version + 1;
+
+    transaction.update(settlementRef, {
+      lastRemindedAt: timestamp,
+      reminderCount: nextReminderCount,
+      version: newVersion,
+      updatedAt: timestamp,
+      updatedBy: actorUid,
+    });
+
+    const payerName = payerDoc ? payerDoc.displayName : settlement.payerId;
+    const receiverName = receiverDoc ? receiverDoc.displayName : settlement.receiverId;
+    const formattedAmount = formatSettlementAmount(settlement.amountMinor, settlement.currency);
+
+    for (const targetUid of recipientUids) {
+      const reminderNotifId = `settlement_reminder_${settlementId}_${nextReminderCount}_${targetUid}`;
+      transaction.set(db.doc(`users/${targetUid}/notifications/${reminderNotifId}`), {
+        id: reminderNotifId,
+        type: "settlement_approval_request",
+        status: "pending",
+        isReminder: true,
+        groupId,
+        groupName: group.name || "",
+        settlementId,
+        payerId: settlement.payerId,
+        payerName,
+        receiverId: settlement.receiverId,
+        receiverName,
+        amountMinor: settlement.amountMinor,
+        baseAmountMinor: settlement.baseAmountMinor,
+        currency: settlement.currency,
+        groupBaseCurrency: group.baseCurrency,
+        paymentReference: settlement.paymentReference,
+        requestedByUid: actorUid,
+        requestedByName: actorDoc.displayName || payerName,
+        isPlaceholderReceiver: receiverDoc?.kind === "placeholder",
+        autoApproveAt: settlement.autoApproveAt,
+        createdAt: timestamp,
+      });
+    }
+
+    const activityId = db.collection(`groups/${groupId}/activities`).doc().id;
+    transaction.set(db.doc(`groups/${groupId}/activities/${activityId}`), {
+      id: activityId,
+      groupId,
+      type: "settlement_reminded",
+      summary: `${actorDoc.displayName || payerName} sent a payment confirmation reminder to ${receiverName} (${formattedAmount})`,
+      actorUserId: actorUid,
+      entityId: settlementId,
+      createdAt: timestamp,
+    });
+
+    return {
+      remindedAt: nowMs,
+      reminderCount: nextReminderCount,
+    };
+  });
+};
+
+async function autoApproveSingleSettlement(
+  db: FirebaseFirestore.Firestore,
+  groupId: string,
+  settlementId: string,
+  nowMs: number
+): Promise<boolean> {
+  const groupRef = db.doc(`groups/${groupId}`);
+  const settlementRef = db.doc(`groups/${groupId}/settlements/${settlementId}`);
+
+  return db.runTransaction(async (transaction) => {
+    const [groupSnap, setSnap] = await Promise.all([
+      transaction.get(groupRef),
+      transaction.get(settlementRef),
+    ]);
+
+    if (!groupSnap.exists || !setSnap.exists) return false;
+    const group = groupSnap.data()!;
+    if (group.status === "archived" || group.status === "deleted") return false;
+
+    const settlement = setSnap.data() as SettlementDocument;
+    if (settlement.status !== "pending_approval") return false;
+
+    const createdMs = toMillisSafe(settlement.createdAt) ?? 0;
+    const deadlineMs = toMillisSafe(settlement.autoApproveAt) ?? createdMs + AUTO_APPROVE_DELAY_MS;
+    if (deadlineMs > nowMs) return false;
+
+    const [payerSnap, receiverSnap] = await Promise.all([
+      transaction.get(db.doc(`groups/${groupId}/members/${settlement.payerId}`)),
+      transaction.get(db.doc(`groups/${groupId}/members/${settlement.receiverId}`)),
+    ]);
+    const payerDoc = payerSnap.exists ? payerSnap.data()! : null;
+    const receiverDoc = receiverSnap.exists ? receiverSnap.data()! : null;
+
+    const notifId = notificationDocIdForSettlement(settlementId);
+    const notifTargets = receiverDoc
+      ? await resolveApproverTargetUids(transaction, db, groupId, receiverDoc)
+      : [];
+    const notifRefs = notifTargets.map((uid) => db.doc(`users/${uid}/notifications/${notifId}`));
+    const notifSnaps = await Promise.all(notifRefs.map((ref) => transaction.get(ref)));
+
+    let trackingRef: FirebaseFirestore.DocumentReference | null = null;
+    let trackingSnap: FirebaseFirestore.DocumentSnapshot | null = null;
+    let siblingSnaps: FirebaseFirestore.DocumentSnapshot[] = [];
+    if (settlement.relatedExpenseId && settlement.relatedMemberId) {
+      trackingRef = db.doc(
+        `groups/${groupId}/expenses/${settlement.relatedExpenseId}/payments/${settlement.relatedMemberId}`
+      );
+      trackingSnap = await transaction.get(trackingRef);
+      if (trackingSnap.exists) {
+        const sIds: string[] = trackingSnap.data()!.settlementIds || [];
+        siblingSnaps = await Promise.all(
+          sIds.map((id) => transaction.get(db.doc(`groups/${groupId}/settlements/${id}`)))
+        );
+      }
+    }
+
+    const timestamp = Timestamp.fromMillis(nowMs);
+    const newVersion = settlement.version + 1;
+    const autoOpId = `auto_approve_${settlementId}_v${newVersion}`;
+
+    transaction.update(settlementRef, {
+      status: "active",
+      approvedAt: timestamp,
+      approvedBy: SYSTEM_AUTO_APPROVE_ACTOR,
+      autoApproved: true,
+      version: newVersion,
+      updatedAt: timestamp,
+      updatedBy: SYSTEM_AUTO_APPROVE_ACTOR,
+      latestOperationId: autoOpId,
+    });
+
+    const revisionDoc: SettlementRevision = {
+      id: String(newVersion),
+      settlementId,
+      groupId,
+      payerId: settlement.payerId,
+      receiverId: settlement.receiverId,
+      amountMinor: settlement.amountMinor,
+      currency: settlement.currency,
+      baseAmountMinor: settlement.baseAmountMinor,
+      fx: settlement.fx,
+      status: "active",
+      paymentReference: settlement.paymentReference,
+      version: newVersion,
+      schemaVersion: 1,
+      operationId: autoOpId,
+      createdAt: timestamp,
+      createdBy: SYSTEM_AUTO_APPROVE_ACTOR,
+      ...(settlement.relatedExpenseId ? { relatedExpenseId: settlement.relatedExpenseId } : {}),
+      ...(settlement.relatedMemberId ? { relatedMemberId: settlement.relatedMemberId } : {}),
+    };
+    transaction.set(
+      db.doc(`groups/${groupId}/settlements/${settlementId}/revisions/${newVersion}`),
+      revisionDoc
+    );
+
+    const payerName = payerDoc ? payerDoc.displayName : settlement.payerId;
+    const receiverName = receiverDoc ? receiverDoc.displayName : settlement.receiverId;
+    const formattedAmount = formatSettlementAmount(settlement.amountMinor, settlement.currency);
+    const activityId = db.collection(`groups/${groupId}/activities`).doc().id;
+    transaction.set(db.doc(`groups/${groupId}/activities/${activityId}`), {
+      id: activityId,
+      groupId,
+      type: "settlement_approved",
+      summary: `Auto-approved repayment of ${formattedAmount} from ${payerName} to ${receiverName} after 24h`,
+      actorUserId: SYSTEM_AUTO_APPROVE_ACTOR,
+      entityId: settlementId,
+      createdAt: timestamp,
+    });
+
+    notifSnaps.forEach((snap, idx) => {
+      if (snap.exists) {
+        transaction.update(notifRefs[idx], {
+          status: "approved",
+          resolvedByUid: SYSTEM_AUTO_APPROVE_ACTOR,
+          resolvedAt: timestamp,
+        });
+      }
+    });
+
+    // Notify both payer and receiver that the settlement was auto-approved (receiver can still dispute/void)
+    const notifyUids = new Set<string>();
+    if (settlement.createdBy) notifyUids.add(settlement.createdBy);
+    if (receiverDoc?.kind !== "placeholder" && receiverDoc?.userId) {
+      notifyUids.add(receiverDoc.userId);
+    }
+
+    for (const targetUid of notifyUids) {
+      const resultNotifId = `settlement_auto_approved_${settlementId}_${newVersion}_${targetUid}`;
+      transaction.set(db.doc(`users/${targetUid}/notifications/${resultNotifId}`), {
+        id: resultNotifId,
+        type: "settlement_approved",
+        status: "read",
+        autoApproved: true,
+        groupId,
+        groupName: group.name || "",
+        settlementId,
+        payerName,
+        receiverName,
+        amountMinor: settlement.amountMinor,
+        currency: settlement.currency,
+        paymentReference: settlement.paymentReference,
+        actedByName: "Auto-approved (24h)",
+        createdAt: timestamp,
+      });
+    }
+
+    await syncLinkedPaymentStatusInTx(
+      transaction,
+      trackingSnap,
+      trackingRef,
+      siblingSnaps,
+      settlementId,
+      "active",
+      SYSTEM_AUTO_APPROVE_ACTOR,
+      timestamp
+    );
+
+    transaction.update(groupRef, {
+      updatedAt: timestamp,
+      updatedBy: SYSTEM_AUTO_APPROVE_ACTOR,
+      latestActivityAt: timestamp,
+      version: FieldValue.increment(1),
+    });
+
+    return true;
+  });
+}
+
+export const handleAutoApproveGroupSettlements = async (
+  data: { groupId: string },
+  context: functions.https.CallableContext
+): Promise<{ autoApprovedCount: number }> => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError(
+      "unauthenticated",
+      "Only authenticated users can trigger settlement auto-approval."
+    );
+  }
+  const actorUid = context.auth.uid;
+  const { groupId } = data || {};
+  if (!groupId) {
+    throw new functions.https.HttpsError("invalid-argument", "groupId is required.");
+  }
+
+  const db = admin.firestore();
+  const memberSnap = await db.doc(`groups/${groupId}/members/${actorUid}`).get();
+  if (!memberSnap.exists || memberSnap.data()!.status !== "active") {
+    throw new functions.https.HttpsError(
+      "permission-denied",
+      "Actor is not an active member of the group."
+    );
+  }
+
+  const pendingSnap = await db
+    .collection(`groups/${groupId}/settlements`)
+    .where("status", "==", "pending_approval")
+    .get();
+
+  const nowMs = Date.now();
+  let autoApprovedCount = 0;
+
+  for (const docSnap of pendingSnap.docs) {
+    const s = docSnap.data() as SettlementDocument;
+    const createdMs = toMillisSafe(s.createdAt) ?? 0;
+    const deadlineMs = toMillisSafe(s.autoApproveAt) ?? createdMs + AUTO_APPROVE_DELAY_MS;
+    if (deadlineMs <= nowMs) {
+      const updated = await autoApproveSingleSettlement(db, groupId, docSnap.id, nowMs);
+      if (updated) autoApprovedCount += 1;
+    }
+  }
+
+  return { autoApprovedCount };
+};
+
+export const handleScheduledAutoApproveSettlements = async (): Promise<number> => {
+  const db = admin.firestore();
+  const pendingSnap = await db
+    .collectionGroup("settlements")
+    .where("status", "==", "pending_approval")
+    .limit(100)
+    .get();
+
+  const nowMs = Date.now();
+  let autoApprovedCount = 0;
+
+  for (const docSnap of pendingSnap.docs) {
+    const s = docSnap.data() as SettlementDocument;
+    const groupId = s.groupId || docSnap.ref.parent.parent?.id;
+    if (!groupId) continue;
+    const createdMs = toMillisSafe(s.createdAt) ?? 0;
+    const deadlineMs = toMillisSafe(s.autoApproveAt) ?? createdMs + AUTO_APPROVE_DELAY_MS;
+    if (deadlineMs <= nowMs) {
+      const updated = await autoApproveSingleSettlement(db, groupId, docSnap.id, nowMs);
+      if (updated) autoApprovedCount += 1;
+    }
+  }
+
+  return autoApprovedCount;
+};
+
 

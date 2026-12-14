@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { ArrowLeftRight, ArrowUpRight, Scale } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, Scale, Clock } from "lucide-react";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { GlassPanel } from "../../components/ui/GlassPanel";
 import { Button } from "../../components/ui/Button";
@@ -9,13 +9,19 @@ import { useAuth } from "../auth/AuthProvider";
 import { groupService } from "../../infrastructure/firebase/groupService";
 import { expenseService } from "../../infrastructure/firebase/expenseService";
 import { settlementService } from "../../infrastructure/firebase/settlementService";
-import { calculateBalances, simplifyMinimumTransactions, simplifyPreserveRelationships } from "@fairtab/domain";
+import {
+  calculateBalances,
+  calculatePendingSettlements,
+  simplifyMinimumTransactions,
+  simplifyPreserveRelationships,
+} from "@fairtab/domain";
 import type { UserGroupIndexDocument } from "../groups/userGroupIndexSchema";
 import type { ExpenseDocument, SettlementDocument, SettlementStatus } from "@fairtab/domain";
 import type { GroupMemberDocument } from "../groups/memberSchema";
 import { resolveMemberName } from "../../hooks/useMemberNameResolver";
 import { formatCurrency, formatTimestamp } from "../../utils/format";
-import { getSettlementStatusMeta } from "./settlementStatus";
+import { getSettlementStatusMeta, isAutoApproveExpired } from "./settlementStatus";
+import { fairtabApi } from "../../infrastructure/api/fairtabApi";
 
 interface GroupData {
   groupId: string;
@@ -128,7 +134,7 @@ export const GlobalSettlementsPage: React.FC = () => {
 
   // 3. Compute balances, suggested actions, and summaries by currency
   const computedData = useMemo(() => {
-    const currencySummary: Record<string, { owe: number; owed: number }> = {};
+    const currencySummary: Record<string, { owe: number; owed: number; pendingOwe: number }> = {};
     const globalSuggestedSettlements: {
       groupId: string;
       groupName: string;
@@ -138,6 +144,7 @@ export const GlobalSettlementsPage: React.FC = () => {
       toMemberId: string;
       toMemberName: string;
       amountMinor: number;
+      pendingMinor: number;
     }[] = [];
     const recentSettlementsList: {
       id: string;
@@ -166,8 +173,9 @@ export const GlobalSettlementsPage: React.FC = () => {
       const groupUserMember = g.members.find((m) => m.userId === currentUid || m.id === currentUid);
       const groupUserMemberId = groupUserMember?.id || currentUid;
 
-      // Calculate net balances per member
+      // Calculate net balances & pending settlements per member
       const balances = calculateBalances(g.expenses, g.settlements, activeMemberIds);
+      const pendingMap = calculatePendingSettlements(g.settlements, activeMemberIds);
 
       // Compute suggested settlements using the group's strategy
       const simplifications =
@@ -179,7 +187,7 @@ export const GlobalSettlementsPage: React.FC = () => {
       if (groupUserMemberId) {
         const curr = g.baseCurrency;
         if (!currencySummary[curr]) {
-          currencySummary[curr] = { owe: 0, owed: 0 };
+          currencySummary[curr] = { owe: 0, owed: 0, pendingOwe: 0 };
         }
         simplifications.forEach((sim) => {
           if (sim.toMemberId === groupUserMemberId) {
@@ -188,7 +196,15 @@ export const GlobalSettlementsPage: React.FC = () => {
             currencySummary[curr].owe += sim.amountMinor;
           }
         });
+        currencySummary[curr].pendingOwe += pendingMap[groupUserMemberId]?.outgoingMinor || 0;
       }
+
+      const pendingByPair = g.settlements.reduce<Record<string, number>>((acc, s) => {
+        if (s.status !== "pending_approval") return acc;
+        const key = `${s.payerId}__${s.receiverId}`;
+        acc[key] = (acc[key] || 0) + s.baseAmountMinor;
+        return acc;
+      }, {});
 
       simplifications.forEach((sim) => {
         // Only include suggested settlements directly involving the current authenticated user
@@ -205,6 +221,7 @@ export const GlobalSettlementsPage: React.FC = () => {
             toMemberId: sim.toMemberId,
             toMemberName: memberLookup(g.groupId, sim.toMemberId),
             amountMinor: sim.amountMinor,
+            pendingMinor: pendingByPair[`${sim.fromMemberId}__${sim.toMemberId}`] || 0,
           });
         }
       });
@@ -248,6 +265,15 @@ export const GlobalSettlementsPage: React.FC = () => {
       recentSettlements: recentSettlementsList,
     };
   }, [groupsData, currentUid, profile]);
+
+  useEffect(() => {
+    if (!navigator.onLine) return;
+    Object.values(groupsData).forEach((g) => {
+      if (g.settlements.some((s) => isAutoApproveExpired(s))) {
+        fairtabApi.settlements.autoApproveExpired({ groupId: g.groupId }).catch(() => {});
+      }
+    });
+  }, [groupsData]);
 
   if (isLoading) {
     return (
@@ -305,11 +331,19 @@ export const GlobalSettlementsPage: React.FC = () => {
                 ) : (
                   Object.entries(currencySummary).map(([curr, sum]) =>
                     sum.owe > 0 ? (
-                      <div key={curr} className="flex justify-between items-center">
-                        <span className="text-2xl font-bold text-danger">
-                          {formatCurrency(sum.owe, curr)}
-                        </span>
-                        <span className="text-xs text-text-muted font-semibold uppercase">{curr}</span>
+                      <div key={curr} className="flex flex-col gap-0.5">
+                        <div className="flex justify-between items-center">
+                          <span className="text-2xl font-bold text-danger">
+                            {formatCurrency(sum.owe, curr)}
+                          </span>
+                          <span className="text-xs text-text-muted font-semibold uppercase">{curr}</span>
+                        </div>
+                        {sum.pendingOwe > 0 && (
+                          <span className="inline-flex items-center gap-1 text-[11px] text-warning font-medium">
+                            <Clock className="h-3 w-3 shrink-0" />
+                            {formatCurrency(sum.pendingOwe, curr)} pending confirmation
+                          </span>
+                        )}
                       </div>
                     ) : null
                   )
@@ -367,9 +401,17 @@ export const GlobalSettlementsPage: React.FC = () => {
                             <ArrowLeftRight className="h-3.5 w-3.5 text-text-muted" />
                             <span>{sim.toMemberName}</span>
                           </div>
-                          <span className="text-[10px] text-text-muted block mt-1">
-                            {isSender ? "You need to pay" : "You should receive"}
-                          </span>
+                          <div className="flex items-center gap-2 flex-wrap mt-1">
+                            <span className="text-[10px] text-text-muted">
+                              {isSender ? "You need to pay" : "You should receive"}
+                            </span>
+                            {sim.pendingMinor > 0 && (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-warning/10 text-warning border border-warning/20 text-[10px] font-medium">
+                                <Clock className="h-2.5 w-2.5" />
+                                {formatCurrency(sim.pendingMinor, sim.currency)} pending confirmation
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <div className="flex items-center gap-4">
                           <span className="text-base font-bold text-text-primary">

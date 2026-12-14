@@ -121,6 +121,10 @@ export interface SettlementDocument {
   rejectionReason?: string;
   approvedAt?: any;
   approvedBy?: string; // uid
+  autoApproveAt?: any;
+  autoApproved?: boolean;
+  lastRemindedAt?: any;
+  reminderCount?: number;
   rejectedAt?: any;
   rejectedBy?: string; // uid
   cancelledAt?: any;
@@ -162,7 +166,7 @@ export interface SettlementRevision {
 export interface SettlementOperationReceipt {
   clientOperationId: string;
   groupId: string;
-  type: "create" | "approve" | "reject" | "cancel" | "void";
+  type: "create" | "approve" | "reject" | "cancel" | "void" | "remind" | "auto_approve";
   actorUid: string;
   settlementId: string;
   payloadHash: string;

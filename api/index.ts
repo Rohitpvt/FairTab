@@ -18,6 +18,8 @@ import {
   handleRejectSettlement,
   handleCancelSettlement,
   handleVoidSettlement,
+  handleRemindSettlement,
+  handleAutoApproveGroupSettlements,
   handleSettleExpenseSplit,
   handleUnsettleExpenseSplit,
 } from "../functions/src/settlementOperations.js";
@@ -122,6 +124,8 @@ const standardHandlers: Record<string, (data: any, context: any) => Promise<any>
   "/api/settlements/reject": handleRejectSettlement,
   "/api/settlements/cancel": handleCancelSettlement,
   "/api/settlements/void": handleVoidSettlement,
+  "/api/settlements/remind": handleRemindSettlement,
+  "/api/settlements/auto-approve": handleAutoApproveGroupSettlements,
   "/api/settlements/settle-split": handleSettleExpenseSplit,
   "/api/settlements/unsettle-split": handleUnsettleExpenseSplit,
   "/api/invitations/create-email": handleCreateEmailInvitation,

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { ArrowLeftRight, Check, HandCoins, History, ArrowLeft, ArrowUpRight, Clock, X } from "lucide-react";
+import { ArrowLeftRight, Check, HandCoins, History, ArrowLeft, ArrowUpRight, Clock, X, BellRing } from "lucide-react";
 import { toast } from "sonner";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { GlassPanel } from "../../components/ui/GlassPanel";
@@ -23,6 +23,10 @@ import {
   getSettlementStatusMeta,
   canApproveOrRejectSettlement,
   canCancelPendingSettlement,
+  canRemindPendingSettlement,
+  getAutoApproveRemainingText,
+  getReminderCooldownRemainingMs,
+  isAutoApproveExpired,
 } from "./settlementStatus";
 
 export const SettlementsPage: React.FC = () => {
@@ -79,6 +83,22 @@ export const SettlementsPage: React.FC = () => {
     };
   }, [groupId]);
 
+  const autoApproveTriggeredRef = useRef<string>("");
+  useEffect(() => {
+    if (!groupId || !syncStatus.isOnline) return;
+    const expiredIds = settlements
+      .filter((s) => isAutoApproveExpired(s))
+      .map((s) => s.id)
+      .sort()
+      .join(",");
+    if (!expiredIds || autoApproveTriggeredRef.current === expiredIds) return;
+    autoApproveTriggeredRef.current = expiredIds;
+    fairtabApi.settlements.autoApproveExpired({ groupId }).catch((err) => {
+      console.warn("Failed to auto-approve expired settlements:", err);
+      autoApproveTriggeredRef.current = "";
+    });
+  }, [groupId, settlements, syncStatus.isOnline]);
+
   if (isLoading) {
     return (
       <PageContainer title="Reconcile Settlements" description="Preparing debt optimization engine...">
@@ -127,20 +147,22 @@ export const SettlementsPage: React.FC = () => {
   const canManage = canEditSettings(currentUserRole);
   const isArchived = group.status === "archived";
 
-  const actionablePending = settlements.filter(
-    (s) =>
-      group.status === "active" &&
-      (canApproveOrRejectSettlement(s, user?.uid, currentUserRole, members) ||
-        canCancelPendingSettlement(s, user?.uid, currentUserRole, members))
+  const pendingSettlements = settlements.filter(
+    (s) => group.status === "active" && s.status === "pending_approval"
   );
 
   const handleQuickAction = async (
     set: SettlementDocument,
-    action: "approve" | "reject" | "cancel"
+    action: "approve" | "reject" | "cancel" | "remind"
   ) => {
     if (!groupId) return;
     setProcessingSettlementId(`${set.id}_${action}`);
     try {
+      if (action === "remind") {
+        await fairtabApi.settlements.remind({ groupId, settlementId: set.id });
+        toast.success("Reminder sent to recipient!");
+        return;
+      }
       const clientOperationId = `op-${crypto.randomUUID()}`;
       const payload = {
         clientOperationId,
@@ -199,18 +221,21 @@ export const SettlementsPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Suggested Settlement Plans Panel */}
         <div className="lg:col-span-2 flex flex-col gap-4">
-          {actionablePending.length > 0 && (
+          {pendingSettlements.length > 0 && (
             <GlassPanel variant="standard" className="p-4 flex flex-col gap-3 border border-warning/25 bg-warning/5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold text-warning uppercase tracking-wider">
                   <Clock className="h-4 w-4 shrink-0" />
-                  <span>Pending Settlement Approvals ({actionablePending.length})</span>
+                  <span>Pending Settlement Confirmations ({pendingSettlements.length})</span>
                 </div>
               </div>
               <div className="flex flex-col gap-2.5">
-                {actionablePending.map((set) => {
+                {pendingSettlements.map((set) => {
                   const canApprove = canApproveOrRejectSettlement(set, user?.uid, currentUserRole, members);
                   const canCancel = canCancelPendingSettlement(set, user?.uid, currentUserRole, members);
+                  const canRemind = canRemindPendingSettlement(set, user?.uid, currentUserRole, members);
+                  const cooldownMs = getReminderCooldownRemainingMs(set);
+                  const autoApproveText = getAutoApproveRemainingText(set);
                   const isBusy = processingSettlementId?.startsWith(`${set.id}_`);
 
                   return (
@@ -227,13 +252,21 @@ export const SettlementsPage: React.FC = () => {
                             {formatCurrency(set.amountMinor, set.currency)}
                           </span>
                         </div>
-                        {set.paymentReference && (
-                          <p className="text-[11px] text-text-secondary mt-1 truncate">
-                            Ref: {set.paymentReference}
-                          </p>
-                        )}
+                        <div className="flex items-center gap-2 flex-wrap mt-1">
+                          {autoApproveText && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-warning/10 text-warning border border-warning/20 text-[10px] font-medium">
+                              <Clock className="h-2.5 w-2.5" />
+                              {autoApproveText}
+                            </span>
+                          )}
+                          {set.paymentReference && (
+                            <span className="text-[11px] text-text-secondary truncate">
+                              Ref: {set.paymentReference}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-center flex-wrap">
                         {canApprove && (
                           <>
                             <Button
@@ -258,15 +291,32 @@ export const SettlementsPage: React.FC = () => {
                             </Button>
                           </>
                         )}
-                        {canCancel && (
+                        {canRemind && (
                           <Button
                             size="sm"
                             variant="secondary"
                             className="h-7 px-2.5 text-[11px]"
+                            disabled={!syncStatus.isOnline || !!isBusy || cooldownMs > 0}
+                            title={
+                              cooldownMs > 0
+                                ? `Reminder sent recently. Wait ${Math.ceil(cooldownMs / 3600000)}h.`
+                                : "Send payment confirmation reminder"
+                            }
+                            onClick={() => handleQuickAction(set, "remind")}
+                          >
+                            <BellRing className="h-3 w-3 mr-1" />
+                            {cooldownMs > 0 ? "Reminded" : "Remind"}
+                          </Button>
+                        )}
+                        {canCancel && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-7 px-2.5 text-[11px]"
                             disabled={!syncStatus.isOnline || !!isBusy}
                             onClick={() => handleQuickAction(set, "cancel")}
                           >
-                            Cancel Request
+                            Cancel
                           </Button>
                         )}
                         <Link to={`/groups/${groupId}/settlements/${set.id}`}>

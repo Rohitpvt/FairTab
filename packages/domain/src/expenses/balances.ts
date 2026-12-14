@@ -114,3 +114,53 @@ export function calculateBalances(
 
   return balances;
 }
+
+export interface MemberPendingSettlements {
+  memberId: string;
+  outgoingMinor: number;
+  incomingMinor: number;
+  outgoingCount: number;
+  incomingCount: number;
+}
+
+/**
+ * Aggregates pending_approval settlements per member (in base currency minor units)
+ * so the UI can display pending repayment confirmations alongside active balances.
+ */
+export function calculatePendingSettlements(
+  settlements: BalanceSettlement[],
+  memberIds: string[]
+): Record<string, MemberPendingSettlements> {
+  const result: Record<string, MemberPendingSettlements> = {};
+  const ensureMember = (id: string) => {
+    if (!result[id]) {
+      result[id] = {
+        memberId: id,
+        outgoingMinor: 0,
+        incomingMinor: 0,
+        outgoingCount: 0,
+        incomingCount: 0,
+      };
+    }
+    return result[id];
+  };
+
+  for (const id of memberIds) {
+    ensureMember(id);
+  }
+
+  for (const set of settlements) {
+    if (set.status !== "pending_approval") {
+      continue;
+    }
+    const payer = ensureMember(set.payerId);
+    payer.outgoingMinor += set.baseAmountMinor;
+    payer.outgoingCount += 1;
+
+    const receiver = ensureMember(set.receiverId);
+    receiver.incomingMinor += set.baseAmountMinor;
+    receiver.incomingCount += 1;
+  }
+
+  return result;
+}

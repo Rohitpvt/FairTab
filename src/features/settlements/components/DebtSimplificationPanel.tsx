@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Scale, ArrowRight, Info, HelpCircle } from "lucide-react";
+import { Scale, ArrowRight, Info, HelpCircle, Clock } from "lucide-react";
 import { GlassPanel } from "../../../components/ui/GlassPanel";
 import { Button } from "../../../components/ui/Button";
 import { formatCurrency } from "../../../utils/format";
@@ -59,6 +59,13 @@ export const DebtSimplificationPanel: React.FC<DebtSimplificationPanelProps> = (
       : simplifyPreserveRelationships(expenses, settlements, allMemberIds);
 
   const recommendations = [...rawRecommendations].sort((a, b) => b.amountMinor - a.amountMinor);
+
+  const pendingByPair = settlements.reduce<Record<string, number>>((acc, s) => {
+    if (s.status !== "pending_approval") return acc;
+    const key = `${s.payerId}__${s.receiverId}`;
+    acc[key] = (acc[key] || 0) + s.baseAmountMinor;
+    return acc;
+  }, {});
 
   const getMemberName = (id?: string) => {
     if (!id) return "Member";
@@ -176,7 +183,9 @@ export const DebtSimplificationPanel: React.FC<DebtSimplificationPanelProps> = (
             </p>
           </div>
         ) : (
-          recommendations.map((rec, index) => (
+          recommendations.map((rec, index) => {
+            const pendingPairMinor = pendingByPair[`${rec.fromMemberId}__${rec.toMemberId}`] || 0;
+            return (
             <div
               key={index}
               className="p-4 rounded-lg bg-surface-secondary border border-border-color/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-hover transition-colors"
@@ -195,9 +204,17 @@ export const DebtSimplificationPanel: React.FC<DebtSimplificationPanelProps> = (
                   <p className="text-xs font-semibold text-text-primary truncate">
                     {getMemberName(rec.fromMemberId)} pays {getMemberName(rec.toMemberId)}
                   </p>
-                  <p className="text-[10px] text-text-muted mt-0.5">
-                    Recommended settlement under {strategy === "min_tx" ? "Deterministic debt simplification" : "Pairwise Netting"}
-                  </p>
+                  <div className="flex items-center gap-2 flex-wrap mt-0.5">
+                    <p className="text-[10px] text-text-muted">
+                      Recommended settlement under {strategy === "min_tx" ? "Deterministic debt simplification" : "Pairwise Netting"}
+                    </p>
+                    {pendingPairMinor > 0 && (
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-warning/10 text-warning border border-warning/20 text-[10px] font-medium">
+                        <Clock className="h-2.5 w-2.5" />
+                        {formatCurrency(pendingPairMinor, baseCurrency)} pending confirmation
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-3 justify-between sm:justify-end">
@@ -220,7 +237,8 @@ export const DebtSimplificationPanel: React.FC<DebtSimplificationPanelProps> = (
                 </Button>
               </div>
             </div>
-          ))
+            );
+          })
         )}
       </div>
     </GlassPanel>

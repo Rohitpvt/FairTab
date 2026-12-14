@@ -23,6 +23,8 @@ const PATH_TO_FUNCTION: Record<string, string> = {
   "settlements/reject": "rejectSettlement",
   "settlements/cancel": "cancelSettlement",
   "settlements/void": "voidSettlement",
+  "settlements/remind": "remindSettlement",
+  "settlements/auto-approve": "autoApproveSettlements",
   "settlements/settle-split": "settleExpenseSplit",
   "settlements/unsettle-split": "unsettleExpenseSplit",
   "budgets/create": "createBudget",
@@ -187,6 +189,16 @@ export const fairtabApi = {
     reject: (data: unknown) => postRequest<unknown, unknown>("/api/settlements/reject", data),
     cancel: (data: unknown) => postRequest<unknown, unknown>("/api/settlements/cancel", data),
     void: (data: unknown) => postRequest<unknown, unknown>("/api/settlements/void", data),
+    remind: (data: { groupId: string; settlementId: string }) =>
+      postRequest<{ groupId: string; settlementId: string }, { remindedAt: number; reminderCount: number }>(
+        "/api/settlements/remind",
+        data
+      ),
+    autoApproveExpired: (data: { groupId: string }) =>
+      postRequest<{ groupId: string }, { autoApprovedCount: number }>(
+        "/api/settlements/auto-approve",
+        data
+      ),
     settleSplit: (data: unknown) => postRequest<unknown, unknown>("/api/settlements/settle-split", data),
     unsettleSplit: (data: unknown) => postRequest<unknown, unknown>("/api/settlements/unsettle-split", data),
   },
