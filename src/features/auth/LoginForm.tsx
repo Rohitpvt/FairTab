@@ -30,7 +30,7 @@ export const LoginForm: React.FC = () => {
     defaultValues: {
       email: "",
       password: "",
-      rememberDevice: true
+      rememberDevice: false
     }
   });
 

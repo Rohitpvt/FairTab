@@ -97,26 +97,42 @@ export const PrivacyPolicyPage: React.FC = () => {
             </ul>
           </GlassPanel>
 
-          {/* Section 4: Security & Encryption */}
+          {/* Section 4: Security, Storage & Third-Party Subprocessors */}
           <GlassPanel variant="standard" className="flex flex-col gap-3 p-5 sm:p-6 rounded-2xl">
             <h2 className="text-base font-bold text-text-primary flex items-center gap-2">
               <Lock className="h-4 w-4 text-amber-400" />
-              4. Data Security & Storage
+              4. Data Security, Storage &amp; Service Providers
             </h2>
             <p>
-              All communication between your browser and FairTab infrastructure is encrypted via HTTPS (TLS 1.3). Firestore security rules enforce strict multi-tenant isolation, ensuring that only authenticated group members can read or append transactions to a shared ledger.
+              All communication between your browser and FairTab infrastructure is encrypted via HTTPS (TLS). Firestore security rules enforce strict multi-tenant isolation, ensuring that only authenticated group members can read or append transactions to a shared ledger.
             </p>
+            <ul className="list-disc list-inside space-y-1.5 ml-1">
+              <li>
+                <strong className="text-text-primary">Google Firebase (Auth, Firestore, Cloud Functions):</strong> Manages authentication, real-time ledger synchronization, and server-side validation.
+              </li>
+              <li>
+                <strong className="text-text-primary">Vercel &amp; AWS S3 (Optional Receipt Storage):</strong> Hosts serverless API endpoints and encrypted receipt attachment storage when configured.
+              </li>
+              <li>
+                <strong className="text-text-primary">Resend (Transactional Email):</strong> Delivers group invitation emails when a member explicitly invites another email address.
+              </li>
+            </ul>
           </GlassPanel>
 
-          {/* Section 5: Contact & Disclosures */}
+          {/* Section 5: Business Details, Grievance & Contact */}
           <GlassPanel variant="standard" className="flex flex-col gap-3 p-5 sm:p-6 rounded-2xl">
             <h2 className="text-base font-bold text-text-primary">
-              5. Contact & Privacy Inquiries
+              5. Contact, Business Details &amp; Data Requests
             </h2>
             <p>
-              For any questions regarding this policy or to request data assistance, contact the development team at{" "}
+              For privacy inquiries, data access, or deletion assistance, contact{" "}
               <span className="text-accent-cyan font-semibold">privacy@fairtab.app</span>.
             </p>
+            <div className="p-3 rounded-xl bg-surface-secondary/70 border border-border-color/30 text-[11px] space-y-1">
+              <p><strong className="text-text-primary">Operator / Legal Entity:</strong> [Owner / Legal Entity Name — Pending Owner Input]</p>
+              <p><strong className="text-text-primary">Registered Address:</strong> [Business Address — Pending Owner Input]</p>
+              <p><strong className="text-text-primary">Grievance Officer (India IT Act / DPDP Act):</strong> [Grievance Officer Name &amp; Email — Pending Owner Input]</p>
+            </div>
           </GlassPanel>
         </div>
 

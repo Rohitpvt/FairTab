@@ -32,7 +32,7 @@ export const RegisterForm: React.FC = () => {
       email: "",
       password: "",
       confirmPassword: "",
-      rememberDevice: true,
+      rememberDevice: false,
       acceptTerms: false as unknown as true,
     }
   });

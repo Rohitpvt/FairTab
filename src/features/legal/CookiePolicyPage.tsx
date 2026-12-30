@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Cookie, HardDrive, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Cookie, HardDrive, CheckCircle2, SlidersHorizontal } from "lucide-react";
 import { GlassPanel } from "../../components/ui/GlassPanel";
 import { BrandLogo } from "../../components/ui/BrandLogo";
+import { Button } from "../../components/ui/Button";
+import { openCookiePreferences } from "../../utils/cookieConsent";
 
 export const CookiePolicyPage: React.FC = () => {
   return (
@@ -64,30 +66,41 @@ export const CookiePolicyPage: React.FC = () => {
                 <thead>
                   <tr className="border-b border-border-color/30 text-text-primary font-bold">
                     <th className="py-2 pr-4">Storage Key / Engine</th>
+                    <th className="py-2 pr-4">Category</th>
                     <th className="py-2 pr-4">Purpose</th>
                     <th className="py-2">Duration</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border-color/20">
                   <tr>
-                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">fairtab:theme</td>
-                    <td className="py-2.5 pr-4">Remembers your Dark / Light theme preference.</td>
+                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">fairtab:cookie_consent_v1</td>
+                    <td className="py-2.5 pr-4 font-semibold text-success">Essential</td>
+                    <td className="py-2.5 pr-4">Stores your cookie and storage consent preferences.</td>
                     <td className="py-2.5">Persistent</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">fairtab:cookie_consent</td>
-                    <td className="py-2.5 pr-4">Remembers that you acknowledged this disclosure notice.</td>
-                    <td className="py-2.5">Persistent</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">Firebase Auth Token</td>
-                    <td className="py-2.5 pr-4">Maintains your authenticated session securely.</td>
+                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">Firebase Auth / trusted-device</td>
+                    <td className="py-2.5 pr-4 font-semibold text-success">Essential</td>
+                    <td className="py-2.5 pr-4">Maintains your authenticated session and device persistence choice.</td>
                     <td className="py-2.5">Session / Persistent</td>
                   </tr>
                   <tr>
                     <td className="py-2.5 pr-4 font-mono text-accent-cyan">IndexedDB (Dexie)</td>
+                    <td className="py-2.5 pr-4 font-semibold text-success">Essential</td>
                     <td className="py-2.5 pr-4">Offline outbox queue and local cached group ledgers.</td>
                     <td className="py-2.5">User Controlled</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">fairtab:theme</td>
+                    <td className="py-2.5 pr-4 font-semibold text-accent-cyan">Functional</td>
+                    <td className="py-2.5 pr-4">Remembers your Dark / Light theme preference.</td>
+                    <td className="py-2.5">Persistent</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-mono text-accent-cyan">notifications:lastSeenAt / prefs</td>
+                    <td className="py-2.5 pr-4 font-semibold text-accent-cyan">Functional</td>
+                    <td className="py-2.5 pr-4">Tracks unseen notification badge state and push preferences.</td>
+                    <td className="py-2.5">Persistent</td>
                   </tr>
                 </tbody>
               </table>
@@ -112,6 +125,18 @@ export const CookiePolicyPage: React.FC = () => {
             <p>
               You can wipe all offline IndexedDB caches directly at any time by clicking <strong>Flush Local Cache</strong> in your <Link to="/settings" className="text-accent-cyan hover:underline font-medium">Settings page</Link>, or by clearing site data in your web browser settings.
             </p>
+            <div>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={openCookiePreferences}
+                className="flex items-center gap-1.5"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                Manage Storage Preferences
+              </Button>
+            </div>
           </GlassPanel>
         </div>
 

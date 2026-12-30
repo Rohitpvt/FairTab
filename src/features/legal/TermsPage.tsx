@@ -97,13 +97,19 @@ export const TermsPage: React.FC = () => {
             </p>
           </GlassPanel>
 
-          {/* Section 5: Termination & Updates */}
+          {/* Section 5: Intellectual Property, Termination & Dispute Resolution */}
           <GlassPanel variant="standard" className="flex flex-col gap-3 p-5 sm:p-6 rounded-2xl">
             <h2 className="text-base font-bold text-text-primary">
-              5. Termination &amp; Governing Terms
+              5. Intellectual Property, Termination &amp; Dispute Resolution
             </h2>
             <p>
-              You may terminate your agreement with FairTab at any time by deleting your account inside Settings. We reserve the right to modify these Terms, with updates posted directly on this page.
+              <strong>Intellectual Property:</strong> The FairTab source code is licensed under the MIT License. All FairTab trademarks, logos, and original visual assets remain the property of their respective owners. You retain ownership of the expense and group data you enter.
+            </p>
+            <p>
+              <strong>Termination:</strong> You may terminate your agreement with FairTab at any time by deleting your account inside Settings. We reserve the right to modify these Terms, with updates posted directly on this page.
+            </p>
+            <p>
+              <strong>Dispute Resolution &amp; Governing Law:</strong> Any disputes arising from these Terms shall be governed by the laws of [Jurisdiction — Pending Owner Input], without regard to conflict-of-law principles.
             </p>
           </GlassPanel>
         </div>

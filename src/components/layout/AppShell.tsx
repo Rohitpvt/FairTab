@@ -18,6 +18,7 @@ import type { UserGroupIndexDocument } from "../../features/groups/userGroupInde
 
 import { useNotificationWatcher } from "../../hooks/useNotificationWatcher";
 import { NotificationProvider } from "../../app/providers/NotificationProvider";
+import { openCookiePreferences } from "../../utils/cookieConsent";
 
 // Isolated dialog component to prevent AppShell and active routes from re-rendering when open state changes
 const AddExpenseDialog: React.FC = () => {
@@ -199,6 +200,35 @@ export const AppShell: React.FC = () => {
               <Outlet />
             </ErrorBoundary>
           </main>
+
+          {/* Persistent Desktop Legal & Privacy Footer */}
+          <footer
+            aria-label="Legal and compliance navigation"
+            className="hidden md:flex items-center justify-between px-8 py-4 border-t border-border-color/50 text-[11px] text-text-muted mt-auto"
+          >
+            <p>© 2026 FairTab. Offline-first group expense ledger.</p>
+            <nav aria-label="Legal links" className="flex items-center gap-4">
+              <a href="#/privacy" className="hover:text-text-primary transition-colors">
+                Privacy Policy
+              </a>
+              <a href="#/terms" className="hover:text-text-primary transition-colors">
+                Terms of Service
+              </a>
+              <a href="#/cookies" className="hover:text-text-primary transition-colors">
+                Cookie Policy
+              </a>
+              <a href="#/refund" className="hover:text-text-primary transition-colors">
+                Refund Policy
+              </a>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="hover:text-text-primary transition-colors cursor-pointer underline"
+              >
+                Cookie Preferences
+              </button>
+            </nav>
+          </footer>
         </div>
       </div>
 

@@ -40,6 +40,7 @@ import {
 import { purgeUserOfflineData } from "../../infrastructure/offline/db";
 import { fetchUserExportData, generateCsvLedger, triggerDownload } from "../../utils/exportHelper";
 import { AccountGroupResolutionModal } from "./AccountGroupResolutionModal";
+import { openCookiePreferences } from "../../utils/cookieConsent";
 import {
   webNotificationService,
   type NotificationPreferences,
@@ -949,6 +950,13 @@ export const SettingsPage: React.FC = () => {
               <a href="#/refund" className="text-accent-cyan hover:underline font-medium py-1">
                 Refund &amp; Settlement Policy
               </a>
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="text-left text-accent-cyan hover:underline font-medium py-1 cursor-pointer"
+              >
+                Manage Cookie &amp; Storage Preferences
+              </button>
             </div>
           </GlassPanel>
         </div>

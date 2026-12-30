@@ -10,7 +10,7 @@
 
   --text-primary: 0 0% 93%;        /* #ededed Primary text */
   --text-secondary: 240 3% 64%;    /* #a1a1a6 Secondary text */
-  --text-muted: 240 3% 53%;        /* #85858b Muted text & icons */
+  --text-muted: 240 3% 58%;        /* #929297 Muted text & icons (>=4.5:1 on surfaces) */
   --text-disabled: 240 3% 35%;     /* Inactive state */
 
   /* Brass / Gold Accent (kept from FairTab brand) */
@@ -55,7 +55,7 @@
 
   --text-primary: 33 17% 10%;      /* #1f1b16 Ink primary */
   --text-secondary: 33 12% 33%;    /* #5e554a Secondary */
-  --text-muted: 34 9% 44%;         /* #7b7266 Muted */
+  --text-muted: 34 10% 38%;        /* #6b6257 Muted (>=4.5:1 on light surfaces) */
   --text-disabled: 34 8% 68%;
 
   /* High-contrast deep brass accent on light paper */

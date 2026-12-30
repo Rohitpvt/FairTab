@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { BrandLogo } from "../../components/ui/BrandLogo";
+import { openCookiePreferences } from "../../utils/cookieConsent";
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -53,6 +54,14 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children, title, subtitl
           <a href="#/refund" className="hover:text-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-accent-gold rounded p-0.5">
             Refunds
           </a>
+          <span>•</span>
+          <button
+            type="button"
+            onClick={openCookiePreferences}
+            className="hover:text-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-accent-gold rounded p-0.5 cursor-pointer underline"
+          >
+            Cookie Preferences
+          </button>
         </div>
       </motion.div>
     </div>
