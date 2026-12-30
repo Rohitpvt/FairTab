@@ -155,8 +155,30 @@ export const SettlementsPage: React.FC = () => {
     set: SettlementDocument,
     action: "approve" | "reject" | "cancel" | "remind"
   ) => {
-    if (!groupId) return;
+    if (!groupId || processingSettlementId?.startsWith(`${set.id}_`)) return;
     setProcessingSettlementId(`${set.id}_${action}`);
+
+    const previousSettlements = settlements;
+    if (action === "remind") {
+      setSettlements((prev) =>
+        prev.map((item) =>
+          item.id === set.id
+            ? { ...item, lastRemindedAt: { seconds: Math.floor(Date.now() / 1000) } }
+            : item
+        )
+      );
+    } else {
+      const optimisticStatus =
+        action === "approve" ? "active" : action === "reject" ? "rejected" : "cancelled";
+      setSettlements((prev) =>
+        prev.map((item) =>
+          item.id === set.id
+            ? { ...item, status: optimisticStatus, version: item.version + 1 }
+            : item
+        )
+      );
+    }
+
     try {
       if (action === "remind") {
         await fairtabApi.settlements.remind({ groupId, settlementId: set.id });
@@ -182,6 +204,7 @@ export const SettlementsPage: React.FC = () => {
         toast.success("Pending settlement request cancelled.");
       }
     } catch (error: unknown) {
+      setSettlements(previousSettlements);
       const err = error instanceof Error ? error : new Error(String(error));
       toast.error(err.message || `Failed to ${action} settlement.`);
     } finally {

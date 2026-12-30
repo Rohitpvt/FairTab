@@ -77,8 +77,12 @@ export const NotificationsPage: React.FC = () => {
   }, [currentUser]);
 
   const handleApprove = async (notif: NotificationItem) => {
-    if (!notif.applicantUid) return;
+    if (!notif.applicantUid || processingId !== null) return;
     setProcessingId(`${notif.id}_approve`);
+    const previousNotifications = notifications;
+    setNotifications((prev) =>
+      prev.map((item) => (item.id === notif.id ? { ...item, status: "approved" } : item))
+    );
     try {
       const res: any = await fairtabApi.invitations.approveJoinRequest({
         groupId: notif.groupId,
@@ -90,6 +94,7 @@ export const NotificationsPage: React.FC = () => {
         toast.success(`Approved ${notif.applicantName || "join request"}!`);
       }
     } catch (err: any) {
+      setNotifications(previousNotifications);
       toast.error(err.message || "Failed to approve join request.");
     } finally {
       setProcessingId(null);
@@ -97,8 +102,12 @@ export const NotificationsPage: React.FC = () => {
   };
 
   const handleDecline = async (notif: NotificationItem) => {
-    if (!notif.applicantUid) return;
+    if (!notif.applicantUid || processingId !== null) return;
     setProcessingId(`${notif.id}_decline`);
+    const previousNotifications = notifications;
+    setNotifications((prev) =>
+      prev.map((item) => (item.id === notif.id ? { ...item, status: "declined" } : item))
+    );
     try {
       const res: any = await fairtabApi.invitations.declineJoinRequest({
         groupId: notif.groupId,
@@ -110,6 +119,7 @@ export const NotificationsPage: React.FC = () => {
         toast.success(`Declined ${notif.applicantName || "join request"}.`);
       }
     } catch (err: any) {
+      setNotifications(previousNotifications);
       toast.error(err.message || "Failed to decline join request.");
     } finally {
       setProcessingId(null);
@@ -120,15 +130,25 @@ export const NotificationsPage: React.FC = () => {
     notif: NotificationItem,
     action: "approve" | "reject"
   ) => {
-    if (!notif.settlementId) return;
+    if (!notif.settlementId || processingId !== null) return;
     setProcessingId(`${notif.id}_${action}`);
+    const previousNotifications = notifications;
+    setNotifications((prev) =>
+      prev.map((item) =>
+        item.id === notif.id
+          ? { ...item, status: action === "approve" ? "approved" : "declined" }
+          : item
+      )
+    );
     try {
       const live = await settlementService.getSettlement(notif.groupId, notif.settlementId);
       if (!live) {
+        setNotifications(previousNotifications);
         toast.info("Settlement record no longer exists.");
         return;
       }
       if (live.status !== "pending_approval") {
+        setNotifications(previousNotifications);
         toast.info(`This settlement was already marked as ${live.status}.`);
         return;
       }
@@ -148,6 +168,7 @@ export const NotificationsPage: React.FC = () => {
         toast.success("Settlement request declined.");
       }
     } catch (err: any) {
+      setNotifications(previousNotifications);
       toast.error(err.message || `Failed to ${action} settlement.`);
     } finally {
       setProcessingId(null);
@@ -311,7 +332,6 @@ export const NotificationsPage: React.FC = () => {
                               onClick={() => handleDecline(notif)}
                               variant="ghost"
                               className="px-3 py-1.5 h-8 text-xs text-danger hover:bg-danger/5 border border-border-color/30"
-                              isLoading={processingId === `${notif.id}_decline`}
                               disabled={processingId !== null}
                             >
                               <X className="h-3.5 w-3.5 mr-1" /> Decline
@@ -320,7 +340,6 @@ export const NotificationsPage: React.FC = () => {
                               onClick={() => handleApprove(notif)}
                               variant="gradient"
                               className="px-3 py-1.5 h-8 text-xs"
-                              isLoading={processingId === `${notif.id}_approve`}
                               disabled={processingId !== null}
                             >
                               <Check className="h-3.5 w-3.5 mr-1" /> Approve
@@ -350,7 +369,6 @@ export const NotificationsPage: React.FC = () => {
                               onClick={() => handleSettlementResolution(notif, "reject")}
                               variant="ghost"
                               className="px-3 py-1.5 h-8 text-xs text-danger hover:bg-danger/5 border border-border-color/30"
-                              isLoading={processingId === `${notif.id}_reject`}
                               disabled={processingId !== null}
                             >
                               <X className="h-3.5 w-3.5 mr-1" /> Reject
@@ -359,7 +377,6 @@ export const NotificationsPage: React.FC = () => {
                               onClick={() => handleSettlementResolution(notif, "approve")}
                               variant="gradient"
                               className="px-3 py-1.5 h-8 text-xs"
-                              isLoading={processingId === `${notif.id}_approve`}
                               disabled={processingId !== null}
                             >
                               <Check className="h-3.5 w-3.5 mr-1" /> Approve

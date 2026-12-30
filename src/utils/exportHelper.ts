@@ -103,22 +103,25 @@ export async function fetchGroupExportData(groupId: string): Promise<ExportDataR
   const recurringOccurrences: any[] = [];
   try {
     const templatesSnap = await getDocs(collection(db, "groups", groupId, "recurringTemplates"));
-    for (const tempDoc of templatesSnap.docs) {
-      const templateId = tempDoc.id;
-      const templateData = { id: templateId, ...tempDoc.data() };
-      recurringTemplates.push(templateData);
-
-      try {
-        const occurrencesSnap = await getDocs(
-          collection(db, "groups", groupId, "recurringTemplates", templateId, "occurrences")
-        );
-        occurrencesSnap.docs.forEach((occDoc) => {
-          recurringOccurrences.push({ id: occDoc.id, ...occDoc.data() });
-        });
-      } catch {
-        // occurrences may not exist
-      }
-    }
+    const occurrenceSnaps = await Promise.all(
+      templatesSnap.docs.map(async (tempDoc) => {
+        const templateId = tempDoc.id;
+        recurringTemplates.push({ id: templateId, ...tempDoc.data() });
+        try {
+          return await getDocs(
+            collection(db, "groups", groupId, "recurringTemplates", templateId, "occurrences")
+          );
+        } catch {
+          return null;
+        }
+      })
+    );
+    occurrenceSnaps.forEach((occurrencesSnap) => {
+      if (!occurrencesSnap) return;
+      occurrencesSnap.docs.forEach((occDoc) => {
+        recurringOccurrences.push({ id: occDoc.id, ...occDoc.data() });
+      });
+    });
   } catch {
     // recurringTemplates may not exist
   }
@@ -148,16 +151,19 @@ export async function fetchUserExportData(uid: string): Promise<ExportDataResult
     })
     .map((d) => d.data().groupId || d.id);
 
-  const groupsData: ExportDataResult["groups"] = [];
-
-  for (const groupId of groupIds) {
-    try {
-      const groupData = await fetchGroupExportData(groupId);
-      groupsData.push(groupData);
-    } catch (e) {
-      console.warn(`Failed to export data for group ${groupId}:`, e);
-    }
-  }
+  const groupResults = await Promise.all(
+    groupIds.map(async (groupId) => {
+      try {
+        return await fetchGroupExportData(groupId);
+      } catch (e) {
+        console.warn(`Failed to export data for group ${groupId}:`, e);
+        return null;
+      }
+    })
+  );
+  const groupsData: ExportDataResult["groups"] = groupResults.filter(
+    (g): g is ExportDataResult["groups"][0] => g !== null
+  );
 
   return {
     userProfile,

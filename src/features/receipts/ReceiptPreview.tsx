@@ -154,6 +154,7 @@ export const ReceiptPreview: React.FC<ReceiptPreviewProps> = ({
       <img
         src={blobUrl}
         alt="Receipt Attachment Preview"
+        decoding="async"
         className="max-w-full max-h-full object-contain rounded-lg"
       />
     </div>

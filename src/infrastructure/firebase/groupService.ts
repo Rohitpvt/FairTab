@@ -25,6 +25,14 @@ function wrapError(message: string, cause: unknown): Error {
   return new Error(message, { cause });
 }
 
+interface SharedUserGroupsStream {
+  callbacks: Set<(groups: UserGroupIndexDocument[]) => void>;
+  latestGroups: UserGroupIndexDocument[] | null;
+  cleanup: () => void;
+}
+
+const sharedUserGroupsStreams = new Map<string, SharedUserGroupsStream>();
+
 export const groupService = {
   /**
    * Atomic group creation: group, owner member, owner userGroupIndex, activity.
@@ -482,7 +490,7 @@ export const groupService = {
   },
 
   /**
-   * Watch groups for the active user index
+   * Watch groups for the active user index (multiplexed per UID to avoid duplicate N+1 listeners)
    */
   watchUserGroups(callback: (groups: UserGroupIndexDocument[]) => void) {
     const currentUser = auth.currentUser;
@@ -491,120 +499,153 @@ export const groupService = {
       return () => {};
     }
 
-    const q = query(
-      collection(db, `userGroupIndex/${currentUser.uid}/groups`),
-      where("status", "in", ["active", "archived"])
-    );
+    const uid = currentUser.uid;
+    let stream = sharedUserGroupsStreams.get(uid);
 
-    // Track active sub-listeners to clean them up on unsubscribe
-    const repairListeners: Record<string, () => void> = {};
+    if (!stream) {
+      const callbacks = new Set<(groups: UserGroupIndexDocument[]) => void>();
+      const q = query(
+        collection(db, `userGroupIndex/${uid}/groups`),
+        where("status", "in", ["active", "archived"])
+      );
 
-    const unsubscribeIndex = onSnapshot(q, (snapshot) => {
-      const groups: UserGroupIndexDocument[] = [];
-      const currentGroupIds = new Set<string>();
+      // Track active sub-listeners to clean them up on unsubscribe
+      const repairListeners: Record<string, () => void> = {};
 
-      snapshot.forEach((d) => {
-        const indexData = d.data() as UserGroupIndexDocument;
-        groups.push(indexData);
+      const unsubscribeIndex = onSnapshot(q, (snapshot) => {
+        const groups: UserGroupIndexDocument[] = [];
+        const currentGroupIds = new Set<string>();
 
-        const groupId = indexData.groupId;
-        currentGroupIds.add(groupId);
+        snapshot.forEach((d) => {
+          const indexData = d.data() as UserGroupIndexDocument;
+          groups.push(indexData);
 
-        // Set up foreground index repair listener for this group if not already running
-        if (!repairListeners[groupId]) {
-          const groupRef = doc(db, "groups", groupId);
-          const memberRef = doc(db, `groups/${groupId}/members`, currentUser.uid);
+          const groupId = indexData.groupId;
+          currentGroupIds.add(groupId);
 
-          let lastGroupStatus = indexData.status;
-          let lastMemberRole = indexData.role;
-          let lastMemberStatus = indexData.status;
-          let lastGroupName = indexData.groupName;
+          // Set up foreground index repair listener for this group if not already running
+          if (!repairListeners[groupId]) {
+            const groupRef = doc(db, "groups", groupId);
+            const memberRef = doc(db, `groups/${groupId}/members`, uid);
 
-          const runRepair = () => {
-            let targetStatus: "active" | "archived" | "removed" | "left" = "active";
-            if (lastMemberStatus === "removed" || lastMemberStatus === "left") {
-              targetStatus = lastMemberStatus as "removed" | "left";
-            } else if (lastGroupStatus === "archived") {
-              targetStatus = "archived";
-            }
+            let lastGroupStatus = indexData.status;
+            let lastMemberRole = indexData.role;
+            let lastMemberStatus = indexData.status;
+            let lastGroupName = indexData.groupName;
 
-            const targetRole = lastMemberRole;
-            const targetGroupName = lastGroupName;
-
-            // Only execute write if a change is detected (avoids write loops)
-            if (
-              indexData.status !== targetStatus ||
-              indexData.role !== targetRole ||
-              indexData.groupName !== targetGroupName
-            ) {
-              const indexDocRef = doc(db, `userGroupIndex/${currentUser.uid}/groups`, groupId);
-              updateDoc(indexDocRef, {
-                status: targetStatus,
-                role: targetRole,
-                groupName: targetGroupName,
-                updatedAt: serverTimestamp(),
-              }).catch(() => {
-                // Ignore silent errors if permissions are in the middle of changing
-              });
-            }
-          };
-
-          const unsubGroup = onSnapshot(
-            groupRef,
-            (gSnap) => {
-              if (gSnap.exists()) {
-                const gData = gSnap.data();
-                lastGroupStatus = gData.status;
-                lastGroupName = gData.name;
-                runRepair();
+            const runRepair = () => {
+              let targetStatus: "active" | "archived" | "removed" | "left" = "active";
+              if (lastMemberStatus === "removed" || lastMemberStatus === "left") {
+                targetStatus = lastMemberStatus as "removed" | "left";
+              } else if (lastGroupStatus === "archived") {
+                targetStatus = "archived";
               }
-            },
-            () => {
-              // Permission denied or group not found. If permission is denied, it means we might have been removed.
-              // We rely on the member doc listener below which is always readable to confirm if we were removed.
-            }
-          );
 
-          const unsubMember = onSnapshot(
-            memberRef,
-            (mSnap) => {
-              if (mSnap.exists()) {
-                const mData = mSnap.data();
-                lastMemberStatus = mData.status;
-                lastMemberRole = mData.role;
-                runRepair();
-              } else {
-                // If member doc doesn't exist, they are not a member (or removed)
-                lastMemberStatus = "removed";
-                runRepair();
+              const targetRole = lastMemberRole;
+              const targetGroupName = lastGroupName;
+
+              // Only execute write if a change is detected (avoids write loops)
+              if (
+                indexData.status !== targetStatus ||
+                indexData.role !== targetRole ||
+                indexData.groupName !== targetGroupName
+              ) {
+                const indexDocRef = doc(db, `userGroupIndex/${uid}/groups`, groupId);
+                updateDoc(indexDocRef, {
+                  status: targetStatus,
+                  role: targetRole,
+                  groupName: targetGroupName,
+                  updatedAt: serverTimestamp(),
+                }).catch(() => {
+                  // Ignore silent errors if permissions are in the middle of changing
+                });
               }
-            },
-            () => {}
-          );
+            };
 
-          repairListeners[groupId] = () => {
-            unsubGroup();
-            unsubMember();
-          };
+            const unsubGroup = onSnapshot(
+              groupRef,
+              (gSnap) => {
+                if (gSnap.exists()) {
+                  const gData = gSnap.data();
+                  lastGroupStatus = gData.status;
+                  lastGroupName = gData.name;
+                  runRepair();
+                }
+              },
+              () => {
+                // Permission denied or group not found.
+              }
+            );
+
+            const unsubMember = onSnapshot(
+              memberRef,
+              (mSnap) => {
+                if (mSnap.exists()) {
+                  const mData = mSnap.data();
+                  lastMemberStatus = mData.status;
+                  lastMemberRole = mData.role;
+                  runRepair();
+                } else {
+                  lastMemberStatus = "removed";
+                  runRepair();
+                }
+              },
+              () => {}
+            );
+
+            repairListeners[groupId] = () => {
+              unsubGroup();
+              unsubMember();
+            };
+          }
+        });
+
+        // Clean up listeners for groups that are no longer in our index
+        Object.keys(repairListeners).forEach((groupId) => {
+          if (!currentGroupIds.has(groupId)) {
+            repairListeners[groupId]();
+            delete repairListeners[groupId];
+          }
+        });
+
+        const activeStream = sharedUserGroupsStreams.get(uid);
+        if (activeStream) {
+          activeStream.latestGroups = groups;
+          activeStream.callbacks.forEach((cb) => cb(groups));
         }
+      }, (error) => {
+        console.error("Failed to watch user groups index:", error);
       });
 
-      // Clean up listeners for groups that are no longer in our index
-      Object.keys(repairListeners).forEach((groupId) => {
-        if (!currentGroupIds.has(groupId)) {
-          repairListeners[groupId]();
-          delete repairListeners[groupId];
+      stream = {
+        callbacks,
+        latestGroups: null,
+        cleanup: () => {
+          unsubscribeIndex();
+          Object.values(repairListeners).forEach((unsub) => unsub());
+        },
+      };
+      sharedUserGroupsStreams.set(uid, stream);
+    }
+
+    stream.callbacks.add(callback);
+    if (stream.latestGroups !== null) {
+      const cached = stream.latestGroups;
+      queueMicrotask(() => {
+        if (stream?.callbacks.has(callback)) {
+          callback(cached);
         }
       });
-
-      callback(groups);
-    }, (error) => {
-      console.error("Failed to watch user groups index:", error);
-    });
+    }
 
     return () => {
-      unsubscribeIndex();
-      Object.values(repairListeners).forEach((unsub) => unsub());
+      const currentStream = sharedUserGroupsStreams.get(uid);
+      if (!currentStream) return;
+      currentStream.callbacks.delete(callback);
+      if (currentStream.callbacks.size === 0) {
+        currentStream.cleanup();
+        sharedUserGroupsStreams.delete(uid);
+      }
     };
   },
 
@@ -786,41 +827,47 @@ export const groupService = {
       );
       const indexSnap = await getDocs(qIndex);
       
-      for (const idxDoc of indexSnap.docs) {
-        const groupId = idxDoc.id;
-        try {
-          const gSnap = await getDoc(doc(db, "groups", groupId));
-          if (gSnap.exists()) {
-            const gData = gSnap.data() as GroupDocument;
-            if (gData.ownerUserId === userId && (gData.status === "active" || gData.status === "archived")) {
-              results.push(gData);
+      const fetchedGroups = await Promise.all(
+        indexSnap.docs.map(async (idxDoc): Promise<GroupDocument | null> => {
+          const groupId = idxDoc.id;
+          try {
+            const gSnap = await getDoc(doc(db, "groups", groupId));
+            if (gSnap.exists()) {
+              const gData = gSnap.data() as GroupDocument;
+              if (gData.ownerUserId === userId && (gData.status === "active" || gData.status === "archived")) {
+                return gData;
+              }
             }
+            return null;
+          } catch {
+            // If group doc read fails, construct synthetic group entry from index
+            const idxData = idxDoc.data();
+            return {
+              id: groupId,
+              name: idxData.groupName || "Group",
+              nameLower: (idxData.groupName || "Group").toLowerCase(),
+              type: "trip",
+              baseCurrency: "USD",
+              ownerUserId: userId,
+              memberUserIds: [userId],
+              activeMemberCount: 1,
+              simplifyDebts: true,
+              settlementStrategy: "preserve_relationships",
+              status: idxData.status as "active" | "archived",
+              latestActivityAt: idxData.latestActivityAt,
+              createdAt: idxData.updatedAt,
+              createdBy: userId,
+              updatedAt: idxData.updatedAt,
+              updatedBy: userId,
+              version: 1,
+              schemaVersion: 1,
+            };
           }
-        } catch {
-          // If group doc read fails, construct synthetic group entry from index
-          const idxData = idxDoc.data();
-          results.push({
-            id: groupId,
-            name: idxData.groupName || "Group",
-            nameLower: (idxData.groupName || "Group").toLowerCase(),
-            type: "trip",
-            baseCurrency: "USD",
-            ownerUserId: userId,
-            memberUserIds: [userId],
-            activeMemberCount: 1,
-            simplifyDebts: true,
-            settlementStrategy: "preserve_relationships",
-            status: idxData.status as "active" | "archived",
-            latestActivityAt: idxData.latestActivityAt,
-            createdAt: idxData.updatedAt,
-            createdBy: userId,
-            updatedAt: idxData.updatedAt,
-            updatedBy: userId,
-            version: 1,
-            schemaVersion: 1,
-          });
-        }
-      }
+        })
+      );
+      fetchedGroups.forEach((g) => {
+        if (g) results.push(g);
+      });
 
       if (results.length > 0) {
         return results;

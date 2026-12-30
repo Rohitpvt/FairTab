@@ -36,6 +36,8 @@ export const MemberAvatar: React.FC<MemberAvatarProps> = ({
         <RadixAvatar.Image
           src={avatarUrl}
           alt={name}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover rounded-full"
         />
       )}

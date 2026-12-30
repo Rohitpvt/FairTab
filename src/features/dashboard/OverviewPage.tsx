@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import { Plus, RefreshCw, ArrowRightLeft, TrendingUp, DollarSign } from "lucide-react";
 import { PageContainer } from "../../components/layout/PageContainer";
@@ -48,6 +48,7 @@ export const OverviewPage: React.FC = () => {
   const [settlementsMap, setSettlementsMap] = useState<Record<string, SettlementDocument[]>>({});
   const [membersMap, setMembersMap] = useState<Record<string, { id: string; displayName: string; userId?: string }[]>>({});
   const [memberNames, setMemberNames] = useState<Record<string, string>>({});
+  const inFlightMemberLookupsRef = useRef<Set<string>>(new Set());
 
   // 1. Watch user groups
   useEffect(() => {
@@ -105,13 +106,26 @@ export const OverviewPage: React.FC = () => {
     };
   }, [groups]);
 
-  // 3. Lazy member name resolver
-  const getMemberName = (groupId: string, memberId: string): string => {
+  // Build O(1) lookup index for active members per group
+  const memberLookupMaps = useMemo(() => {
+    const map: Record<string, Map<string, { id: string; displayName: string; userId?: string }>> = {};
+    for (const [groupId, list] of Object.entries(membersMap)) {
+      const groupMap = new Map<string, { id: string; displayName: string; userId?: string }>();
+      for (const m of list) {
+        groupMap.set(m.id, m);
+        if (m.userId) groupMap.set(m.userId, m);
+      }
+      map[groupId] = groupMap;
+    }
+    return map;
+  }, [membersMap]);
+
+  // 3. Pure O(1) member name resolver (no side effects during render)
+  const getMemberName = useCallback((groupId: string, memberId: string): string => {
     const key = `${groupId}:${memberId}`;
     if (memberNames[key]) return memberNames[key];
 
-    const groupMembers = membersMap[groupId] || [];
-    const foundMem = groupMembers.find((m) => m.id === memberId || m.userId === memberId);
+    const foundMem = memberLookupMaps[groupId]?.get(memberId);
     if (foundMem) {
       return foundMem.displayName;
     }
@@ -120,245 +134,262 @@ export const OverviewPage: React.FC = () => {
       return profile?.displayName || user?.displayName || user?.email || "You";
     }
 
-    // Trigger Firestore retrieval in the background
-    const memberRef = doc(db, `groups/${groupId}/members`, memberId);
-    getDoc(memberRef).then((snap) => {
-      if (snap.exists()) {
-        const name = snap.data().displayName;
-        setMemberNames((prev) => ({ ...prev, [key]: name }));
-      }
-    }).catch(() => {
-      // Ignore background load error
-    });
-
     return "Member";
-  };
+  }, [memberNames, memberLookupMaps, user?.uid, user?.displayName, user?.email, profile?.displayName]);
 
-  const getGroupMemberIds = (
-    groupId: string,
-    expenses: ExpenseDocument[],
-    settlements: SettlementDocument[],
-    currentUserId: string
-  ): string[] => {
-    const ids = new Set<string>();
-    const groupMembers = membersMap[groupId] || [];
-    if (groupMembers.length > 0) {
-      groupMembers.forEach((m) => ids.add(m.id));
-    }
-    if (currentUserId) ids.add(currentUserId);
-    expenses.forEach((e) => {
-      e.payers.forEach((p) => ids.add(p.memberId));
-      e.splits.forEach((s) => ids.add(s.memberId));
+  // Deduplicated background fetch for any member IDs not yet in membersMap or memberNames
+  useEffect(() => {
+    const missingPairs: { groupId: string; memberId: string; key: string }[] = [];
+    groups.forEach((g) => {
+      const lookup = memberLookupMaps[g.groupId];
+      const checkId = (memberId?: string) => {
+        if (!memberId || memberId === user?.uid) return;
+        const key = `${g.groupId}:${memberId}`;
+        if (memberNames[key] || lookup?.has(memberId) || inFlightMemberLookupsRef.current.has(key)) {
+          return;
+        }
+        inFlightMemberLookupsRef.current.add(key);
+        missingPairs.push({ groupId: g.groupId, memberId, key });
+      };
+
+      (expensesMap[g.groupId] || []).forEach((e) => {
+        e.payers.forEach((p) => checkId(p.memberId));
+        e.splits.forEach((s) => checkId(s.memberId));
+      });
+      (settlementsMap[g.groupId] || []).forEach((s) => {
+        checkId(s.payerId);
+        checkId(s.receiverId);
+      });
     });
-    settlements.forEach((s) => {
-      ids.add(s.payerId);
-      ids.add(s.receiverId);
-    });
-    return Array.from(ids);
-  };
 
-  // 4. Calculate Net Balances, Owed, Owe, and Detailed Person Breakdown
-  let totalNetBalanceMinor = 0;
-  let dashboardCurrency = "INR"; // Default fallback
-  const userBreakdowns: {
-    id: string;
-    groupId: string;
-    groupName: string;
-    otherMemberId: string;
-    otherMemberName: string;
-    amountMinor: number;
-    currency: string;
-    type: "owed_to_user" | "user_owes";
-  }[] = [];
+    if (missingPairs.length === 0) return;
 
-  groups.forEach((g) => {
-    const groupExpenses = expensesMap[g.groupId] || [];
-    const groupSettlements = settlementsMap[g.groupId] || [];
-    const groupMembers = membersMap[g.groupId] || [];
+    void Promise.all(
+      missingPairs.map(async ({ groupId, memberId, key }) => {
+        try {
+          const snap = await getDoc(doc(db, `groups/${groupId}/members`, memberId));
+          if (snap.exists()) {
+            const name = snap.data().displayName;
+            setMemberNames((prev) => ({ ...prev, [key]: name }));
+          }
+        } catch {
+          inFlightMemberLookupsRef.current.delete(key);
+        }
+      })
+    );
+  }, [groups, expensesMap, settlementsMap, memberLookupMaps, memberNames, user?.uid]);
+
+  // 4-6. Memoized Net Balances, Recent Transactions & Suggested Settlement
+  const {
+    totalNetBalanceMinor,
+    dashboardCurrency,
+    userBreakdowns,
+    totalOwedMinor,
+    totalOwesMinor,
+    recentTransactions,
+    suggestedSettlement,
+  } = useMemo(() => {
+    const getGroupMemberIds = (
+      groupId: string,
+      expenses: ExpenseDocument[],
+      settlements: SettlementDocument[],
+      currentUserId: string
+    ): string[] => {
+      const ids = new Set<string>();
+      const groupMembers = membersMap[groupId] || [];
+      if (groupMembers.length > 0) {
+        groupMembers.forEach((m) => ids.add(m.id));
+      }
+      if (currentUserId) ids.add(currentUserId);
+      expenses.forEach((e) => {
+        e.payers.forEach((p) => ids.add(p.memberId));
+        e.splits.forEach((s) => ids.add(s.memberId));
+      });
+      settlements.forEach((s) => {
+        ids.add(s.payerId);
+        ids.add(s.receiverId);
+      });
+      return Array.from(ids);
+    };
+
+    let netBalance = 0;
+    let currencyCode = "INR";
+    const breakdowns: {
+      id: string;
+      groupId: string;
+      groupName: string;
+      otherMemberId: string;
+      otherMemberName: string;
+      amountMinor: number;
+      currency: string;
+      type: "owed_to_user" | "user_owes";
+    }[] = [];
+    const allTx: AggregatedTransaction[] = [];
+    let firstSuggested: {
+      groupId: string;
+      groupName: string;
+      receiverId: string;
+      receiverName: string;
+      amountMinor: number;
+      currency: string;
+    } | null = null;
+
     const currentUserId = user?.uid || "";
-    
-    // Find member record corresponding to current auth user in this group
-    const userMember = groupMembers.find((m) => m.userId === currentUserId || m.id === currentUserId);
-    const userMemberId = userMember?.id || currentUserId;
 
-    const memberIds = getGroupMemberIds(g.groupId, groupExpenses, groupSettlements, userMemberId);
+    groups.forEach((g) => {
+      const groupExpenses = expensesMap[g.groupId] || [];
+      const groupSettlements = settlementsMap[g.groupId] || [];
+      const userMember = memberLookupMaps[g.groupId]?.get(currentUserId);
+      const userMemberId = userMember?.id || currentUserId;
+      const memberIds = getGroupMemberIds(g.groupId, groupExpenses, groupSettlements, userMemberId);
 
-    try {
-      const activeExpenses = groupExpenses.filter((e) => e.status !== "voided");
-      const balances = calculateBalances(activeExpenses, groupSettlements, memberIds);
-      const userBalanceObj = balances.find((b) => b.memberId === userMemberId || b.memberId === currentUserId);
-      const balance = userBalanceObj ? userBalanceObj.netBaseMinor : 0;
+      try {
+        const activeExpenses = groupExpenses.filter((e) => e.status !== "voided");
+        const balances = calculateBalances(activeExpenses, groupSettlements, memberIds);
+        const balanceMap = new Map(balances.map((b) => [b.memberId, b.netBaseMinor]));
+        const balance = balanceMap.get(userMemberId) ?? balanceMap.get(currentUserId) ?? 0;
 
-      totalNetBalanceMinor += balance;
+        netBalance += balance;
 
-      const currency = groupExpenses[0]?.groupBaseCurrency || "INR";
-      dashboardCurrency = currency;
+        const currency = groupExpenses[0]?.groupBaseCurrency || "INR";
+        currencyCode = currency;
 
-      // Calculate debts for this group to know who owes whom
-      const recommendations =
-        g.settlementStrategy === "minimum_transactions"
-          ? simplifyMinimumTransactions(balances)
-          : simplifyPreserveRelationships(activeExpenses, groupSettlements, memberIds);
-      recommendations.forEach((rec) => {
-        if (rec.toMemberId === userMemberId || rec.toMemberId === currentUserId) {
-          // Other member owes the user in this group
-          const otherName = getMemberName(g.groupId, rec.fromMemberId);
-          userBreakdowns.push({
-            id: `${g.groupId}:${rec.fromMemberId}->${rec.toMemberId}`,
-            groupId: g.groupId,
-            groupName: g.groupName,
-            otherMemberId: rec.fromMemberId,
-            otherMemberName: otherName,
-            amountMinor: rec.amountMinor,
-            currency,
-            type: "owed_to_user",
-          });
-        } else if (rec.fromMemberId === userMemberId || rec.fromMemberId === currentUserId) {
-          // User owes other member in this group
-          const otherName = getMemberName(g.groupId, rec.toMemberId);
-          userBreakdowns.push({
-            id: `${g.groupId}:${rec.fromMemberId}->${rec.toMemberId}`,
-            groupId: g.groupId,
-            groupName: g.groupName,
-            otherMemberId: rec.toMemberId,
-            otherMemberName: otherName,
-            amountMinor: rec.amountMinor,
-            currency,
-            type: "user_owes",
-          });
+        const recommendations =
+          g.settlementStrategy === "minimum_transactions"
+            ? simplifyMinimumTransactions(balances)
+            : simplifyPreserveRelationships(activeExpenses, groupSettlements, memberIds);
+
+        recommendations.forEach((rec) => {
+          if (rec.toMemberId === userMemberId || rec.toMemberId === currentUserId) {
+            breakdowns.push({
+              id: `${g.groupId}:${rec.fromMemberId}->${rec.toMemberId}`,
+              groupId: g.groupId,
+              groupName: g.groupName,
+              otherMemberId: rec.fromMemberId,
+              otherMemberName: getMemberName(g.groupId, rec.fromMemberId),
+              amountMinor: rec.amountMinor,
+              currency,
+              type: "owed_to_user",
+            });
+          } else if (rec.fromMemberId === userMemberId || rec.fromMemberId === currentUserId) {
+            breakdowns.push({
+              id: `${g.groupId}:${rec.fromMemberId}->${rec.toMemberId}`,
+              groupId: g.groupId,
+              groupName: g.groupName,
+              otherMemberId: rec.toMemberId,
+              otherMemberName: getMemberName(g.groupId, rec.toMemberId),
+              amountMinor: rec.amountMinor,
+              currency,
+              type: "user_owes",
+            });
+          }
+        });
+
+        if (!firstSuggested) {
+          const myDebt = recommendations.find(
+            (r) => r.fromMemberId === userMemberId || r.fromMemberId === currentUserId
+          );
+          if (myDebt) {
+            firstSuggested = {
+              groupId: g.groupId,
+              groupName: g.groupName,
+              receiverId: myDebt.toMemberId,
+              receiverName: getMemberName(g.groupId, myDebt.toMemberId),
+              amountMinor: myDebt.amountMinor,
+              currency,
+            };
+          }
+        }
+      } catch (e) {
+        console.warn(`Failed to compute balances for group ${g.groupId}:`, e);
+      }
+
+      groupExpenses.forEach((exp) => {
+        if (exp.status === "active") {
+          const isUserPayer = exp.payers.some((p) => p.memberId === userMemberId || p.memberId === currentUserId);
+          const isUserSplit = exp.splits.some((s) => s.memberId === userMemberId || s.memberId === currentUserId);
+          if (isUserPayer || isUserSplit) {
+            const seconds = exp.incurredAt?.seconds || exp.createdAt?.seconds || 0;
+            allTx.push({
+              id: exp.id,
+              groupId: g.groupId,
+              groupName: g.groupName,
+              title: exp.title,
+              amountMinor: exp.amountMinor,
+              currency: exp.currency,
+              date: new Date(seconds * 1000).toLocaleDateString(),
+              category: exp.category,
+              payerName: getMemberName(g.groupId, exp.payers[0]?.memberId || ""),
+              syncStatus: "synced",
+              splitSummary: exp.splitMethod === "equal" ? "Equal split" : "Custom split",
+              timestamp: seconds,
+            });
+          }
         }
       });
-    } catch (e) {
-      console.warn(`Failed to compute balances for group ${g.groupId}:`, e);
-    }
-  });
 
-  // Calculate overall netted totals per person across all groups for dashboard stat cards
-  const personNetTotals = new Map<string, number>();
-  userBreakdowns.forEach((b) => {
-    const key = (b.otherMemberName || b.otherMemberId).trim().toLowerCase();
-    const current = personNetTotals.get(key) || 0;
-    const delta = b.type === "owed_to_user" ? b.amountMinor : -b.amountMinor;
-    personNetTotals.set(key, current + delta);
-  });
-
-  let totalOwedMinor = 0;
-  let totalOwesMinor = 0;
-  personNetTotals.forEach((netMinor) => {
-    if (netMinor > 0) {
-      totalOwedMinor += netMinor;
-    } else if (netMinor < 0) {
-      totalOwesMinor += Math.abs(netMinor);
-    }
-  });
-
-  // 5. Aggregate Recent Transactions across all groups involving current user (Top 5)
-  const allTx: AggregatedTransaction[] = [];
-  const currentUserId = user?.uid || "";
-
-  groups.forEach((g) => {
-    const groupExpenses = expensesMap[g.groupId] || [];
-    const groupSettlements = settlementsMap[g.groupId] || [];
-    const groupMembers = membersMap[g.groupId] || [];
-
-    // Find member record corresponding to current auth user in this group
-    const userMember = groupMembers.find((m) => m.userId === currentUserId || m.id === currentUserId);
-    const userMemberId = userMember?.id || currentUserId;
-
-    groupExpenses.forEach((exp) => {
-      if (exp.status === "active") {
-        // Only include if current user is one of the payers or part of the splits
-        const isUserPayer = exp.payers.some((p) => p.memberId === userMemberId || p.memberId === currentUserId);
-        const isUserSplit = exp.splits.some((s) => s.memberId === userMemberId || s.memberId === currentUserId);
-
-        if (isUserPayer || isUserSplit) {
-          const seconds = exp.incurredAt?.seconds || exp.createdAt?.seconds || Date.now() / 1000;
-          allTx.push({
-            id: exp.id,
-            groupId: g.groupId,
-            groupName: g.groupName,
-            title: exp.title,
-            amountMinor: exp.amountMinor,
-            currency: exp.currency,
-            date: new Date(seconds * 1000).toLocaleDateString(),
-            category: exp.category,
-            payerName: getMemberName(g.groupId, exp.payers[0]?.memberId || ""),
-            syncStatus: "synced",
-            splitSummary: exp.splitMethod === "equal" ? "Equal split" : "Custom split",
-            timestamp: seconds,
-          });
+      groupSettlements.forEach((set) => {
+        if (set.status === "active") {
+          const isUserInvolved =
+            set.payerId === userMemberId ||
+            set.payerId === currentUserId ||
+            set.receiverId === userMemberId ||
+            set.receiverId === currentUserId;
+          if (isUserInvolved) {
+            const seconds = set.createdAt?.seconds || 0;
+            allTx.push({
+              id: set.id,
+              groupId: g.groupId,
+              groupName: g.groupName,
+              title: "Debt Settlement",
+              amountMinor: set.amountMinor,
+              currency: set.currency,
+              date: new Date(seconds * 1000).toLocaleDateString(),
+              category: "other",
+              payerName: getMemberName(g.groupId, set.payerId),
+              syncStatus: "synced",
+              splitSummary: `Paid to ${getMemberName(g.groupId, set.receiverId)}`,
+              timestamp: seconds,
+            });
+          }
         }
-      }
+      });
     });
 
-    groupSettlements.forEach((set) => {
-      if (set.status === "active") {
-        // Only include if current user is the payer or the receiver of the settlement
-        const isUserInvolved =
-          set.payerId === userMemberId ||
-          set.payerId === currentUserId ||
-          set.receiverId === userMemberId ||
-          set.receiverId === currentUserId;
-
-        if (isUserInvolved) {
-          const seconds = set.createdAt?.seconds || Date.now() / 1000;
-          allTx.push({
-            id: set.id,
-            groupId: g.groupId,
-            groupName: g.groupName,
-            title: "Debt Settlement",
-            amountMinor: set.amountMinor,
-            currency: set.currency,
-            date: new Date(seconds * 1000).toLocaleDateString(),
-            category: "other",
-            payerName: getMemberName(g.groupId, set.payerId),
-            syncStatus: "synced",
-            splitSummary: `Paid to ${getMemberName(g.groupId, set.receiverId)}`,
-            timestamp: seconds,
-          });
-        }
-      }
+    const personNetTotals = new Map<string, number>();
+    breakdowns.forEach((b) => {
+      const key = (b.otherMemberName || b.otherMemberId).trim().toLowerCase();
+      const current = personNetTotals.get(key) || 0;
+      const delta = b.type === "owed_to_user" ? b.amountMinor : -b.amountMinor;
+      personNetTotals.set(key, current + delta);
     });
-  });
 
-  const recentTransactions = allTx
-    .sort((a, b) => b.timestamp - a.timestamp)
-    .slice(0, 5);
+    let owedMinor = 0;
+    let owesMinor = 0;
+    personNetTotals.forEach((netMinor) => {
+      if (netMinor > 0) owedMinor += netMinor;
+      else if (netMinor < 0) owesMinor += Math.abs(netMinor);
+    });
 
-  // 6. Compute Suggested Settlement
-  let suggestedSettlement = null;
-  for (const g of groups) {
-    const groupExpenses = expensesMap[g.groupId] || [];
-    const groupSettlements = settlementsMap[g.groupId] || [];
-    const groupMembers = membersMap[g.groupId] || [];
-    const currentUserId = user?.uid || "";
-    const userMember = groupMembers.find((m) => m.userId === currentUserId || m.id === currentUserId);
-    const userMemberId = userMember?.id || currentUserId;
-    const memberIds = getGroupMemberIds(g.groupId, groupExpenses, groupSettlements, userMemberId);
+    const topTx = allTx.sort((a, b) => b.timestamp - a.timestamp).slice(0, 5);
 
-    try {
-      const activeExpenses = groupExpenses.filter((e) => e.status !== "voided");
-      const balances = calculateBalances(activeExpenses, groupSettlements, memberIds);
-      const recs =
-        g.settlementStrategy === "minimum_transactions"
-          ? simplifyMinimumTransactions(balances)
-          : simplifyPreserveRelationships(activeExpenses, groupSettlements, memberIds);
-      const myDebt = recs.find((r) => r.fromMemberId === userMemberId || r.fromMemberId === currentUserId);
-      if (myDebt) {
-        suggestedSettlement = {
-          groupId: g.groupId,
-          groupName: g.groupName,
-          receiverId: myDebt.toMemberId,
-          receiverName: getMemberName(g.groupId, myDebt.toMemberId),
-          amountMinor: myDebt.amountMinor,
-          currency: groupExpenses[0]?.groupBaseCurrency || "INR",
-        };
-        break;
-      }
-    } catch {
-      // Ignore background calculation error
-    }
-  }
+    return {
+      totalNetBalanceMinor: netBalance,
+      dashboardCurrency: currencyCode,
+      userBreakdowns: breakdowns,
+      totalOwedMinor: owedMinor,
+      totalOwesMinor: owesMinor,
+      recentTransactions: topTx,
+      suggestedSettlement: firstSuggested as {
+        groupId: string;
+        groupName: string;
+        receiverId: string;
+        receiverName: string;
+        amountMinor: number;
+        currency: string;
+      } | null,
+    };
+  }, [groups, expensesMap, settlementsMap, membersMap, memberLookupMaps, user?.uid, getMemberName]);
 
   const triggerSync = () => {
     toast.promise(
@@ -459,7 +490,7 @@ export const OverviewPage: React.FC = () => {
         breakdowns={userBreakdowns}
         expensesMap={expensesMap}
         settlementsMap={settlementsMap}
-        currentUserId={currentUserId}
+        currentUserId={user?.uid || ""}
         className="mb-6"
       />
 

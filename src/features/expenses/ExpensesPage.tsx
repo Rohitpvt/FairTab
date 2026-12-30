@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import { Search, DollarSign, Filter, SlidersHorizontal } from "lucide-react";
 import { PageContainer } from "../../components/layout/PageContainer";
@@ -33,6 +33,7 @@ export const ExpensesPage: React.FC = () => {
   const [expensesMap, setExpensesMap] = useState<Record<string, ExpenseDocument[]>>({});
   const [membersMap, setMembersMap] = useState<Record<string, { id: string; displayName: string; userId?: string }[]>>({});
   const [memberNames, setMemberNames] = useState<Record<string, string>>({});
+  const inFlightMemberLookupsRef = useRef<Set<string>>(new Set());
 
   // Search & Filter State
   const [search, setSearch] = useState("");
@@ -89,36 +90,71 @@ export const ExpensesPage: React.FC = () => {
     };
   }, [groups]);
 
-  // 3. Lazy member name resolver (non-blocking)
-  const getMemberName = (groupId: string, memberId: string): string => {
+  const memberLookupMaps = useMemo(() => {
+    const map: Record<string, Map<string, { id: string; displayName: string; userId?: string }>> = {};
+    for (const [groupId, list] of Object.entries(membersMap)) {
+      const groupMap = new Map<string, { id: string; displayName: string; userId?: string }>();
+      for (const m of list) {
+        groupMap.set(m.id, m);
+        if (m.userId) groupMap.set(m.userId, m);
+      }
+      map[groupId] = groupMap;
+    }
+    return map;
+  }, [membersMap]);
+
+  // 3. Pure O(1) member name resolver (no side effects during render)
+  const getMemberName = useCallback((groupId: string, memberId: string): string => {
     const key = `${groupId}:${memberId}`;
     if (memberNames[key]) return memberNames[key];
 
-    const groupMembers = membersMap[groupId] || [];
-    const foundMem = groupMembers.find((m) => m.id === memberId || m.userId === memberId);
+    const foundMem = memberLookupMaps[groupId]?.get(memberId);
     if (foundMem) return foundMem.displayName;
 
     if (memberId === user?.uid) {
       return profile?.displayName || user?.displayName || user?.email || "You";
     }
 
-    // Trigger Firestore retrieval in background
-    import("../../infrastructure/firebase/firebase").then(({ db }) => {
-      import("firebase/firestore").then(({ doc, getDoc }) => {
-        const memberRef = doc(db, `groups/${groupId}/members`, memberId);
-        getDoc(memberRef).then((snap) => {
-          if (snap.exists()) {
-            const name = snap.data().displayName;
-            setMemberNames((prev) => ({ ...prev, [key]: name }));
-          }
-        }).catch(() => {
-          // Ignore background load error
-        });
+    return "Loading...";
+  }, [memberNames, memberLookupMaps, user?.uid, user?.displayName, user?.email, profile?.displayName]);
+
+  // Deduplicated background fetch for any unresolved payer IDs
+  useEffect(() => {
+    const missingPairs: { groupId: string; memberId: string; key: string }[] = [];
+    groups.forEach((g) => {
+      const lookup = memberLookupMaps[g.groupId];
+      (expensesMap[g.groupId] || []).forEach((exp) => {
+        const memberId = exp.payers[0]?.memberId;
+        if (!memberId || memberId === user?.uid) return;
+        const key = `${g.groupId}:${memberId}`;
+        if (memberNames[key] || lookup?.has(memberId) || inFlightMemberLookupsRef.current.has(key)) {
+          return;
+        }
+        inFlightMemberLookupsRef.current.add(key);
+        missingPairs.push({ groupId: g.groupId, memberId, key });
       });
     });
 
-    return "Loading...";
-  };
+    if (missingPairs.length === 0) return;
+
+    import("../../infrastructure/firebase/firebase").then(({ db }) => {
+      import("firebase/firestore").then(({ doc, getDoc }) => {
+        void Promise.all(
+          missingPairs.map(async ({ groupId, memberId, key }) => {
+            try {
+              const snap = await getDoc(doc(db, `groups/${groupId}/members`, memberId));
+              if (snap.exists()) {
+                const name = snap.data().displayName;
+                setMemberNames((prev) => ({ ...prev, [key]: name }));
+              }
+            } catch {
+              inFlightMemberLookupsRef.current.delete(key);
+            }
+          })
+        );
+      });
+    });
+  }, [groups, expensesMap, memberLookupMaps, memberNames, user?.uid]);
 
   // 4. Resolve Conflict (calls real API/Service if conflict exists)
   const handleResolveConflict = (title: string) => {
@@ -127,56 +163,61 @@ export const ExpensesPage: React.FC = () => {
     });
   };
 
-  // 5. Aggregate all expenses across groups involving current user
-  const aggregatedExpenses: AggregatedExpense[] = [];
-  const currentUserId = user?.uid || "";
+  // 5. Pre-aggregate and pre-sort expenses once when data changes
+  const sortedAllExpenses = useMemo(() => {
+    const aggregated: AggregatedExpense[] = [];
+    const currentUserId = user?.uid || "";
 
-  groups.forEach((g) => {
-    const groupExpenses = expensesMap[g.groupId] || [];
-    const groupMembers = membersMap[g.groupId] || [];
-    const userMember = groupMembers.find((m) => m.userId === currentUserId || m.id === currentUserId);
-    const userMemberId = userMember?.id || currentUserId;
+    groups.forEach((g) => {
+      const groupExpenses = expensesMap[g.groupId] || [];
+      const userMember = memberLookupMaps[g.groupId]?.get(currentUserId);
+      const userMemberId = userMember?.id || currentUserId;
 
-    groupExpenses.forEach((exp) => {
-      if (exp.status === "active") {
-        const isUserPayer = exp.payers.some((p) => p.memberId === userMemberId || p.memberId === currentUserId);
-        const isUserSplit = exp.splits.some((s) => s.memberId === userMemberId || s.memberId === currentUserId);
+      groupExpenses.forEach((exp) => {
+        if (exp.status === "active") {
+          const isUserPayer = exp.payers.some((p) => p.memberId === userMemberId || p.memberId === currentUserId);
+          const isUserSplit = exp.splits.some((s) => s.memberId === userMemberId || s.memberId === currentUserId);
 
-        if (isUserPayer || isUserSplit) {
-          const seconds = exp.incurredAt?.seconds || exp.createdAt?.seconds || Date.now() / 1000;
-          aggregatedExpenses.push({
-            id: exp.id,
-            groupId: g.groupId,
-            groupName: g.groupName,
-            title: exp.title,
-            amountMinor: exp.amountMinor,
-            currency: exp.currency,
-            date: new Date(seconds * 1000).toLocaleDateString(),
-            category: exp.category,
-            payerName: getMemberName(g.groupId, exp.payers[0]?.memberId || ""),
-            syncStatus: "synced", // default local state maps syncStatus in dynamic list
-            splitSummary: exp.splitMethod === "equal" ? "Equal split" : "Custom split",
-            timestamp: seconds,
-          });
+          if (isUserPayer || isUserSplit) {
+            const seconds = exp.incurredAt?.seconds || exp.createdAt?.seconds || 0;
+            aggregated.push({
+              id: exp.id,
+              groupId: g.groupId,
+              groupName: g.groupName,
+              title: exp.title,
+              amountMinor: exp.amountMinor,
+              currency: exp.currency,
+              date: new Date(seconds * 1000).toLocaleDateString(),
+              category: exp.category,
+              payerName: getMemberName(g.groupId, exp.payers[0]?.memberId || ""),
+              syncStatus: "synced",
+              splitSummary: exp.splitMethod === "equal" ? "Equal split" : "Custom split",
+              timestamp: seconds,
+            });
+          }
         }
-      }
+      });
     });
-  });
 
-  // Filter logic
-  const filteredExpenses = aggregatedExpenses.filter((exp) => {
-    const matchesSearch =
-      exp.title.toLowerCase().includes(search.toLowerCase()) ||
-      exp.groupName.toLowerCase().includes(search.toLowerCase()) ||
-      exp.payerName.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory =
-      categoryFilter === "all" || exp.category.toLowerCase() === categoryFilter.toLowerCase();
-    const matchesSync = syncFilter === "all" || exp.syncStatus === syncFilter;
+    return aggregated.sort((a, b) => b.timestamp - a.timestamp);
+  }, [groups, expensesMap, memberLookupMaps, user?.uid, getMemberName]);
 
-    return matchesSearch && matchesCategory && matchesSync;
-  });
-
-  const sortedExpenses = filteredExpenses.sort((a, b) => b.timestamp - a.timestamp);
+  // Filter logic (O(n) on pre-sorted array, memoized on filter inputs)
+  const sortedExpenses = useMemo(() => {
+    const searchLower = search.toLowerCase();
+    const catLower = categoryFilter.toLowerCase();
+    return sortedAllExpenses.filter((exp) => {
+      const matchesSearch =
+        !searchLower ||
+        exp.title.toLowerCase().includes(searchLower) ||
+        exp.groupName.toLowerCase().includes(searchLower) ||
+        exp.payerName.toLowerCase().includes(searchLower);
+      const matchesCategory =
+        categoryFilter === "all" || exp.category.toLowerCase() === catLower;
+      const matchesSync = syncFilter === "all" || exp.syncStatus === syncFilter;
+      return matchesSearch && matchesCategory && matchesSync;
+    });
+  }, [sortedAllExpenses, search, categoryFilter, syncFilter]);
 
   if (isLoading) {
     return (

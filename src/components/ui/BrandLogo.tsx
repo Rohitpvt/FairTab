@@ -13,6 +13,13 @@ const sizeClasses = {
   xl: "h-16 w-16",
 };
 
+const sizeDimensions = {
+  sm: 32,
+  md: 36,
+  lg: 48,
+  xl: 64,
+};
+
 /**
  * Official FairTab Brand Logo component rendering the glowing neon FT icon from public/icons/icon-192.png.
  */
@@ -31,6 +38,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       alt={alt}
       role="img"
       aria-label={alt}
+      width={sizeDimensions[size]}
+      height={sizeDimensions[size]}
+      decoding="async"
       className={`rounded-lg object-contain shrink-0 select-none ${sizeClasses[size]} ${className}`}
       loading="eager"
     />

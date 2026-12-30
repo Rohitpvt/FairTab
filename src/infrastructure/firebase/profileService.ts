@@ -25,17 +25,61 @@ export interface UserProfile {
   schemaVersion: number;
 }
 
+const PROFILE_CACHE_VERSION = 1;
+const PROFILE_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes in-memory TTL
+
+interface CachedProfileEntry {
+  version: number;
+  profile: UserProfile | null;
+  fetchedAt: number;
+}
+
+const profileMemoryCache = new Map<string, CachedProfileEntry>();
+const inFlightProfileFetches = new Map<string, Promise<UserProfile | null>>();
+
 export const profileService = {
   /**
-   * Fetches user profile from Firestore by UID.
+   * Fetches user profile from Firestore by UID with in-memory TTL cache + deduplication.
    */
   async getUserProfile(uid: string): Promise<UserProfile | null> {
-    const docRef = doc(db, "users", uid);
-    const docSnap = await getDoc(docRef);
-    if (!docSnap.exists()) {
-      return null;
+    const cached = profileMemoryCache.get(uid);
+    const now = Date.now();
+    if (cached && cached.version === PROFILE_CACHE_VERSION) {
+      if (now - cached.fetchedAt < PROFILE_CACHE_TTL_MS) {
+        return cached.profile;
+      }
+      // Stale-while-revalidate in background
+      if (!inFlightProfileFetches.has(uid)) {
+        void this.refreshUserProfileCache(uid);
+      }
+      return cached.profile;
     }
-    return docSnap.data() as UserProfile;
+
+    return this.refreshUserProfileCache(uid);
+  },
+
+  async refreshUserProfileCache(uid: string): Promise<UserProfile | null> {
+    const existingFlight = inFlightProfileFetches.get(uid);
+    if (existingFlight) return existingFlight;
+
+    const promise = (async () => {
+      try {
+        const docRef = doc(db, "users", uid);
+        const docSnap = await getDoc(docRef);
+        const profile = docSnap.exists() ? (docSnap.data() as UserProfile) : null;
+        profileMemoryCache.set(uid, {
+          version: PROFILE_CACHE_VERSION,
+          profile,
+          fetchedAt: Date.now(),
+        });
+        return profile;
+      } finally {
+        inFlightProfileFetches.delete(uid);
+      }
+    })();
+
+    inFlightProfileFetches.set(uid, promise);
+    return promise;
   },
 
   /**
@@ -88,6 +132,7 @@ export const profileService = {
     try {
       const { fairtabApi } = await import("../api/fairtabApi");
       await fairtabApi.accounts.updateProfile(updates);
+      profileMemoryCache.delete(uid);
       return;
     } catch (apiErr: unknown) {
       console.warn("Backend updateUserProfile returned error, falling back to direct Firestore transaction:", apiErr);
@@ -121,6 +166,7 @@ export const profileService = {
 
       transaction.update(docRef, patch);
     });
+    profileMemoryCache.delete(uid);
   },
 
   async repairUserProfile(): Promise<{ success: boolean; repairedCount: number }> {

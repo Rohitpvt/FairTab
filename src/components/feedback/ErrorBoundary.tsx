@@ -1,5 +1,6 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
-import { Animated404ErrorView } from "./Animated404ErrorView";
+import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from "react";
+
+const Animated404ErrorView = lazy(() => import("./Animated404ErrorView"));
 
 interface Props {
   children: ReactNode;
@@ -39,17 +40,19 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <Animated404ErrorView
-          statusCode="500"
-          title={this.props.fallbackTitle || "Failed to Load Section"}
-          subtitle="An unexpected error occurred while loading or displaying this page."
-          errorMessage={this.state.error?.message || "Unknown client runtime error"}
-          showTryAgain={true}
-          onTryAgain={this.handleReset}
-          homePath="#/overview"
-          homeLabel="Return to Dashboard"
-          compact={this.props.compact}
-        />
+        <Suspense fallback={<div className="p-8 text-center text-sm text-text-muted">Loading error view...</div>}>
+          <Animated404ErrorView
+            statusCode="500"
+            title={this.props.fallbackTitle || "Failed to Load Section"}
+            subtitle="An unexpected error occurred while loading or displaying this page."
+            errorMessage={this.state.error?.message || "Unknown client runtime error"}
+            showTryAgain={true}
+            onTryAgain={this.handleReset}
+            homePath="#/overview"
+            homeLabel="Return to Dashboard"
+            compact={this.props.compact}
+          />
+        </Suspense>
       );
     }
 
